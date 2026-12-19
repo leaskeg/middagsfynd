@@ -13,11 +13,18 @@ Veckans middagar, byggda på veckans fynd.
 Sju middagar, en inköpslista och en ungefärlig prislapp för hela veckan. Middagsfynd utgår från veckans priser i matbutikerna och föreslår rätter som blir billigare just nu.
 
 VECKANS MENY
-• Sju middagar med recept steg för steg
+• Se hela veckan på en gång och öppna receptet du vill laga
+• 218 middagsrätter med recept steg för steg
 • Bocka av stegen medan du lagar
 • Välj inriktning varje vecka: veckans fynd, billigt, enkelt att laga eller lite lyxigare
 • Extra sugen på kebab, torsk eller kyckling? Säg till, så hamnar det på menyn
-• Passar en rätt inte? Byt ut den och se direkt hur veckans kostnad ändras
+• Passar en rätt inte? Sök fram en annan och se direkt hur veckans kostnad ändras
+
+ANPASSA EFTER ER
+• Välj antal portioner, 1 till 12. Mängder, inköpslista och pris räknas om
+• Ät allt, fisk och vegetariskt, vegetariskt eller veganskt
+• Välj bort till exempel gluten, laktos, mjölkprotein, ägg, fisk, nötter eller soja
+• Bestäm hur ofta ni vill ha fisk, vegetariskt och rött kött
 
 INKÖPSLISTA I TVÅ STEG
 • Markera först det du redan har hemma
@@ -40,7 +47,7 @@ UTAN KRÅNGEL
 • Ljust och mörkt läge
 
 BRA ATT VETA
-Sökningen gäller Willys, Hemköp och City Gross i hela landet, plus veckans erbjudanden från ICA Maxi och ICA Kvantum. I Södertälje finns även ICA Maxi (Moraberg och Vasa) med i veckomenyn. Recepten är för tre portioner.
+Sökningen gäller Willys, Hemköp och City Gross i hela landet, plus veckans erbjudanden från ICA Maxi och ICA Kvantum. I Södertälje finns även ICA Maxi (Moraberg och Vasa) med i veckomenyn.
 
 Du kan skriva en ort eller använda telefonens ungefärliga plats för att hitta butiker nära dig. Platsen används bara i telefonen och skickas aldrig vidare.
 
@@ -50,4 +57,9 @@ Middagsfynd är en oberoende app och har inget samarbete med Willys, Hemköp, Ci
 
 ## Versionsinformation (max 500 tecken)
 
-Första versionen av Middagsfynd: veckomeny med recept som du anpassar efter smak och plånbok, inköpslista, sökning efter lägsta pris nära dig och prisjämförelse mellan butikerna.
+• 218 middagsrätter att välja bland
+• Välj antal portioner, 1 till 12. Mängder, inköpslista och pris räknas om
+• Ställ in vad ni äter: vegetariskt, veganskt, utan gluten, laktos, nötter med mera
+• Bestäm hur ofta ni vill ha fisk, vegetariskt och rött kött
+• Ny veckolista: se hela veckan direkt och byt en rätt med ett tryck
+• Sök bland rätterna när du byter
