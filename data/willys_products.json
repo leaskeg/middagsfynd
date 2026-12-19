@@ -1,0 +1,378 @@
+{
+ "kyck": [
+  {
+   "query": "kycklingbröst ivars",
+   "name_starts": "Kycklingbröst",
+   "line2_contains": "IVARS, 2kg",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "kycklingfilé",
+   "name_starts": "Kyckling Filé Fryst",
+   "line2_contains": "ELDORADO, 2kg",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "kycklingfilé",
+   "name_starts": "Kycklingfilé Svensk Fryst",
+   "line2_contains": "GARANT, 1kg",
+   "count": 2,
+   "kg": null
+  }
+ ],
+ "flask": [
+  {
+   "query": "fläskfärs",
+   "name_starts": "Fläskfärs",
+   "line2_contains": "GARANT, 800g",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "fläskfärs",
+   "name_starts": "Fläskfärs 20% Sverige",
+   "line2_contains": "GARANT, 500g",
+   "count": 2,
+   "kg": null
+  }
+ ],
+ "not": [
+  {
+   "query": "nötfärs irland",
+   "name_starts": "Nötfärs Irland 20%",
+   "line2_contains": "800g",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "nötfärs",
+   "name_starts": "Nötfärs 12% Sverige",
+   "line2_contains": "GARANT, 1kg",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "prins": [
+  {
+   "query": "prinskorv",
+   "name_starts": "Prinskorv",
+   "line2_contains": "GARANT, 900g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "bacon": [
+  {
+   "query": "bacon eldorado",
+   "name_starts": "Skivat Bacon 3-pack",
+   "line2_contains": "ELDORADO, 360g",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "bacon",
+   "name_starts": "Skivat Bacon 3-pack",
+   "line2_contains": "SCAN, 420g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "lax": [
+  {
+   "query": "laxfilé",
+   "name_starts": "Laxfilé Fryst",
+   "line2_contains": "4x125g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "agg": [
+  {
+   "query": "ägg",
+   "name_starts": "Ägg 15p",
+   "line2_contains": "GARANT",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "gradde": [
+  {
+   "query": "vispgrädde laktosfri",
+   "name_starts": "Vispgrädde Laktosfri 35%",
+   "line2_contains": "VALIO, 5dl",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "vispgrädde laktosfri",
+   "name_starts": "Vispgrädde Laktosfri 36%",
+   "line2_contains": "GARANT, 5dl",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "feta": [
+  {
+   "query": "feta laktosfri",
+   "name_starts": "Feta Laktosfri",
+   "line2_contains": "150g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "potatis": [
+  {
+   "query": "potatis fast",
+   "name_starts": "Potatis Fast Klass 1",
+   "line2_contains": "GARANT, 2kg",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "kalrot": [
+  {
+   "query": "kålrot",
+   "name_starts": "Kålrot",
+   "line2_contains": "",
+   "count": 1,
+   "kg": 0.7
+  }
+ ],
+ "morot": [
+  {
+   "query": "morötter",
+   "name_starts": "Morötter Klass 1",
+   "line2_contains": "GARANT, 500g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "lok": [
+  {
+   "query": "gul lök",
+   "name_starts": "Lök Gul i Påse",
+   "line2_contains": "GARANT, 1kg",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "vitlok": [
+  {
+   "query": "vitlök",
+   "name_starts": "Vitlök Kapsel",
+   "line2_contains": "100g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "paprika": [
+  {
+   "query": "spetspaprika",
+   "name_starts": "Spetspaprika Röd",
+   "line2_contains": "",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "tomat": [
+  {
+   "query": "babyplommon",
+   "name_starts": "Tomater Babyplommon",
+   "line2_contains": "250g",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "cocktailtomater",
+   "name_starts": "Tomater Cocktail",
+   "line2_contains": "250g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "sallok": [
+  {
+   "query": "salladslök",
+   "name_starts": "Salladslök",
+   "line2_contains": "",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "brysselkal": [
+  {
+   "query": "brysselkål",
+   "name_starts": "Brysselkål Klass 1",
+   "line2_contains": "400g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "gurka": [
+  {
+   "query": "gurka",
+   "name_starts": "Gurka Import",
+   "line2_contains": "",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "isberg": [
+  {
+   "query": "isberg",
+   "name_starts": "Isberg Klass 1",
+   "line2_contains": "125g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "citron": [
+  {
+   "query": "citron",
+   "name_starts": "Citron Klass 1",
+   "line2_contains": "",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "pasta": [
+  {
+   "query": "fusilli",
+   "name_starts": "Fusilli Pasta",
+   "line2_contains": "MONTE CASTELLO",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "nudlar": [
+  {
+   "query": "äggnudlar",
+   "name_starts": "Äggnudlar",
+   "line2_contains": "SPICEFIELD, 250g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "ris": [
+  {
+   "query": "jasminris eko",
+   "name_starts": "Jasminris",
+   "line2_contains": "GARANT EKO, 500g",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "jasminris",
+   "name_starts": "Jasminris",
+   "line2_contains": "GARANT, 1kg",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "kikarter": [
+  {
+   "query": "kikärter",
+   "name_starts": "Kikärter Ekologiska",
+   "line2_contains": "GARANT EKO",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "kikärter",
+   "name_starts": "Kikärter Naturella",
+   "line2_contains": "GARANT",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "krossade": [
+  {
+   "query": "krossade tomater",
+   "name_starts": "Tomater Krossade",
+   "line2_contains": "ELDORADO, 500g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "kokos": [
+  {
+   "query": "kokosmjölk",
+   "name_starts": "Kokosmjölk 7%",
+   "line2_contains": "SPICEFIELD, 400ml",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "kokosmjölk",
+   "name_starts": "Kokosmjölk 6%",
+   "line2_contains": "SPICEFIELD, 375ml",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "curry": [
+  {
+   "query": "red curry paste",
+   "name_starts": "Red Curry Paste",
+   "line2_contains": "GARANT",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "soja": [
+  {
+   "query": "sojasås",
+   "name_starts": "Mörk Sojasås",
+   "line2_contains": "ELDORADO, 500ml",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "senap": [
+  {
+   "query": "senap",
+   "name_starts": "Senap Sötstark",
+   "line2_contains": "500g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "tortilla": [
+  {
+   "query": "tortilla",
+   "name_starts": "Tortilla Original Medium 8",
+   "line2_contains": "GARANT",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "tacosas": [
+  {
+   "query": "tacosås",
+   "name_starts": "Tacosås Medium",
+   "line2_contains": "GARANT",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "tacokrydda": [
+  {
+   "query": "tacokrydda",
+   "name_starts": "Taco Kryddmix Original",
+   "line2_contains": "GARANT, 30g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "majs": [
+  {
+   "query": "majs",
+   "name_starts": "Majskorn",
+   "line2_contains": "ELDORADO, 340",
+   "count": 1,
+   "kg": null
+  }
+ ]
+}

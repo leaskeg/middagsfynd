@@ -1,0 +1,824 @@
+{
+ "willys-sodertalje": {
+  "kyck": {
+   "label": "Kycklingbröstfilé 2 kg, Ivars",
+   "ord": 109,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "flask": {
+   "label": "Fläskfärs 800 g, Garant",
+   "ord": 59.9,
+   "off": null,
+   "mem": 39.9,
+   "until": "2026-12-20",
+   "cond": null
+  },
+  "not": {
+   "label": "Nötfärs 20 % 800 g, Irland",
+   "ord": 99.9,
+   "off": null,
+   "mem": 79.9,
+   "until": "2026-12-25",
+   "cond": null
+  },
+  "prins": {
+   "label": "Prinskorv 900 g, Garant",
+   "ord": 69.9,
+   "off": null,
+   "mem": 54.9,
+   "until": "2026-12-25",
+   "cond": null
+  },
+  "bacon": {
+   "label": "Bacon 3-pack 360 g, Eldorado",
+   "ord": 29.9,
+   "off": 26.9,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": null
+  },
+  "lax": {
+   "label": "Laxfilé fryst 4×125 g, Omega",
+   "ord": 99.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "agg": {
+   "label": "Ägg 15-p, Garant",
+   "ord": 39.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "gradde": {
+   "label": "Vispgrädde laktosfri 5 dl, Valio",
+   "ord": 29.9,
+   "off": null,
+   "mem": 19.9,
+   "until": "2026-12-20",
+   "cond": null
+  },
+  "feta": {
+   "label": "Feta laktosfri 150 g, Garant",
+   "ord": 25.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "potatis": {
+   "label": "Fast potatis 2 kg, Garant",
+   "ord": 27.9,
+   "off": null,
+   "mem": 19.9,
+   "until": "2026-12-25",
+   "cond": null
+  },
+  "kalrot": {
+   "label": "Kålrot ca 700 g",
+   "ord": 17.43,
+   "off": 5.53,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": null
+  },
+  "morot": {
+   "label": "Morötter 500 g, Garant",
+   "ord": 9.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "lok": {
+   "label": "Gul lök 1 kg, Garant",
+   "ord": 9.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "vitlok": {
+   "label": "Vitlök kapsel 100 g",
+   "ord": 12.9,
+   "off": 9.9,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": null
+  },
+  "paprika": {
+   "label": "Spetspaprika röd",
+   "ord": 19.9,
+   "off": 14.9,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": null
+  },
+  "tomat": {
+   "label": "Babyplommontomater 250 g",
+   "ord": 21.9,
+   "off": 14.9,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": null
+  },
+  "sallok": {
+   "label": "Salladslök (2 för 15 kr)",
+   "ord": 14.9,
+   "off": 7.5,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": null
+  },
+  "brysselkal": {
+   "label": "Brysselkål 400 g",
+   "ord": 17.9,
+   "off": 9.9,
+   "mem": null,
+   "until": "2026-12-25",
+   "cond": null
+  },
+  "gurka": {
+   "label": "Gurka",
+   "ord": 14.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "isberg": {
+   "label": "Isbergssallad",
+   "ord": 14.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "citron": {
+   "label": "Citron",
+   "ord": 5.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "pasta": {
+   "label": "Fusilli 500 g, Monte Castello",
+   "ord": 7.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "nudlar": {
+   "label": "Äggnudlar 250 g, Spicefield",
+   "ord": 8.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "ris": {
+   "label": "Jasminris eko 500 g, Garant",
+   "ord": 24.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "kikarter": {
+   "label": "Kikärter eko 380 g, Garant (2 för 20)",
+   "ord": 11.9,
+   "off": 10,
+   "mem": null,
+   "until": "2026-12-25",
+   "cond": null
+  },
+  "krossade": {
+   "label": "Krossade tomater 500 g, Eldorado",
+   "ord": 7.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "kokos": {
+   "label": "Kokosmjölk 375–400 ml, Spicefield",
+   "ord": 10.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "curry": {
+   "label": "Red curry paste 110 g, Garant",
+   "ord": 18.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "soja": {
+   "label": "Mörk sojasås 500 ml, Eldorado",
+   "ord": 19.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "senap": {
+   "label": "Senap sötstark 500 g, Johnny's",
+   "ord": 19.9,
+   "off": 17.9,
+   "mem": null,
+   "until": "2026-12-25",
+   "cond": null
+  },
+  "tortilla": {
+   "label": "Tortilla medium 8-p, Garant",
+   "ord": 11.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "tacosas": {
+   "label": "Tacosås medium 230 g, Garant",
+   "ord": 11.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "tacokrydda": {
+   "label": "Taco kryddmix 30 g, Garant",
+   "ord": 7.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "majs": {
+   "label": "Majskorn 340 g, Eldorado",
+   "ord": 8.5,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  }
+ },
+ "ica-maxi-moraberg": {
+  "kyck": {
+   "label": "2 × Kycklingbröstfilé 1 kg, ICA",
+   "ord": 175.8,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "flask": {
+   "label": "Fläskfärs 20 % 1 kg, ICA",
+   "ord": 65.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "not": {
+   "label": "Nötfärs 12 % 1 kg, ICA",
+   "ord": 152,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "prins": {
+   "label": "3 × Prinskorv 300 g, ICA",
+   "ord": 75,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "bacon": {
+   "label": "Bacon tärnad 350 g, ICA",
+   "ord": 37.6,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "lax": {
+   "label": "Laxfilé fryst 500 g, Pacific",
+   "ord": 94.5,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "agg": {
+   "label": "Ägg 15-p, ICA",
+   "ord": 41.3,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "gradde": {
+   "label": "Vispgrädde laktosfri 5 dl, ICA",
+   "ord": 28.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "feta": {
+   "label": "Vitost laktosfri 200 g, Apetina",
+   "ord": 26.1,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "potatis": {
+   "label": "Fast potatis 2 kg, ICA",
+   "ord": 24.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "kalrot": {
+   "label": "Kålrot ca 700 g (24,90 kr/kg)",
+   "ord": 17.43,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "morot": {
+   "label": "Morötter 500 g, ICA",
+   "ord": 9.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "lok": {
+   "label": "Gul lök 1 kg, ICA",
+   "ord": 9.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "vitlok": {
+   "label": "Vitlök 250 g, ICA",
+   "ord": 26.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "paprika": {
+   "label": "Röd spetspaprika, ICA",
+   "ord": 19.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "tomat": {
+   "label": "Babyplommontomater 250 g, ICA",
+   "ord": 21.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "sallok": {
+   "label": "Salladslök, ICA",
+   "ord": 14.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "brysselkal": {
+   "label": "Brysselkål 500 g, ICA",
+   "ord": 22.9,
+   "off": 15,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": null
+  },
+  "gurka": {
+   "label": "Gurka, ICA",
+   "ord": 14.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "isberg": {
+   "label": "Isbergssallad (ca 500 g)",
+   "ord": 14.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "citron": {
+   "label": "Citron, ICA",
+   "ord": 6.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "pasta": {
+   "label": "Spirali 500 g, ICA",
+   "ord": 11.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "nudlar": {
+   "label": "Äggnudlar 250 g, ICA Asia",
+   "ord": 8.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "ris": {
+   "label": "Jasminris 1 kg, ICA",
+   "ord": 31.4,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "kikarter": {
+   "label": "Kikärtor 380 g, ICA",
+   "ord": 9.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "krossade": {
+   "label": "Krossade tomater 500 g, ICA Basic",
+   "ord": 7.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "kokos": {
+   "label": "Kokosmjölk 400 ml, ICA Asia",
+   "ord": 11.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "curry": {
+   "label": "Currypasta röd 114 g, ICA Asia",
+   "ord": 20.75,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "soja": {
+   "label": "Mushroom soja 500 ml, Pearl River",
+   "ord": 29.55,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "senap": {
+   "label": "Senap 220 g, Slotts",
+   "ord": 14.1,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "tortilla": {
+   "label": "Tortilla medium 8-p, ICA",
+   "ord": 11.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "tacosas": {
+   "label": "Taco sauce 230 g, Santa Maria",
+   "ord": 15.1,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "tacokrydda": {
+   "label": "Taco kryddmix 28 g, Santa Maria",
+   "ord": 12.25,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "majs": {
+   "label": "Majskorn 3-pack, ICA Basic",
+   "ord": 19.85,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  }
+ },
+ "ica-maxi-vasa": {
+  "kyck": {
+   "label": "2 × Kycklingbröstfilé 1 kg, ICA",
+   "ord": 175.88,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "flask": {
+   "label": "2 × Fläskfärs 20 % 500 g, ICA",
+   "ord": 85.18,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "not": {
+   "label": "Nötfärs 12 % 1 kg, ICA",
+   "ord": 152,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "prins": {
+   "label": "2 × Prinskorv 600 g, Scan",
+   "ord": 102.1,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "bacon": {
+   "label": "Bacon 3-pack 420 g, ICA",
+   "ord": 36.04,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "lax": {
+   "label": "Laxfilé fryst 500 g, Pacific",
+   "ord": 94.55,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "agg": {
+   "label": "Gårdsägg frigående M/L",
+   "ord": 39.33,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "gradde": {
+   "label": "Vispgrädde laktosfri 5 dl, ICA",
+   "ord": 28.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "feta": {
+   "label": "Vitost laktosfri 200 g, Apetina",
+   "ord": 26.1,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "potatis": {
+   "label": "Fast potatis 2 kg, ICA",
+   "ord": 27.9,
+   "off": 25,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": null
+  },
+  "kalrot": {
+   "label": "Kålrot ca 700 g (25,90 kr/kg)",
+   "ord": 18.13,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "morot": {
+   "label": "Morötter 500 g, ICA",
+   "ord": 10.3,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "lok": {
+   "label": "Gul lök 1 kg, ICA",
+   "ord": 9.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "vitlok": {
+   "label": "Vitlök 250 g, ICA",
+   "ord": 27.98,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "paprika": {
+   "label": "Röd spetspaprika, ICA",
+   "ord": 25.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "tomat": {
+   "label": "Babyplommontomater 250 g, ICA",
+   "ord": 21.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "sallok": {
+   "label": "Salladslök, ICA",
+   "ord": 13.4,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "brysselkal": {
+   "label": "Brysselkål 500 g, ICA",
+   "ord": 25.9,
+   "off": 15,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": null
+  },
+  "gurka": {
+   "label": "Gurka, ICA",
+   "ord": 14.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "isberg": {
+   "label": "Isbergssallad (ca 440 g)",
+   "ord": 13.16,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "citron": {
+   "label": "Citron, ICA",
+   "ord": 6.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "pasta": {
+   "label": "Spirali 500 g, ICA",
+   "ord": 11.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "nudlar": {
+   "label": "Äggnudlar 250 g, ICA Asia",
+   "ord": 8.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "ris": {
+   "label": "Jasminris 1 kg, ICA",
+   "ord": 33.29,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "kikarter": {
+   "label": "Kikärtor 380 g, ICA",
+   "ord": 9.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "krossade": {
+   "label": "Krossade tomater 500 g, ICA Basic",
+   "ord": 8.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "kokos": {
+   "label": "Kokosmjölk 400 ml, ICA Asia",
+   "ord": 11.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "curry": {
+   "label": "Currypasta röd 114 g, ICA Asia",
+   "ord": 20.77,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "soja": {
+   "label": "Mushroom soja 500 ml, Pearl River",
+   "ord": 29.58,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "senap": {
+   "label": "Senap 220 g, Slotts",
+   "ord": 14.1,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "tortilla": {
+   "label": "Tortilla medium 8-p, ICA",
+   "ord": 11.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "tacosas": {
+   "label": "Taco sauce 230 g, Santa Maria",
+   "ord": 15.15,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "tacokrydda": {
+   "label": "Taco kryddmix 28 g, Santa Maria",
+   "ord": 12.25,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "majs": {
+   "label": "Majskorn 3-pack, ICA Basic",
+   "ord": 19.88,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  }
+ }
+}

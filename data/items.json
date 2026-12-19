@@ -1,0 +1,172 @@
+{
+ "kyck": {
+  "name": "Kycklingfilé (fryst)",
+  "unit": "2 kg",
+  "category": "Kött & chark"
+ },
+ "flask": {
+  "name": "Fläskfärs",
+  "unit": "800 g–1 kg",
+  "category": "Kött & chark"
+ },
+ "not": {
+  "name": "Nötfärs",
+  "unit": "800 g–1 kg",
+  "category": "Kött & chark"
+ },
+ "prins": {
+  "name": "Prinskorv",
+  "unit": "ca 900 g",
+  "category": "Kött & chark"
+ },
+ "bacon": {
+  "name": "Bacon",
+  "unit": "ca 350–420 g",
+  "category": "Kött & chark"
+ },
+ "lax": {
+  "name": "Laxfilé (fryst)",
+  "unit": "4 bitar, ca 500 g",
+  "category": "Kött & chark"
+ },
+ "agg": {
+  "name": "Ägg",
+  "unit": "12–15 st",
+  "category": "Mejeri & ägg"
+ },
+ "gradde": {
+  "name": "Laktosfri vispgrädde",
+  "unit": "5 dl",
+  "category": "Mejeri & ägg"
+ },
+ "feta": {
+  "name": "Laktosfri fetaost",
+  "unit": "150–200 g",
+  "category": "Mejeri & ägg"
+ },
+ "potatis": {
+  "name": "Fast potatis",
+  "unit": "2 kg",
+  "category": "Frukt & grönt"
+ },
+ "kalrot": {
+  "name": "Kålrot",
+  "unit": "1 st, ca 700 g",
+  "category": "Frukt & grönt"
+ },
+ "morot": {
+  "name": "Morötter",
+  "unit": "500 g",
+  "category": "Frukt & grönt"
+ },
+ "lok": {
+  "name": "Gul lök",
+  "unit": "1 kg",
+  "category": "Frukt & grönt"
+ },
+ "vitlok": {
+  "name": "Vitlök",
+  "unit": "1 st",
+  "category": "Frukt & grönt"
+ },
+ "paprika": {
+  "name": "Röd spetspaprika",
+  "unit": "1 st",
+  "category": "Frukt & grönt"
+ },
+ "tomat": {
+  "name": "Babyplommontomater",
+  "unit": "250 g",
+  "category": "Frukt & grönt"
+ },
+ "sallok": {
+  "name": "Salladslök",
+  "unit": "1 knippe",
+  "category": "Frukt & grönt"
+ },
+ "brysselkal": {
+  "name": "Brysselkål",
+  "unit": "400–500 g",
+  "category": "Frukt & grönt"
+ },
+ "gurka": {
+  "name": "Gurka",
+  "unit": "1 st",
+  "category": "Frukt & grönt"
+ },
+ "isberg": {
+  "name": "Isbergssallad",
+  "unit": "1 st",
+  "category": "Frukt & grönt"
+ },
+ "citron": {
+  "name": "Citron",
+  "unit": "1 st",
+  "category": "Frukt & grönt"
+ },
+ "pasta": {
+  "name": "Pasta (fusilli)",
+  "unit": "500 g",
+  "category": "Skafferi"
+ },
+ "nudlar": {
+  "name": "Äggnudlar",
+  "unit": "250 g",
+  "category": "Skafferi"
+ },
+ "ris": {
+  "name": "Jasminris",
+  "unit": "500 g–1 kg",
+  "category": "Skafferi"
+ },
+ "kikarter": {
+  "name": "Kikärter",
+  "unit": "1 burk",
+  "category": "Skafferi"
+ },
+ "krossade": {
+  "name": "Krossade tomater",
+  "unit": "500 g",
+  "category": "Skafferi"
+ },
+ "kokos": {
+  "name": "Kokosmjölk",
+  "unit": "400 ml",
+  "category": "Skafferi"
+ },
+ "curry": {
+  "name": "Röd currypasta",
+  "unit": "1 burk",
+  "category": "Skafferi"
+ },
+ "soja": {
+  "name": "Sojasås",
+  "unit": "1 flaska",
+  "category": "Skafferi"
+ },
+ "senap": {
+  "name": "Senap",
+  "unit": "1 st",
+  "category": "Skafferi"
+ },
+ "tortilla": {
+  "name": "Tortillabröd",
+  "unit": "8 st",
+  "category": "Skafferi"
+ },
+ "tacosas": {
+  "name": "Tacosås",
+  "unit": "1 burk",
+  "category": "Skafferi"
+ },
+ "tacokrydda": {
+  "name": "Tacokrydda",
+  "unit": "1 påse",
+  "category": "Skafferi"
+ },
+ "majs": {
+  "name": "Majs",
+  "unit": "1 burk",
+  "category": "Skafferi"
+ }
+}

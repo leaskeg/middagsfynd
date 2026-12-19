@@ -1,0 +1,53 @@
+{
+  "_comment": "Middagsfynd-inställningar. Lägg till butiker under 'stores', välj område under 'location'.",
+  "brand": {
+    "name": "Middagsfynd",
+    "tagline": "Veckans middagar, byggda på veckans fynd."
+  },
+  "location": {
+    "_comment": "Ange city ELLER lat/lon. Används för att hitta butiker automatiskt när 'auto_find_stores' är på.",
+    "city": "Södertälje",
+    "lat": null,
+    "lon": null,
+    "radius_km": 10,
+    "auto_find_stores": false
+  },
+  "household": {
+    "portions": 3,
+    "dinners_per_week": 7,
+    "diet": {
+      "lactose_free": true,
+      "no_shellfish": true
+    }
+  },
+  "planner": {
+    "max_per_protein": 2,
+    "use_offers": true
+  },
+  "stores": [
+    {
+      "id": "willys-sodertalje",
+      "adapter": "willys",
+      "name": "Willys",
+      "label": "",
+      "store_id": "2138",
+      "note": "Willys Hamn, Weda och Vasa i Södertälje har samma priser."
+    },
+    {
+      "id": "ica-maxi-moraberg",
+      "adapter": "ica",
+      "name": "Maxi",
+      "label": "Moraberg",
+      "slug": "maxi-ica-stormarknad-moraberg-1003735"
+    },
+    {
+      "id": "ica-maxi-vasa",
+      "adapter": "ica",
+      "name": "Maxi",
+      "label": "Vasa",
+      "slug": "maxi-ica-stormarknad-vasa-handelsplats-1004109"
+    }
+  ],
+  "offer_sources": [],
+  "output_dir": "site"
+}

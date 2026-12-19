@@ -1,0 +1,161 @@
+# Middagsfynd
+
+**Veckans middagar, byggda på veckans fynd.**
+
+Middagsfynd läser veckans erbjudanden från dina matbutiker, väljer sju middagar som
+blir billiga just den veckan, räknar ut vad allt kostar i varje butik och bygger
+en mobilapp (en enda HTML-fil) med:
+
+- veckomeny med recept steg för steg, och **Byt rätt** för varje dag
+- inköpslista i två steg: *Vad har du hemma?* → *I butiken* (checklista)
+- prisjämförelse mellan butikerna, med erbjudanden och medlemspriser som går att slå av
+
+## Kom igång
+
+```bash
+pip install -r requirements.txt
+python -m middagsfynd              # hämtar priser och bygger site/index.html
+python -m middagsfynd --offline    # testkörning utan nätet (data/snapshot.json)
+```
+
+Öppna `site/index.html` i webbläsaren, eller lägg mappen `site/` på valfri webbhost.
+
+Fler val:
+
+| Flagga | Vad den gör |
+|---|---|
+| `--monday 2027-01-04` | Bygger en viss vecka (standard: innevarande, eller nästa om det är helg) |
+| `--plan kpasta,tacos,...` | Egen meny, hoppar över planeraren (nycklar finns i `data/recipes.json`) |
+| `--out mapp` | Var appen hamnar |
+| `--config fil.json` | Annan inställningsfil |
+
+## Köra automatiskt varje vecka
+
+**GitHub (gratis):** lägg projektet i ett GitHub-repo, slå på *Settings → Pages → Source: GitHub Actions*.
+`.github/workflows/weekly.yml` kör då varje måndag morgon, bygger appen och publicerar den.
+Du kan också köra den för hand under *Actions → Bygg veckans Middagsfynd → Run workflow*.
+
+**Egen server:** lägg till i crontab (måndag 05:15):
+
+```
+15 5 * * 1  cd /sökväg/till/middagsfynd && python3 -m middagsfynd --out /var/www/middagsfynd
+```
+
+Willys och ICA släpper nya erbjudanden på måndagar. Kör hellre måndag morgon än söndag.
+
+## Så hämtas priserna
+
+| Butik | Ordinarie pris | Erbjudanden | Medlemspris |
+|---|---|---|---|
+| Willys | Live från willys.se | Live | Willys Plus, live |
+| ICA | `data/baspriser.json` | Live från ica.se/erbjudanden | ICA Stammis, live |
+
+ICA:s e-handel har en "är du människa"-kontroll och går inte att läsa automatiskt (och ska inte
+kringgås). Därför kommer ICA:s ordinarie priser från `data/baspriser.json`. Erbjudandena läses
+varje vecka från ICA:s öppna erbjudandesidor. Willys ordinarie priser sparas automatiskt till
+baspriserna efter varje körning, så de hålls färska.
+
+Om en butik inte svarar används senast kända priser, och appen byggs ändå.
+
+> Läs butikernas användarvillkor innan du kör detta offentligt. Skriptet är byggt för privat bruk,
+> gör få anrop med paus emellan och identifierar sig som `Middagsfynd/1.0`.
+
+## Bygga ut
+
+Projektet är uppdelat så att nya delar kan läggas till utan att röra resten.
+
+```
+config.json                 butiker, område, hushåll, inställningar
+data/items.json             varor (en "förpackning" per vara)
+data/recipes.json           receptbanken, med hur mycket av varje vara som går åt
+data/willys_products.json   vilka Willys-produkter som räknas som varje vara
+data/ica_offer_matching.json  hur ICA-erbjudanden matchas mot varor
+middagsfynd/stores/            en adapter per butikskedja
+middagsfynd/sources/           extra rabattkällor (tom, redo att fyllas)
+middagsfynd/location.py        ort / koordinater / hitta butiker i närheten
+middagsfynd/planner.py         väljer veckans rätter
+web/template.html, logo.svg appen och varumärket
+```
+
+**Ny butik i samma kedja:** lägg till den i `stores` i `config.json`, t.ex. en annan ICA:
+```json
+{"id": "ica-kvantum-x", "adapter": "ica", "name": "Kvantum", "label": "X", "slug": "ica-kvantum-x-1234567"}
+```
+(sluggen är adressen på butikens erbjudandesida på ica.se). Lägg också in dess baspriser i
+`data/baspriser.json`, annars används inga ICA-priser för den butiken.
+
+**Ny kedja (Coop, Lidl, Hemköp …):** skapa `middagsfynd/stores/coop.py`:
+```python
+from .base import StoreAdapter, register
+
+@register("coop")
+class CoopAdapter(StoreAdapter):
+    chain = "coop"
+    member_program = "Coop-medlem"
+    member_badge = "Medlemspris"
+
+    def prices(self, item_keys, base):
+        ...  # returnera {vara: Price(...)}
+```
+importera den i `middagsfynd/stores/__init__.py` och lägg till butiken i `config.json`. Appen visar
+automatiskt den nya butiken, dess medlemsreglage och priser.
+
+**Fler rabatter (reklamblad, rabattkoder, prisjämförelsetjänster):** skriv en `OfferSource` i
+`middagsfynd/sources/` (se instruktionen i `__init__.py`) och lägg till `{"type": "namn"}` under
+`offer_sources` i `config.json`.
+
+**Plats:**
+- *Skriva in ort:* `location.city` i `config.json`. Med `"auto_find_stores": true` frågar varje
+  adapter efter sina butiker i orten (Willys stöder det redan).
+- *Exakt position:* `location.lat`/`lon` finns förberett, liksom `distance_km()` och `geocode()`
+  i `location.py`. För att låta appen använda telefonens position behövs en liten server som tar
+  emot positionen och kör bygget för just den platsen.
+
+**Fler recept:** lägg till i `data/recipes.json`. `need` anger hur stor del av en förpackning
+receptet använder (0.5 = halva paketet). Nya varor läggs in i `items.json`, `willys_products.json`,
+`ica_offer_matching.json` och `baspriser.json`.
+
+## Tester
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+Testerna använder exempeldata med samma form som butikernas svar, så de går utan nätet.
+
+## Varumärke
+
+- Namn: **Middagsfynd**
+- Slogan: *Veckans middagar, byggda på veckans fynd.*
+- Logga: `web/logo.svg` (tallrik med mat ovanifrån och en orange prislapp)
+- Färger: grön `#1c9b57`, ljusgrön `#e6f5ec`, orange (erbjudanden) `#ff8a1f`, vit bakgrund
+- Typsnitt: Figtree (Google Fonts)
+- Stil: ljust och luftigt, mycket vitt, få linjer, rundade former
+
+Innan namnet används kommersiellt: kontrollera varumärket hos PRV/EUIPO och att domän
+(t.ex. middagsfynd.se) och app-butiksnamn är lediga.
+
+## Android-appen (Google Play)
+
+Mappen `android/` är en färdig Android-app som visar Middagsfynd.
+
+- **Paketnamn:** `se.middagsfynd.app` (kan inte ändras efter första uppladdningen till Play)
+- **Target/compile SDK:** 36 (krävs för nya appar på Google Play), minSdk 24
+- **Version:** `versionCode` 1, `versionName` 1.0.0 (höj `versionCode` vid varje uppladdning,
+  i `app/build.gradle.kts` eller med miljövariablerna `VERSION_CODE`/`VERSION_NAME`)
+
+**Veckans meny i appen.** Sätt adressen där du hostar webbappen i `android/gradle.properties`:
+`middagsfynd.siteUrl=https://…/`. Då hämtar appen varje veckas meny därifrån och visar den
+inbyggda kopian när mobilen är offline. Utan adress visar appen bara den inbyggda veckan.
+Uppdatera den inbyggda kopian med `python -m middagsfynd --android`.
+
+**Bygga AAB i Android Studio**
+1. *File → Open* → välj mappen `android/`. Låt Gradle synka klart (laddar ner det som behövs).
+2. Lägg `keystore.properties` i `android/` och peka `storeFile` på nyckeln i OneDrive.
+3. *Build → Generate Signed App Bundle or APK → Android App Bundle* → välj `release`.
+   (Eller i terminalen: `./gradlew bundleRelease`.)
+4. Filen hamnar i `android/app/build/outputs/bundle/release/app-release.aab`.
+
+**Ikoner och butiksbilder** finns i `android/app/src/main/res/mipmap-*` (adaptiv ikon med
+temaversion) och i `store/` (512×512-ikon och 1024×500-omslagsbild till Play Console).

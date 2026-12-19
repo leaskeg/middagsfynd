@@ -1,0 +1,179 @@
+package se.middagsfynd.app;
+
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.content.res.Configuration;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.window.OnBackInvokedDispatcher;
+
+import androidx.webkit.WebViewAssetLoader;
+
+/**
+ * Middagsfynd – visar webbappen i en WebView.
+ *
+ * Om SITE_URL är satt (gradle.properties: middagsfynd.siteUrl) hämtas veckans meny därifrån.
+ * Utan nät, eller om SITE_URL är tom, visas den inbyggda kopian i assets/www/.
+ * Den inbyggda kopian serveras från https://appassets.androidplatform.net så att
+ * webbappens sparade inställningar (localStorage) fungerar som på webben.
+ */
+public class MainActivity extends Activity {
+
+    private static final String LOCAL_URL = "https://appassets.androidplatform.net/assets/www/index.html";
+
+    private WebView web;
+    private WebViewAssetLoader assets;
+    private boolean usingFallback = false;
+
+    @SuppressLint("SetJavaScriptEnabled")
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        boolean night = (getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        int bg = night ? Color.parseColor("#0f1411") : Color.WHITE;
+
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(bg);
+        web = new WebView(this);
+        web.setBackgroundColor(bg);
+        root.addView(web, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+        applyInsets(root, night);
+
+        assets = new WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                .build();
+
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                return assets.shouldInterceptRequest(request.getUrl());
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri u = request.getUrl();
+                String host = u.getHost() == null ? "" : u.getHost();
+                if (host.equals("appassets.androidplatform.net") || isSiteHost(host)) return false;
+                openExternally(u);
+                return true;
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request.isForMainFrame() && !usingFallback) {
+                    usingFallback = true;
+                    view.loadUrl(LOCAL_URL);
+                }
+            }
+        });
+
+        // Android 13+ (och alltid från Android 16): tillbaka-knappen går bakåt i appen först.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, () -> {
+                        if (web.canGoBack()) web.goBack(); else finish();
+                    });
+        }
+
+        if (savedInstanceState != null) {
+            web.restoreState(savedInstanceState);
+        } else {
+            String site = BuildConfig.SITE_URL;
+            if (site == null || site.isEmpty()) {
+                usingFallback = true;
+                web.loadUrl(LOCAL_URL);
+            } else {
+                web.loadUrl(site);
+            }
+        }
+    }
+
+    private boolean isSiteHost(String host) {
+        String site = BuildConfig.SITE_URL;
+        if (site == null || site.isEmpty()) return false;
+        String siteHost = Uri.parse(site).getHost();
+        return siteHost != null && siteHost.equalsIgnoreCase(host);
+    }
+
+    private void openExternally(Uri u) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, u));
+        } catch (ActivityNotFoundException ignored) {
+            // Ingen app kan öppna länken – gör ingenting.
+        }
+    }
+
+    /** Android 15+ ritar appen bakom status- och navigationsfältet; lägg till marginal så inget döljs. */
+    private void applyInsets(View root, boolean night) {
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            int top, bottom, left, right;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                android.graphics.Insets bars = insets.getInsets(
+                        WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                top = bars.top; bottom = bars.bottom; left = bars.left; right = bars.right;
+            } else {
+                top = insets.getSystemWindowInsetTop();
+                bottom = insets.getSystemWindowInsetBottom();
+                left = insets.getSystemWindowInsetLeft();
+                right = insets.getSystemWindowInsetRight();
+            }
+            v.setPadding(left, top, right, bottom);
+            return insets;
+        });
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !night) {
+            WindowInsetsController c = getWindow().getInsetsController();
+            if (c != null) {
+                int light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                        | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                c.setSystemBarsAppearance(light, light);
+            }
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        web.saveState(outState);
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public void onBackPressed() {
+        if (web.canGoBack()) {
+            web.goBack();
+        } else {
+            super.onBackPressed();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (web != null) web.destroy();
+        super.onDestroy();
+    }
+}

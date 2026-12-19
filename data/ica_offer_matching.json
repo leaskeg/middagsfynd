@@ -1,0 +1,364 @@
+{
+ "exclude": [
+  "färdigrätt",
+  "gratäng",
+  "chips",
+  "snacks",
+  "sås ",
+  "pizza",
+  "soppa",
+  "dip",
+  "sötpotatis",
+  "potatismos",
+  "pommes",
+  "rödbet",
+  "kycklingfärs",
+  "nuggets",
+  "kallrökt",
+  "varmrökt",
+  "gravad",
+  "minimajs",
+  "majskyckling"
+ ],
+ "items": {
+  "kyck": [
+   {
+    "words": [
+     "kycklingbröstfilé"
+    ],
+    "count": 2,
+    "kg": null
+   },
+   {
+    "words": [
+     "kycklingfilé"
+    ],
+    "count": 2,
+    "kg": null
+   }
+  ],
+  "flask": [
+   {
+    "words": [
+     "fläskfärs"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "not": [
+   {
+    "words": [
+     "nötfärs"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "prins": [
+   {
+    "words": [
+     "prinskorv"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "bacon": [
+   {
+    "words": [
+     "bacon"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "lax": [
+   {
+    "words": [
+     "laxfilé"
+    ],
+    "count": 1,
+    "kg": null
+   },
+   {
+    "words": [
+     "lax",
+     "fryst"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "agg": [
+   {
+    "words": [
+     "ägg"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "gradde": [
+   {
+    "words": [
+     "vispgrädde",
+     "laktosfri"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "feta": [
+   {
+    "words": [
+     "laktosfri",
+     "vitost"
+    ],
+    "count": 1,
+    "kg": null
+   },
+   {
+    "words": [
+     "laktosfri",
+     "feta"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "potatis": [
+   {
+    "words": [
+     "potatis"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "kalrot": [
+   {
+    "words": [
+     "kålrot"
+    ],
+    "count": 1,
+    "kg": 0.7
+   }
+  ],
+  "morot": [
+   {
+    "words": [
+     "morötter"
+    ],
+    "count": 1,
+    "kg": 0.5
+   }
+  ],
+  "lok": [
+   {
+    "words": [
+     "gul lök"
+    ],
+    "count": 1,
+    "kg": 1.0
+   }
+  ],
+  "vitlok": [
+   {
+    "words": [
+     "vitlök"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "paprika": [
+   {
+    "words": [
+     "paprika"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "tomat": [
+   {
+    "words": [
+     "babyplommon"
+    ],
+    "count": 1,
+    "kg": null
+   },
+   {
+    "words": [
+     "körsbärstomater"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "sallok": [
+   {
+    "words": [
+     "salladslök"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "brysselkal": [
+   {
+    "words": [
+     "brysselkål"
+    ],
+    "count": 1,
+    "kg": 0.5
+   }
+  ],
+  "gurka": [
+   {
+    "words": [
+     "gurka"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "isberg": [
+   {
+    "words": [
+     "isberg"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "citron": [
+   {
+    "words": [
+     "citron"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "pasta": [
+   {
+    "words": [
+     "pasta"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "nudlar": [
+   {
+    "words": [
+     "nudlar"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "ris": [
+   {
+    "words": [
+     "jasminris"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "kikarter": [
+   {
+    "words": [
+     "kikärt"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "krossade": [
+   {
+    "words": [
+     "krossade tomater"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "kokos": [
+   {
+    "words": [
+     "kokosmjölk"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "curry": [
+   {
+    "words": [
+     "currypasta"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "soja": [
+   {
+    "words": [
+     "soja"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "senap": [
+   {
+    "words": [
+     "senap"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "tortilla": [
+   {
+    "words": [
+     "tortilla"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "tacosas": [
+   {
+    "words": [
+     "tacosås"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "tacokrydda": [
+   {
+    "words": [
+     "taco",
+     "krydd"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "majs": [
+   {
+    "words": [
+     "majs"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ]
+ }
+}

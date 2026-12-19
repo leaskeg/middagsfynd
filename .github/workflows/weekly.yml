@@ -1,0 +1,50 @@
+name: Bygg veckans Middagsfynd
+
+on:
+  schedule:
+    # Varje måndag 04:15 UTC (05:15 svensk vintertid, 06:15 sommartid) när veckans erbjudanden har startat.
+    # Vill du hellre köra söndag kväll: "15 18 * * 0"
+    - cron: "15 4 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: middagsfynd
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q tests
+      - name: Bygg appen
+        run: python -m middagsfynd --out site
+      - name: Spara uppdaterade baspriser
+        run: |
+          git config user.name "middagsfynd-bot"
+          git config user.email "middagsfynd-bot@users.noreply.github.com"
+          git add data/baspriser.json
+          git diff --cached --quiet || git commit -m "Baspriser $(date +%F)"
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

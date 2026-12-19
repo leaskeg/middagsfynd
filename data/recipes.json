@@ -1,0 +1,424 @@
+{
+ "kpasta": {
+  "title": "Krämig kycklingpasta med spetspaprika",
+  "minutes": 30,
+  "tag": "Barnfavorit",
+  "protein": "kyckling",
+  "need": {
+   "kyck": 0.35,
+   "gradde": 0.5,
+   "pasta": 1,
+   "paprika": 1,
+   "tomat": 1,
+   "lok": 0.2,
+   "vitlok": 0.3
+  },
+  "ingredients": [
+   "700 g kycklingfilé (tinad)",
+   "500 g fusilli",
+   "1 röd spetspaprika",
+   "250 g babyplommontomater",
+   "1 gul lök",
+   "2 vitlöksklyftor",
+   "2,5 dl laktosfri vispgrädde"
+  ],
+  "steps": [
+   "Koka pastan enligt paketet.",
+   "Skär kycklingen i bitar och stek i olja tills den fått färg, ca 6 min. Salta och peppra.",
+   "Lägg i hackad lök, strimlad paprika och pressad vitlök och stek 3 min.",
+   "Häll i grädden och de halverade tomaterna och låt sjuda i 5 min.",
+   "Vänd ner pastan och servera."
+  ],
+  "tip": "Kycklingpaketet är på 2 kg. Lägg det du inte använder i frysen."
+ },
+ "fwok": {
+  "title": "Fläskfärswok med äggnudlar",
+  "minutes": 25,
+  "tag": "Snabbast",
+  "protein": "flask",
+  "need": {
+   "flask": 0.5,
+   "nudlar": 1,
+   "morot": 0.4,
+   "sallok": 1,
+   "vitlok": 0.3,
+   "soja": 0.3
+  },
+  "ingredients": [
+   "400 g fläskfärs",
+   "250 g äggnudlar",
+   "2 morötter",
+   "1 knippe salladslök",
+   "2 vitlöksklyftor",
+   "4 msk sojasås",
+   "1 tsk socker"
+  ],
+  "steps": [
+   "Koka nudlarna och häll av.",
+   "Stek färsen smulig på hög värme.",
+   "Lägg i strimlade morötter, pressad vitlök och den vita delen av salladslöken. Woka 3 min.",
+   "Rör ner soja, socker och nudlarna. Toppa med den gröna delen av salladslöken."
+  ],
+  "tip": "Den andra halvan av fläskfärsen räcker till fläskfärsbiffarna."
+ },
+ "biffar": {
+  "title": "Fläskfärsbiffar med brysselkål och gräddsås",
+  "minutes": 45,
+  "tag": "Husmanskost",
+  "protein": "flask",
+  "need": {
+   "flask": 0.5,
+   "agg": 0.1,
+   "lok": 0.2,
+   "potatis": 0.4,
+   "brysselkal": 1,
+   "gradde": 0.5,
+   "soja": 0.1
+  },
+  "ingredients": [
+   "400 g fläskfärs",
+   "1 ägg",
+   "1 gul lök",
+   "800 g fast potatis",
+   "400 g brysselkål",
+   "2,5 dl laktosfri vispgrädde",
+   "1 msk sojasås"
+  ],
+  "steps": [
+   "Koka potatisen.",
+   "Blanda färs, ägg, finriven lök, salt och peppar. Forma 8 biffar.",
+   "Stek biffarna i olja, 4 min per sida. Lägg dem på ett fat.",
+   "Halvera brysselkålen och stek den i samma panna i 5 min.",
+   "Häll grädde och soja i pannan och låt sjuda till en sås. Servera med biffar och potatis."
+  ],
+  "tip": "Riven lök i färsen gör biffarna saftiga, så du behöver ingen mjölk eller ströbröd."
+ },
+ "prinsugn": {
+  "title": "Ugnsrostad prinskorv med rotfrukter",
+  "minutes": 45,
+  "tag": "Ugnsrätt",
+  "protein": "korv",
+  "need": {
+   "prins": 1,
+   "potatis": 0.4,
+   "kalrot": 1,
+   "morot": 0.6,
+   "lok": 0.2,
+   "senap": 1
+  },
+  "ingredients": [
+   "900 g prinskorv",
+   "800 g fast potatis",
+   "1 kålrot (ca 700 g)",
+   "3 morötter",
+   "1 gul lök",
+   "2 msk olja",
+   "Senap"
+  ],
+  "steps": [
+   "Sätt ugnen på 225 °C.",
+   "Skär potatis, kålrot och morötter i bitar och löken i klyftor. Vänd med olja och salt på en plåt.",
+   "Rosta i 25 min.",
+   "Lägg prinskorven ovanpå och rosta 10 min till. Servera med senap."
+  ],
+  "tip": "Prinskorven är laktosfri. Allt tillagas på en plåt, så disken blir liten."
+ },
+ "kcurry": {
+  "title": "Kycklingcurry med kikärter",
+  "minutes": 40,
+  "tag": "Mustig",
+  "protein": "kyckling",
+  "need": {
+   "kyck": 0.35,
+   "curry": 1,
+   "kokos": 1,
+   "krossade": 1,
+   "kikarter": 2,
+   "lok": 0.2,
+   "ris": 0.5
+  },
+  "ingredients": [
+   "700 g kycklingfilé (tinad)",
+   "2–3 msk röd currypasta",
+   "400 ml kokosmjölk",
+   "500 g krossade tomater",
+   "2 burkar kikärter",
+   "1 gul lök",
+   "3 dl jasminris"
+  ],
+  "steps": [
+   "Koka riset.",
+   "Fräs hackad lök och currypasta i olja i 2 min.",
+   "Lägg i kycklingen i bitar och bryn den.",
+   "Häll i kokosmjölk, tomater och sköljda kikärter och låt sjuda i 20 min."
+  ],
+  "tip": "Börja med 2 msk currypasta så att det passar barnet."
+ },
+ "pytt": {
+  "title": "Baconpytt med stekt ägg",
+  "minutes": 35,
+  "tag": "Restmat",
+  "protein": "flask",
+  "need": {
+   "bacon": 1,
+   "potatis": 0.45,
+   "lok": 0.2,
+   "sallok": 1,
+   "agg": 0.2
+  },
+  "ingredients": [
+   "ca 350 g bacon",
+   "900 g fast potatis",
+   "1 gul lök",
+   "1 knippe salladslök",
+   "3 ägg"
+  ],
+  "steps": [
+   "Tärna potatisen (gärna kokt potatis som blivit över) och stek gyllene i olja, ca 15 min.",
+   "Stek baconbitar och hackad lök i en annan panna och blanda med potatisen.",
+   "Stek äggen.",
+   "Servera pytten med ägg och strö över salladslök."
+  ],
+  "tip": "Har ni potatis över från tidigare i veckan går det ännu snabbare."
+ },
+ "tacos": {
+  "title": "Tacos",
+  "minutes": 30,
+  "tag": "Mys",
+  "protein": "not",
+  "need": {
+   "not": 1,
+   "tacokrydda": 1,
+   "tacosas": 1,
+   "tortilla": 1,
+   "tomat": 1,
+   "gurka": 1,
+   "isberg": 1,
+   "majs": 1,
+   "feta": 1
+  },
+  "ingredients": [
+   "800 g nötfärs",
+   "1 påse tacokrydda",
+   "1 burk tacosås",
+   "8 tortillabröd",
+   "250 g babyplommontomater",
+   "1 gurka",
+   "1 isbergssallad",
+   "1 burk majs",
+   "Laktosfri fetaost"
+  ],
+  "steps": [
+   "Bryn färsen och tillsätt kryddan och vatten enligt påsen. Låt puttra i 5 min.",
+   "Hacka grönsakerna och lägg i skålar.",
+   "Värm bröden.",
+   "Ställ fram allt och låt alla bygga sina egna tacos."
+  ],
+  "tip": "Blir det färs över passar den i en matlåda dagen efter."
+ },
+ "bolognese": {
+  "title": "Pasta med köttfärssås",
+  "minutes": 40,
+  "tag": "Klassiker",
+  "protein": "not",
+  "need": {
+   "not": 0.75,
+   "pasta": 0.8,
+   "krossade": 1,
+   "lok": 0.2,
+   "morot": 0.4,
+   "vitlok": 0.3
+  },
+  "ingredients": [
+   "600 g nötfärs",
+   "400 g pasta",
+   "500 g krossade tomater",
+   "1 gul lök",
+   "2 morötter",
+   "1 vitlöksklyfta"
+  ],
+  "steps": [
+   "Hacka löken, riv morötterna och fräs med färsen tills den fått färg.",
+   "Rör ner pressad vitlök och de krossade tomaterna.",
+   "Låt sjuda under lock i 20 min. Smaka av med salt och peppar.",
+   "Koka pastan och servera."
+  ],
+  "tip": "De rivna morötterna gör såsen söt och barnvänlig."
+ },
+ "vcurry": {
+  "title": "Vegetarisk kikärtscurry",
+  "minutes": 35,
+  "tag": "Vegetariskt",
+  "protein": "veg",
+  "need": {
+   "kikarter": 2,
+   "kokos": 1,
+   "curry": 1,
+   "krossade": 1,
+   "lok": 0.2,
+   "paprika": 1,
+   "ris": 0.5
+  },
+  "ingredients": [
+   "2 burkar kikärter",
+   "400 ml kokosmjölk",
+   "2 msk röd currypasta",
+   "500 g krossade tomater",
+   "1 gul lök",
+   "1 röd spetspaprika",
+   "3 dl jasminris"
+  ],
+  "steps": [
+   "Koka riset.",
+   "Fräs lök, paprika och currypasta i olja i 3 min.",
+   "Häll i kokosmjölk, tomater och sköljda kikärter.",
+   "Låt sjuda i 15 min och servera med riset."
+  ],
+  "tip": "Billigt och mättande, och det smakar ännu bättre dagen efter."
+ },
+ "kwok": {
+  "title": "Kycklingwok med äggnudlar",
+  "minutes": 25,
+  "tag": "Snabb",
+  "protein": "kyckling",
+  "need": {
+   "kyck": 0.3,
+   "nudlar": 1,
+   "morot": 0.4,
+   "sallok": 1,
+   "soja": 0.3,
+   "vitlok": 0.3
+  },
+  "ingredients": [
+   "600 g kycklingfilé (tinad)",
+   "250 g äggnudlar",
+   "2 morötter",
+   "1 knippe salladslök",
+   "2 vitlöksklyftor",
+   "4 msk sojasås"
+  ],
+  "steps": [
+   "Koka nudlarna och häll av.",
+   "Strimla kycklingen och woka den på hög värme i 5 min.",
+   "Lägg i strimlade morötter, vitlök och salladslök och woka 3 min.",
+   "Rör ner soja och nudlarna och servera."
+  ],
+  "tip": "Vill någon ha det sötare, häll i lite socker eller honung."
+ },
+ "lax": {
+  "title": "Lax med senapssås och potatis",
+  "minutes": 30,
+  "tag": "Fisk",
+  "protein": "fisk",
+  "need": {
+   "lax": 1,
+   "potatis": 0.4,
+   "brysselkal": 1,
+   "gradde": 0.5,
+   "senap": 0.3,
+   "citron": 1
+  },
+  "ingredients": [
+   "4 laxfiléer (ca 500 g)",
+   "800 g fast potatis",
+   "400 g brysselkål",
+   "2,5 dl laktosfri vispgrädde",
+   "1 msk senap",
+   "1 citron"
+  ],
+  "steps": [
+   "Sätt ugnen på 200 °C och koka potatisen.",
+   "Lägg laxen i en form, salta och peppra och pressa över citron. Baka i 15–20 min (20–25 min om den är fryst).",
+   "Stek eller koka brysselkålen.",
+   "Värm grädde och senap till en sås och smaka av med citron."
+  ],
+  "tip": "Lax är fisk, inte skaldjur."
+ },
+ "ktacos": {
+  "title": "Kycklingtacos",
+  "minutes": 30,
+  "tag": "Mys",
+  "protein": "kyckling",
+  "need": {
+   "kyck": 0.3,
+   "tacokrydda": 1,
+   "tortilla": 1,
+   "tomat": 1,
+   "gurka": 1,
+   "isberg": 1,
+   "majs": 1,
+   "feta": 1
+  },
+  "ingredients": [
+   "600 g kycklingfilé (tinad)",
+   "1 påse tacokrydda",
+   "8 tortillabröd",
+   "250 g babyplommontomater",
+   "1 gurka",
+   "1 isbergssallad",
+   "1 burk majs",
+   "Laktosfri fetaost"
+  ],
+  "steps": [
+   "Strimla kycklingen och stek den.",
+   "Tillsätt tacokryddan och lite vatten och låt puttra i 3 min.",
+   "Hacka grönsakerna och värm bröden.",
+   "Ställ fram allt och låt alla bygga sina egna tacos."
+  ],
+  "tip": "Ett lättare alternativ till köttfärstacos."
+ },
+ "bpasta": {
+  "title": "Krämig baconpasta",
+  "minutes": 25,
+  "tag": "Snabb",
+  "protein": "flask",
+  "need": {
+   "bacon": 1,
+   "pasta": 0.8,
+   "gradde": 0.5,
+   "lok": 0.2,
+   "vitlok": 0.3
+  },
+  "ingredients": [
+   "ca 350 g bacon",
+   "400 g pasta",
+   "2,5 dl laktosfri vispgrädde",
+   "1 gul lök",
+   "1 vitlöksklyfta"
+  ],
+  "steps": [
+   "Koka pastan.",
+   "Stek baconbitar och hackad lök tills det är gyllene.",
+   "Häll i grädden och pressad vitlök och låt sjuda i 3 min.",
+   "Vänd ner pastan och peppra."
+  ],
+  "tip": "Toppa gärna med salladslök om du har."
+ },
+ "stroganoff": {
+  "title": "Korvstroganoff med prinskorv",
+  "minutes": 25,
+  "tag": "Klassiker",
+  "protein": "korv",
+  "need": {
+   "prins": 0.7,
+   "krossade": 1,
+   "gradde": 0.5,
+   "lok": 0.2,
+   "ris": 0.5
+  },
+  "ingredients": [
+   "600 g prinskorv",
+   "500 g krossade tomater",
+   "2,5 dl laktosfri vispgrädde",
+   "1 gul lök",
+   "3 dl jasminris"
+  ],
+  "steps": [
+   "Koka riset.",
+   "Skär korven i bitar och stek den med hackad lök.",
+   "Häll i tomaterna och grädden och låt sjuda i 8 min.",
+   "Smaka av och servera med ris."
+  ],
+  "tip": "En klassiker som barn brukar gilla."
+ }
+}
