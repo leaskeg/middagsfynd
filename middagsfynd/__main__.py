@@ -16,6 +16,7 @@ from .planner import plan_week
 from .render import app_data, render
 from .sources import get_source
 from .stores import get_adapter
+from .stores.katalog import share_names
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -100,6 +101,7 @@ def main(argv=None):
             ica = ex.submit(catalog.fetch_ica, ica_dir, cfg.get("ica_formats", []), log) if cfg.get("ica_formats") else None
             cats = cached_catalogs(a.cache, chains, date.today(), catalog.fetch_all([c for c in chains if not fetched_today(a.cache, c)], log), log)
             ica_index = ica.result() if ica else []
+            share_names(cats)
     places = {c: v["stores"] for c, v in load(places_path).items()}
     prices: dict[str, dict[str, Price]] = {}
     snapshot = load(os.path.join(data, "snapshot.json")) if a.offline else None

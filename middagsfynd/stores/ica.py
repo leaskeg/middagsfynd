@@ -96,7 +96,7 @@ def match_offer(offers, rules, exclude) -> dict | None:
         words, count, kg = r["words"], r["count"], r.get("kg")
         for o in offers:
             text = f"{o['name']} {o['brand']}".lower()
-            if not all(w in text for w in words) or any(x in text for x in exclude):
+            if not all(w in text for w in words) or any(x in text for x in [*exclude, *r.get("not", [])]):
                 continue
             if o["per_kg"] and not kg:
                 continue

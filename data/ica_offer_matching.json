@@ -465,14 +465,22 @@
      "kycklingben"
     ],
     "count": 1,
-    "kg": null
+    "kg": null,
+    "not": [
+     "grillad",
+     "krydd"
+    ]
    },
    {
     "words": [
      "kycklingklubb"
     ],
     "count": 1,
-    "kg": null
+    "kg": null,
+    "not": [
+     "grillad",
+     "krydd"
+    ]
    }
   ],
   "notgryta": [
@@ -563,7 +571,10 @@
      "chorizo"
     ],
     "count": 1,
-    "kg": null
+    "kg": null,
+    "not": [
+     "veg"
+    ]
    }
   ],
   "lovbiff": [
@@ -590,7 +601,10 @@
      "strömming"
     ],
     "count": 1,
-    "kg": 0.4
+    "kg": 0.4,
+    "not": [
+     "sur"
+    ]
    }
   ],
   "sej": [
@@ -636,7 +650,10 @@
      "tofu"
     ],
     "count": 1,
-    "kg": null
+    "kg": null,
+    "not": [
+     "korv"
+    ]
    }
   ],
   "halloumi": [
@@ -1034,14 +1051,22 @@
      "grillkorv"
     ],
     "count": 1,
-    "kg": null
+    "kg": null,
+    "not": [
+     "veg",
+     "kyckling"
+    ]
    },
    {
     "words": [
      "bratwurst"
     ],
     "count": 1,
-    "kg": null
+    "kg": null,
+    "not": [
+     "veg",
+     "kyckling"
+    ]
    }
   ],
   "lammfars": [
@@ -1059,7 +1084,11 @@
      "revben"
     ],
     "count": 1,
-    "kg": 1.0
+    "kg": 1.0,
+    "not": [
+     "jul",
+     "krydd"
+    ]
    }
   ],
   "ketchup": [

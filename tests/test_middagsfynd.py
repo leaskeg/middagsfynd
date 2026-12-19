@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from middagsfynd import catalog  # noqa: E402
 from middagsfynd.__main__ import cached_catalogs, fetched_today, main, next_monday  # noqa: E402
-from middagsfynd.stores.katalog import match  # noqa: E402
+from middagsfynd.stores.katalog import match, share_names  # noqa: E402
 from middagsfynd.planner import plan_week  # noqa: E402
 from middagsfynd.models import Price  # noqa: E402
 from middagsfynd.render import cravings, info_lines  # noqa: E402
@@ -183,6 +183,26 @@ def test_catalog_match_ignores_word_order():
     p = catalog.parse_citygross({**CG, "name": "Fusilli Pasta", "subtitle": "500G MONTE CASTELLO"})
     assert match([p], [{"name_starts": "Fusilli Pasta", "line2_contains": "MONTE CASTELLO", "count": 1, "kg": None}]).ord == 71.95
     assert match([p], [{"name_starts": "Fusilli Pasta", "line2_contains": "GARANT", "count": 1, "kg": None}]) is None
+
+
+def test_same_product_is_found_under_the_other_chains_name():
+    a = catalog.parse_axfood({**AX, "code": "9_ST", "name": "Tofu Fast Naturell", "productLine2": "GARANT EKO, 400g"})
+    c = catalog.parse_citygross({**CG, "id": "9_ST", "name": "Ekologisk Tofu", "subtitle": "400G GARANT EKO"})
+    rule = [{"name_starts": "Tofu Fast", "line2_contains": "GARANT EKO, 400g", "count": 1, "kg": None}]
+    assert match([c], rule) is None
+    share_names({"hemkop": [a], "citygross": [c]})
+    assert match([c], rule).label.startswith("Ekologisk Tofu")
+
+
+def test_ica_rules_skip_lookalikes():
+    with open(os.path.join(ROOT, "data", "ica_offer_matching.json"), encoding="utf-8") as f:
+        rules = json.load(f)
+    offer = lambda name: [{"name": name, "brand": "", "pack": "", "per_kg": False, "unit_price": 20, "regular": 30, "stammis": False,  # noqa: E731
+                           "until": None, "qty": 1, "info": ""}]
+    for item, wrong, right in (("tofu", "Vegansk korv, tofu", "Tofu naturell"), ("sill", "Surströmmingsfilé", "Strömmingsfilé"),
+                               ("chorizo", "Veg Mild Chorizo", "Chorizo")):
+        assert match_offer(offer(wrong), rules["items"][item], rules["exclude"]) is None
+        assert match_offer(offer(right), rules["items"][item], rules["exclude"])
 
 
 def test_old_catalog_drops_expired_offers(tmp_path):

@@ -24,15 +24,29 @@ def to_price(p: dict, count: int, kg: float | None) -> Price:
     return pr
 
 
+def share_names(catalogs: dict[str, list[dict]]) -> None:
+    """Samma vara (samma kod) heter olika i olika kedjor. Låt varje kedja kännas igen på alla namnen."""
+    names: dict[str, set] = {}
+    for products in catalogs.values():
+        for p in products:
+            names.setdefault(p["code"], set()).add((p["name"], p["line2"]))
+    for products in catalogs.values():
+        for p in products:
+            p["alt"] = sorted(names[p["code"]] - {(p["name"], p["line2"])})
+
+
+def _fits(name: str, line2: str, rule: dict, want: set) -> bool:
+    return name.lower().startswith(rule["name_starts"].lower()) and (
+        rule["line2_contains"].lower() in line2.lower() or want <= set(_words(line2)))
+
+
 def match(catalog: list[dict], rules: list[dict]) -> Price | None:
     """Billigaste varan som passar någon av reglerna i data/willys_products.json."""
     best = None
     for c in rules:
-        want = _words(c["line2_contains"])
+        want = set(_words(c["line2_contains"]))
         for p in catalog:
-            if not p["name"].lower().startswith(c["name_starts"].lower()):
-                continue
-            if c["line2_contains"].lower() not in p["line2"].lower() and not set(want) <= set(_words(p["line2"])):
+            if not any(_fits(name, line2, c, want) for name, line2 in [(p["name"], p["line2"]), *p.get("alt", [])]):
                 continue
             pr = to_price(p, c["count"], c.get("kg"))
             if best is None or pr.best() < best.best():
