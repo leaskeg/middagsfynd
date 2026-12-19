@@ -38,6 +38,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private WebViewAssetLoader assets;
     private boolean usingFallback = false;
+    private boolean clearHistoryOnce = false;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -96,8 +97,12 @@ public class MainActivity extends Activity {
 
             @Override
             public void onPageFinished(WebView view, String url) {
-                // Annars leder tillbaka-knappen till felsidan.
-                if (usingFallback && url.startsWith(LOCAL_URL)) view.clearHistory();
+                // Annars leder tillbaka-knappen till felsidan. Bara en gång: onPageFinished anropas även
+                // vid history.pushState, som webbappen använder för att tillbaka ska stänga listor.
+                if (clearHistoryOnce && url.startsWith(LOCAL_URL)) {
+                    clearHistoryOnce = false;
+                    view.clearHistory();
+                }
             }
         });
 
@@ -125,6 +130,7 @@ public class MainActivity extends Activity {
     private void showFallback(WebView view) {
         if (usingFallback) return;
         usingFallback = true;
+        clearHistoryOnce = true;
         view.loadUrl(LOCAL_URL);
     }
 
