@@ -545,6 +545,106 @@
   "majs": {
    "label": "Majskorn ELDORADO, 340/285g",
    "ord": 11.95
+  },
+  "torsk": {
+   "label": "Torskfilé OMEGA, 400g",
+   "ord": 95.0
+  },
+  "torskrygg": {
+   "label": "Torskryggfilé GARANT, 420g",
+   "ord": 136.7
+  },
+  "fiskp": {
+   "label": "Fiskpinnar Frysta/15-pack ELDORADO, 450g",
+   "ord": 25.75
+  },
+  "kebab": {
+   "label": "Kebab Grillad Och Skuren Fryst ELDORADO, 750g",
+   "ord": 103.1
+  },
+  "flaskfil": {
+   "label": "Fläskfilé Fryst Danmark DANISH CROWN, ca 650g",
+   "ord": 64.35
+  },
+  "burgare": {
+   "label": "Hamburgare Högrev 99% Frysta PRIME PATROL, 600g",
+   "ord": 92.0
+  },
+  "falu": {
+   "label": "Falukorv ELDORADO, 600g",
+   "ord": 25.2
+  },
+  "fraiche": {
+   "label": "Crème Fraiche Lätt Laktosfri 13% GARANT, 2dl",
+   "ord": 15.5
+  },
+  "grana": {
+   "label": "Grana Padano Riven Hårdost 12månader GARANT, 100g",
+   "ord": 29.85
+  },
+  "champ": {
+   "label": "Champinjoner Klass 1 GARANT, 250g",
+   "ord": 15.95
+  },
+  "broccoli": {
+   "label": "Broccoli Klass 1 GARANT, 250g",
+   "ord": 14.95
+  },
+  "rodlok": {
+   "label": "Lök Röd Klass 1 GARANT, 300g",
+   "ord": 15.95
+  },
+  "spenat": {
+   "label": "Babyspenat Klass 1 GARANT, 65g",
+   "ord": 15.95
+  },
+  "lime": {
+   "label": "Lime Klass 1 75g",
+   "ord": 6.95
+  },
+  "dill": {
+   "label": "Dill Finhackad Fryst GARANT, 50g",
+   "ord": 11.3
+  },
+  "klyft": {
+   "label": "Klyftpotatis Frysta ELDORADO, 750g",
+   "ord": 19.45
+  },
+  "pita": {
+   "label": "Pitabröd 6-pack ELDORADO, 480g",
+   "ord": 18.88
+  },
+  "hbrod": {
+   "label": "Hamburgerbröd 4-pack ELDORADO, 344g",
+   "ord": 18.88
+  },
+  "vitsas": {
+   "label": "Vitlökssås ELDORADO, 320ml",
+   "ord": 19.95
+  },
+  "pesto": {
+   "label": "Pesto Genovese MONTE CASTELLO, 190g",
+   "ord": 15.09
+  },
+  "gnocchi": {
+   "label": "Gnocchi Pasta GARANT EKO, 500g",
+   "ord": 17.93
+  },
+  "arborio": {
+   "label": "Arborioris Rundkornigt Till Risotto GARANT, 500g",
+   "ord": 29.49
+  },
+  "linser": {
+   "label": "Röda Linser GOGREEN, 400g",
+   "ord": 19.5
+  },
+  "svartb": {
+   "label": "Svarta Bönor Naturella GARANT, 380/230g",
+   "ord": 11.83
+  },
+  "buljong": {
+   "label": "Grönsaks Buljong Tärningar GARANT EKO, 6p/3l",
+   "ord": 13.2
   }
  },
  "citygross": {
@@ -679,6 +779,106 @@
   "majs": {
    "label": "Majskorn 340/285G ELDORADO",
    "ord": 9.5
+  },
+  "torsk": {
+   "label": "Torskfilé 400G FRYST FELDTS",
+   "ord": 89.95
+  },
+  "torskrygg": {
+   "label": "Torskryggfilé 420G GARANT",
+   "ord": 145.0
+  },
+  "fiskp": {
+   "label": "Fiskpinnar 450G FRYSTA/15-PACK ELDORADO",
+   "ord": 23.5
+  },
+  "kebab": {
+   "label": "Kebab Grillad Och Skuren 750G FRYST ELDORADO",
+   "ord": 94.95
+  },
+  "flaskfil": {
+   "label": "Fläskfilé Fryst CA 650G DANMARK DANISH CROWN",
+   "ord": 64.97
+  },
+  "burgare": {
+   "label": "Hamburgare Högrev 99% 600G FRYSTA PRIME PATROL",
+   "ord": 89.95
+  },
+  "falu": {
+   "label": "Falukorv 600G ELDORADO",
+   "ord": 23.95
+  },
+  "fraiche": {
+   "label": "Crème Fraiche 2DL LAKTOSFRI 32% GARANT",
+   "ord": 15.5
+  },
+  "grana": {
+   "label": "Grana Padano Riven Hårdost 100G 12MÅNADER GARANT",
+   "ord": 28.95
+  },
+  "champ": {
+   "label": "Champinjoner 250G KLASS 1",
+   "ord": 17.95
+  },
+  "broccoli": {
+   "label": "Broccoli 250G KLASS 1",
+   "ord": 16.95
+  },
+  "rodlok": {
+   "label": "Lök Röd 300G KLASS 1",
+   "ord": 15.95
+  },
+  "spenat": {
+   "label": "Babyspenat Ekologisk 65G KLASS 1",
+   "ord": 19.95
+  },
+  "lime": {
+   "label": "Lime 75G KLASS 1",
+   "ord": 6.95
+  },
+  "dill": {
+   "label": "Dill Finhackad 50G FRYST GARANT",
+   "ord": 9.25
+  },
+  "klyft": {
+   "label": "Klyftpotatis 750G FRYSTA ELDORADO",
+   "ord": 15.5
+  },
+  "pita": {
+   "label": "Pitabröd 480G 6-PACK ELDORADO",
+   "ord": 14.5
+  },
+  "hbrod": {
+   "label": "Hamburgerbröd Extra Stora 344G 4-PACK ELDORADO",
+   "ord": 18.95
+  },
+  "vitsas": {
+   "label": "Vitlökssås 320ML ELDORADO",
+   "ord": 18.95
+  },
+  "pesto": {
+   "label": "Pesto Genovese 190G MONTE CASTELLO",
+   "ord": 13.5
+  },
+  "gnocchi": {
+   "label": "Gnocchi 500G GARANT",
+   "ord": 14.1
+  },
+  "arborio": {
+   "label": "Arborioris Rundkornigt 500G TILL RISOTTO GARANT",
+   "ord": 27.95
+  },
+  "linser": {
+   "label": "Röda Linser 400G GOGREEN",
+   "ord": 20.75
+  },
+  "svartb": {
+   "label": "Svarta Bönor 380/230G NATURELLA GARANT",
+   "ord": 12.25
+  },
+  "buljong": {
+   "label": "Grönsaks Buljong 6P/3L TÄRNINGAR GARANT EKO",
+   "ord": 12.25
   }
  }
 }
