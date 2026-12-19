@@ -28,6 +28,15 @@ AXFOOD_CATEGORIES = ["kott-fagel-och-chark", "frukt-och-gront", "mejeri-ost-och-
                      "godis-snacks-och-glass", "barn", "hem-och-hushall"]
 CG_CATEGORIES = [1493, 1448, 1503, 1507, 1511, 1502, 1515, 23453, 1508, 1510, 1509, 1504, 1505, 1506, 3473, 1501]
 SKIP = ("ol-cider-och-vin", "öl", "cider", "alkoholfritt vin", "spel & leksaker", "elektronik", "bygg & säkerhet")
+# Öl, vin, tobak och nikotin visas aldrig i appen (även lättvarianter, t.ex. vinglögg 2,2 %).
+RESTRICTED = re.compile(r"\b((folk|stark|mellan|lätt|jul|påsk)?öl|cider|pilsner|ljus lager|ipa|"
+                        r"(rött|vitt|rosé|mousserande|lätt) ?vin|vinglögg|snus\w*|\w*nikotin\w*|nicotine\w*|"
+                        r"cigar\w*|tobak\w*|vape\w*|e-cig\w*)\b|glögg.*\b2[,.]\d+ ?%|\b2[,.]\d+ ?%.*glögg|lågalkohol", re.I)
+
+
+def restricted(*text: str) -> bool:
+    return bool(RESTRICTED.search(" ".join(t or "" for t in text)))
+
 
 CHAINS = {
     "willys": {"name": "Willys", "base": "https://www.willys.se", "pause": 10, "hours": ((4, 0), (8, 45))},
@@ -241,7 +250,7 @@ def fetch_ica(folder: str, formats: list[str], log=print) -> list[list]:
             r.raise_for_status()
             name = re.search(r'"profile":"[^"]*","name":"([^"]+)"', r.text)
             pos = re.search(r'"visitingCity":"([^"]*)","latitude":"([\d.]+)","longitude":"([\d.]+)"', r.text)
-            offers = [ica_row(o) for o in parse_offers(r.text)]
+            offers = [ica_row(o) for o in parse_offers(r.text) if not restricted(o["name"], o["brand"], o["pack"])]
             if name and pos and offers:
                 with open(os.path.join(folder, f"{sid}.json"), "w", encoding="utf-8") as f:
                     json.dump({"n": name.group(1), "lat": round(float(pos.group(2)), 4), "lon": round(float(pos.group(3)), 4),
@@ -271,6 +280,8 @@ def build_search(raw: dict[str, list[dict]], fetched: str, members: dict[str, st
     rows: dict[str, list] = {}
     for ci, chain in enumerate(chains):
         for p in raw[chain]:
+            if restricted(p["name"], p["line2"], p["cat"]):
+                continue
             row = rows.get(p["code"])
             if row is None:
                 row = rows[p["code"]] = [p["name"], p["line2"], cats.setdefault(p["cat"], len(cats)), int(p["kg"]), []]

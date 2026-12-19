@@ -197,3 +197,10 @@ def test_ica_search_rows():
     rows = {r[0]: r for r in map(catalog.ica_row, parse_offers(ica_html(ICA_OFFERS)))}
     assert rows["Bregott"][3:] == [48.9, None, 35.0, "2026-12-27", "2 för 70 kr"]
     assert rows["Brysselkål"][2] == 1 and rows["Fläskfärs"][4] == 49.9
+
+
+def test_alcohol_and_nicotine_are_left_out():
+    for name in ("Folköl 3,5%", "Öl", "Cider Päron", "Vitt snus Mint", "Nikotinfritt snus", "Lätt Vinglögg Röd 2,2%", "Granatäpple 2,2% Glögg"):
+        assert catalog.restricted(name), name
+    for name in ("Vetemjöl", "Mjöl", "Bratwurst GÖL korv ölkorv", "Toalettpapper 3 Lager", "Oxfond med Rödvin", "Röd Rom Finkornig", "Glögg Alkoholfri", "Vinäger", "Kaffe"):
+        assert not catalog.restricted(name), name
