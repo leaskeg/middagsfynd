@@ -40,6 +40,7 @@ public class MainActivity extends Activity {
     private static final String LOCAL_URL = "https://appassets.androidplatform.net/assets/www/index.html";
 
     private WebView web;
+    private UpdatePrompt updates;
     private WebViewAssetLoader assets;
     private boolean usingFallback = false;
     private boolean clearHistoryOnce = false;
@@ -138,6 +139,9 @@ public class MainActivity extends Activity {
                     });
         }
 
+        updates = new UpdatePrompt(this);
+        if (savedInstanceState == null) updates.check();
+
         if (savedInstanceState != null) {
             web.restoreState(savedInstanceState);
         } else {
@@ -227,7 +231,14 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onStop() {
+        super.onStop();
+        if (!isChangingConfigurations()) updates.finishIfReady();
+    }
+
+    @Override
     protected void onDestroy() {
+        updates.close();
         if (web != null) web.destroy();
         super.onDestroy();
     }

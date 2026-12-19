@@ -23,8 +23,8 @@ android {
         applicationId = "se.middagsfynd.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = (System.getenv("VERSION_CODE") ?: "3").toInt()
-        versionName = System.getenv("VERSION_NAME") ?: "1.0.0"
+        versionCode = (System.getenv("VERSION_CODE") ?: "4").toInt()
+        versionName = System.getenv("VERSION_NAME") ?: "1.0.1"
         buildConfigField("String", "SITE_URL", "\"$siteUrl\"")
     }
 
@@ -60,4 +60,6 @@ android {
 
 dependencies {
     implementation("androidx.webkit:webkit:1.14.0")
+    // "Det finns en uppdatering" från Google Play
+    implementation("com.google.android.play:app-update:2.1.0")
 }
