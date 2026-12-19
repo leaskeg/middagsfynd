@@ -85,10 +85,19 @@ public class MainActivity extends Activity {
 
             @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                if (request.isForMainFrame() && !usingFallback) {
-                    usingFallback = true;
-                    view.loadUrl(LOCAL_URL);
-                }
+                if (request.isForMainFrame()) showFallback(view);
+            }
+
+            /** Sajten svarar men med ett fel (t.ex. 404 eller 503): visa den inbyggda menyn i stället. */
+            @Override
+            public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse response) {
+                if (request.isForMainFrame()) showFallback(view);
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                // Annars leder tillbaka-knappen till felsidan.
+                if (usingFallback && url.startsWith(LOCAL_URL)) view.clearHistory();
             }
         });
 
@@ -111,6 +120,12 @@ public class MainActivity extends Activity {
                 web.loadUrl(site);
             }
         }
+    }
+
+    private void showFallback(WebView view) {
+        if (usingFallback) return;
+        usingFallback = true;
+        view.loadUrl(LOCAL_URL);
     }
 
     private boolean isSiteHost(String host) {

@@ -52,16 +52,18 @@ class WillysAdapter(StoreAdapter):
     chain = "willys"
     member_program = "Willys Plus"
     member_badge = "Plus-pris"
-    pause = 0.6  # sekunder mellan anrop – var snäll mot sajten
+    pause = 10  # sekunder mellan anrop – Crawl-delay i willys.se/robots.txt
 
     def _session(self) -> requests.Session:
         s = requests.Session()
         s.headers.update(HEADERS)
         s.get(BASE + "/", timeout=20)
+        time.sleep(self.pause)
         sid = self.store.params.get("store_id")
         if sid:
             s.post(f"{BASE}/axfood/rest/store/activate",
                    params={"storeId": sid, "activelySelected": "true", "forceAsPickingStore": "false"}, timeout=20)
+            time.sleep(self.pause)
         return s
 
     def _search(self, s, query):
