@@ -142,7 +142,7 @@ Mappen `android/` är en färdig Android-app som visar Middagsfynd.
 
 - **Paketnamn:** `se.middagsfynd.app` (kan inte ändras efter första uppladdningen till Play)
 - **Target/compile SDK:** 36 (krävs för nya appar på Google Play), minSdk 24
-- **Version:** `versionCode` 1, `versionName` 1.0.0 (höj `versionCode` vid varje uppladdning,
+- **Version:** `versionCode` 2, `versionName` 1.0.0 (höj `versionCode` vid varje uppladdning,
   i `app/build.gradle.kts` eller med miljövariablerna `VERSION_CODE`/`VERSION_NAME`)
 
 **Veckans meny i appen.** Sätt adressen där du hostar webbappen i `android/gradle.properties`:

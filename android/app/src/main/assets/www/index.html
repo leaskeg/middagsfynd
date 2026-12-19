@@ -278,9 +278,12 @@ function openSwap(){
  opts.map(k=>{const p=st.plan.slice();p[st.day]=k;const d=cost(p,j)-base;const used=st.plan.indexOf(k);const other=used>=0&&k!==cur;
   return `<button class="opt" data-r="${k}" aria-current="${k===cur}"><span><b>${esc(R[k].t)}</b><span class="d">${R[k].m} min · ${esc(R[k].tag)}${other?' · finns redan på '+WEEK[used][0].toLowerCase():''}</span>${R[k].offer&&st.offers?'<br><span class="chip o">Bygger på erbjudanden</span>':''}</span><span class="delta${k!==cur&&d<0?' down':''}">${k===cur?'Vald':(d>=0?'+':'−')+krr(Math.abs(d))}</span></button>`}).join('')+
  `<button class="close" id="sheetclose">Stäng</button>`;
+ if($('sheet').hidden)history.pushState({sheet:1},'',location.href); /* tillbaka-knappen stänger listan */
  $('sheet').hidden=false;$('sheetin').querySelector('[aria-current=true]')?.focus();
 }
-const closeSwap=()=>{$('sheet').hidden=true;lastFocus?.focus?.()};
+const hideSwap=()=>{$('sheet').hidden=true;lastFocus?.focus?.()};
+const closeSwap=()=>{hideSwap();if(history.state?.sheet)history.back()};
+addEventListener('popstate',()=>{if(!$('sheet').hidden)hideSwap()});
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet')||e.target.closest('#sheetclose'))return closeSwap();const b=e.target.closest('[data-r]');if(!b)return;st.plan[st.day]=b.dataset.r;st.steps[st.day]={};save();closeSwap();rec();refresh()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeSwap()});
 
