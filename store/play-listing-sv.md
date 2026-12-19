@@ -35,7 +35,7 @@ UTAN KRÅNGEL
 BRA ATT VETA
 Menyn är just nu gjord för Södertälje, med priser för Willys och ICA Maxi (Moraberg och Vasa). Recepten är för tre portioner.
 
-Priserna är ungefärliga och kan vara inaktuella eller ofullständiga. Ordinarie priser från ICA är senast kända priser. Det är alltid butikens pris i kassan som gäller. Har du en allergi eller intolerans ska du alltid läsa innehållsförteckningen på förpackningen.
+Priserna är ungefärliga och kan vara inaktuella eller ofullständiga. Veckans erbjudanden gäller Willys. För ICA visas senast kända ordinarie priser, utan erbjudanden. Det är alltid butikens pris i kassan som gäller. Har du en allergi eller intolerans ska du alltid läsa innehållsförteckningen på förpackningen.
 
 Middagsfynd är en oberoende app och har inget samarbete med Willys, Axfood, ICA eller någon annan butik.
 
