@@ -1,139 +1,139 @@
 {
  "willys-sodertalje": {
   "kyck": {
-   "label": "Kycklingbröstfilé 2 kg, Ivars",
-   "ord": 109
+   "label": "Kycklingbröst Filè IVARS, 2kg",
+   "ord": 109.0
   },
   "flask": {
-   "label": "Fläskfärs 800 g, Garant",
+   "label": "Fläskfärs GARANT, 800g",
    "ord": 59.9
   },
   "not": {
-   "label": "Nötfärs 20 % 800 g, Irland",
+   "label": "Nötfärs Irland 20% 800g",
    "ord": 99.9
   },
   "prins": {
-   "label": "Prinskorv 900 g, Garant",
+   "label": "Prinskorv GARANT, 900g",
    "ord": 69.9
   },
   "bacon": {
-   "label": "Bacon 3-pack 360 g, Eldorado",
+   "label": "Skivat Bacon 3-pack ELDORADO, 360g",
    "ord": 29.9
   },
   "lax": {
-   "label": "Laxfilé fryst 4×125 g, Omega",
+   "label": "Laxfilé Fryst OMEGA, 4x125g",
    "ord": 99.9
   },
   "agg": {
-   "label": "Ägg 15-p, Garant",
+   "label": "Ägg 15p Frigående Inne Medium/large GARANT, 15p",
    "ord": 39.9
   },
   "gradde": {
-   "label": "Vispgrädde laktosfri 5 dl, Valio",
+   "label": "Vispgrädde Laktosfri 35% VALIO, 5dl",
    "ord": 29.9
   },
   "feta": {
-   "label": "Feta laktosfri 150 g, Garant",
+   "label": "Feta Laktosfri 23% GARANT, 150g",
    "ord": 25.9
   },
   "potatis": {
-   "label": "Fast potatis 2 kg, Garant",
+   "label": "Potatis Fast Klass 1 GARANT, 2kg",
    "ord": 27.9
   },
   "kalrot": {
-   "label": "Kålrot ca 700 g",
+   "label": "Kålrot Hel Sverige Klass 1 ca 738g",
    "ord": 17.43
   },
   "morot": {
-   "label": "Morötter 500 g, Garant",
+   "label": "Morötter Klass 1 GARANT, 500g",
    "ord": 9.9
   },
   "lok": {
-   "label": "Gul lök 1 kg, Garant",
+   "label": "Lök Gul i Påse Klass 1 GARANT, 1kg",
    "ord": 9.9
   },
   "vitlok": {
-   "label": "Vitlök kapsel 100 g",
+   "label": "Vitlök Kapsel Klass 1 100g",
    "ord": 12.9
   },
   "paprika": {
-   "label": "Spetspaprika röd",
+   "label": "Spetspaprika Röd Klass 1 200g",
    "ord": 19.9
   },
   "tomat": {
-   "label": "Babyplommontomater 250 g",
+   "label": "Tomater Babyplommon Klass 1 250g",
    "ord": 21.9
   },
   "sallok": {
-   "label": "Salladslök (2 för 15 kr)",
+   "label": "Salladslök Knippe 100g",
    "ord": 14.9
   },
   "brysselkal": {
-   "label": "Brysselkål 400 g",
+   "label": "Brysselkål Klass 1 400g",
    "ord": 17.9
   },
   "gurka": {
-   "label": "Gurka",
+   "label": "Gurka Import Klass 1 270g",
    "ord": 14.9
   },
   "isberg": {
-   "label": "Isbergssallad",
+   "label": "Isberg Klass 1 125g",
    "ord": 14.9
   },
   "citron": {
-   "label": "Citron",
+   "label": "Citron Klass 1 ca150g",
    "ord": 5.9
   },
   "pasta": {
-   "label": "Fusilli 500 g, Monte Castello",
+   "label": "Fusilli Pasta MONTE CASTELLO, 500g",
    "ord": 7.9
   },
   "nudlar": {
-   "label": "Äggnudlar 250 g, Spicefield",
+   "label": "Äggnudlar SPICEFIELD, 250g",
    "ord": 8.9
   },
   "ris": {
-   "label": "Jasminris eko 500 g, Garant",
-   "ord": 24.9
+   "label": "Jasminris GARANT EKO, 500g",
+   "ord": 28.29
   },
   "kikarter": {
-   "label": "Kikärter eko 380 g, Garant (2 för 20)",
-   "ord": 11.9
+   "label": "Kikärter Naturella GARANT, 380/230g",
+   "ord": 9.9
   },
   "krossade": {
-   "label": "Krossade tomater 500 g, Eldorado",
+   "label": "Tomater Krossade ELDORADO, 500g",
    "ord": 7.9
   },
   "kokos": {
-   "label": "Kokosmjölk 375–400 ml, Spicefield",
+   "label": "Kokosmjölk 6% SPICEFIELD, 375ml",
    "ord": 10.9
   },
   "curry": {
-   "label": "Red curry paste 110 g, Garant",
+   "label": "Red Curry Paste GARANT, 110g",
    "ord": 18.9
   },
   "soja": {
-   "label": "Mörk sojasås 500 ml, Eldorado",
+   "label": "Mörk Sojasås ELDORADO, 500ml",
    "ord": 19.9
   },
   "senap": {
-   "label": "Senap sötstark 500 g, Johnny's",
+   "label": "Senap Sötstark JOHNNY'S, 500g",
    "ord": 19.9
   },
   "tortilla": {
-   "label": "Tortilla medium 8-p, Garant",
+   "label": "Tortilla Original Medium 8-pack GARANT, 320g",
    "ord": 11.9
   },
   "tacosas": {
-   "label": "Tacosås medium 230 g, Garant",
+   "label": "Tacosås Medium GARANT, 230g",
    "ord": 11.9
   },
   "tacokrydda": {
-   "label": "Taco kryddmix 30 g, Garant",
+   "label": "Taco Kryddmix Original GARANT, 30g",
    "ord": 7.9
   },
   "majs": {
-   "label": "Majskorn 340 g, Eldorado",
+   "label": "Majskorn ELDORADO, 340/285g",
    "ord": 8.5
   }
  },
