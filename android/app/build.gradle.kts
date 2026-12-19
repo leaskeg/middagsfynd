@@ -23,8 +23,8 @@ android {
         applicationId = "se.middagsfynd.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = (System.getenv("VERSION_CODE") ?: "4").toInt()
-        versionName = System.getenv("VERSION_NAME") ?: "1.0.1"
+        versionCode = (System.getenv("VERSION_CODE") ?: "5").toInt()
+        versionName = System.getenv("VERSION_NAME") ?: "1.0.2"
         buildConfigField("String", "SITE_URL", "\"$siteUrl\"")
     }
 

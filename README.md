@@ -126,6 +126,10 @@ receptet använder (0.5 = halva paketet). Nya varor läggs in i `items.json`, `w
 Mängder, tider och temperaturer ska vara kontrollerade mot flera publicerade recept, gärna från olika
 sajter. Texten skriver vi alltid själva, med en egen liten twist i `tip`. Kopiera aldrig någon annans text.
 
+**Portioner:** recepten skrivs för tre personer (`household.portions`). Användaren väljer 1–12 i appen, som räknar om
+mängderna i ingredienser och steg, inköpslistan och priset (`skala()` i `web/template.html`). Skriv mängder som
+`2 ½ dl grädde` och `1 gul lök`, så känns de igen. Nya ord som böjs efter antal läggs i `FLER`.
+
 **Kost och allergier:** användaren väljer kost, vad man undviker och hur ofta det ska bli fisk,
 vegetariskt och rött kött. Valen sparas i telefonen. Appen byter varor och ord enligt `data/kost.json`
 (`har` = innehåll, `byt` = [ny vara, hur många förpackningar det motsvarar], `ord` = ordbyten i texten,
