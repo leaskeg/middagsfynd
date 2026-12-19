@@ -22,6 +22,11 @@ INKÖPSLISTA I TVÅ STEG
 • Gå sedan till butiken med en färdig checklista, sorterad efter varugrupp
 • Se hur mycket du har kvar att handla för
 
+SÖK LÄGSTA PRIS
+• Sök på kaffe, mjölk, toalettpapper eller något annat du behöver
+• Se var det är billigast bland butikerna nära dig, och hur långt det är dit
+• Sortera på pris eller jämförpris
+
 JÄMFÖR BUTIKERNA
 • Se ungefär vad veckans mat kostar i varje butik
 • Välj en butik, eller "Bästa mix" som visar den billigaste butiken för varje vara
@@ -33,12 +38,14 @@ UTAN KRÅNGEL
 • Ljust och mörkt läge
 
 BRA ATT VETA
-Menyn är just nu gjord för Södertälje, med priser för Willys och ICA Maxi (Moraberg och Vasa). Recepten är för tre portioner.
+Sökningen gäller Willys, Hemköp och City Gross i hela landet, plus veckans erbjudanden från ICA Maxi och ICA Kvantum. I Södertälje finns även ICA Maxi (Moraberg och Vasa) med i veckomenyn. Recepten är för tre portioner.
 
-Priserna är ungefärliga och kan vara inaktuella eller ofullständiga. Veckans erbjudanden gäller Willys. För ICA visas senast kända ordinarie priser, utan erbjudanden. Det är alltid butikens pris i kassan som gäller. Har du en allergi eller intolerans ska du alltid läsa innehållsförteckningen på förpackningen.
+Du kan skriva en ort eller använda telefonens ungefärliga plats för att hitta butiker nära dig. Platsen används bara i telefonen och skickas aldrig vidare.
 
-Middagsfynd är en oberoende app och har inget samarbete med Willys, Axfood, ICA eller någon annan butik.
+Priserna är kedjornas webbpriser. De är ungefärliga och kan vara inaktuella eller skilja sig från priset i din butik. Det är alltid butikens pris i kassan som gäller. Har du en allergi eller intolerans ska du alltid läsa innehållsförteckningen på förpackningen.
+
+Middagsfynd är en oberoende app och har inget samarbete med Willys, Hemköp, City Gross, Axfood, ICA eller någon annan butik.
 
 ## Versionsinformation (max 500 tecken)
 
-Första versionen av Middagsfynd: veckomeny med recept, inköpslista och prisjämförelse mellan butikerna.
+Första versionen av Middagsfynd: veckomeny med recept, inköpslista, sökning efter lägsta pris nära dig och prisjämförelse mellan butikerna.

@@ -7,8 +7,8 @@
   "location": {
     "_comment": "Ange city ELLER lat/lon. Används för att hitta butiker automatiskt när 'auto_find_stores' är på.",
     "city": "Södertälje",
-    "lat": null,
-    "lon": null,
+    "lat": 59.1955,
+    "lon": 17.6253,
     "radius_km": 10,
     "auto_find_stores": false
   },
@@ -30,24 +30,51 @@
       "adapter": "willys",
       "name": "Willys",
       "label": "",
-      "store_id": "2138",
-      "note": "Willys Hamn, Weda och Vasa i Södertälje har samma priser."
+      "store_id": "2138"
+    },
+    {
+      "id": "hemkop",
+      "adapter": "hemkop",
+      "name": "Hemköp"
+    },
+    {
+      "id": "citygross",
+      "adapter": "citygross",
+      "name": "City Gross"
     },
     {
       "id": "ica-maxi-moraberg",
       "adapter": "ica",
       "name": "Maxi",
       "label": "Moraberg",
-      "slug": "maxi-ica-stormarknad-moraberg-1003735"
+      "slug": "maxi-ica-stormarknad-moraberg-1003735",
+      "geo": [
+        59.1997,
+        17.6693
+      ]
     },
     {
       "id": "ica-maxi-vasa",
       "adapter": "ica",
       "name": "Maxi",
       "label": "Vasa",
-      "slug": "maxi-ica-stormarknad-vasa-handelsplats-1004109"
+      "slug": "maxi-ica-stormarknad-vasa-handelsplats-1004109",
+      "geo": [
+        59.1874,
+        17.5791
+      ]
     }
   ],
   "offer_sources": [],
-  "output_dir": "site"
+  "output_dir": "site",
+  "site_url": "https://leaskeg.github.io/middagsfynd/",
+  "search_chains": [
+    "willys",
+    "hemkop",
+    "citygross"
+  ],
+  "ica_formats": [
+    "maxi",
+    "kvantum"
+  ]
 }

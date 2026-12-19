@@ -31,6 +31,7 @@ class StoreAdapter(ABC):
         self.store = store
         self.data_dir = data_dir
         self.log = log
+        self.catalog: list[dict] | None = None  # kedjans sortiment från catalog.py, om det hämtats
 
     @abstractmethod
     def prices(self, item_keys: list[str], base: dict[str, Price]) -> dict[str, Price]:

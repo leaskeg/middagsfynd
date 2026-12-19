@@ -144,6 +144,37 @@ button:disabled{opacity:.35;cursor:default}
 </section>
 
 <style>
+.sbox{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:16px;padding:0 16px;margin-top:8px;border:2px solid transparent}
+.sbox:focus-within{border-color:var(--g)}
+.sbox svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:2.2;stroke-linecap:round}
+.sbox input{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:17px;min-height:54px;outline:none}
+.locbar{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;text-align:start;min-height:48px;padding:6px 2px;font-size:15px}
+.locbar svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--g);stroke-width:2.2;stroke-linejoin:round}
+.locbar span{flex:1}.locbar u{text-decoration:none;font-weight:700;color:var(--gink)}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sugg button{border:0;border-radius:999px;background:var(--soft);font-weight:600;min-height:44px;padding:0 16px}
+.sres h3{font-size:13px;color:var(--mut);font-weight:700;margin:24px 0 2px}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.sr .where{display:block;font-size:14px;font-weight:600;color:var(--gink);margin-top:5px}
+.sr .chip{margin-top:6px;padding:2px 9px;font-size:12px}
+.sr .p small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.sr.top1{background:var(--gt);border:0;border-radius:18px;padding:16px;margin-top:8px}
+.sr.top1 .p{font-size:22px;font-weight:800;color:var(--gink)}
+.lf{display:grid;gap:10px;margin-top:10px}
+.lf input,.lf select{width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;min-height:52px;padding:0 14px}
+.lf label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+.lf .err{color:var(--oink);font-size:14px;margin:0}
+</style>
+<section id="v-sok" hidden>
+ <div class="wrap">
+  <label class="sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Sök vara, t.ex. kaffe" aria-label="Sök vara"></label>
+  <button class="locbar" data-loc><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><span class="loctxt"></span><u>Ändra</u></button>
+  <div class="tabs2" id="ssort" role="group" aria-label="Sortera" hidden><button data-sort="p">Lägst pris</button><button data-sort="c">Lägst jämförpris</button></div>
+  <div class="sres" id="sres" aria-live="polite"></div>
+ </div>
+</section>
+
+<style>
 .set h2{font-size:13px;font-weight:700;color:var(--mut);margin:28px 0 4px}
 .set h2:first-child{margin-top:8px}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);min-height:64px}
@@ -156,6 +187,7 @@ button:disabled{opacity:.35;cursor:default}
 .info ul{margin:0;padding-inline-start:1.1em}
 .info li{margin:4px 0}
 .foot{text-align:center;color:var(--mut);font-size:13px;margin:28px 0 0}
+.foot a{color:var(--gink);display:inline-block;padding:10px 4px}
 .foot img{width:28px;height:28px;border-radius:8px;display:block;margin:0 auto 6px}
 </style>
 <section id="v-inst" class="set" hidden>
@@ -164,13 +196,14 @@ button:disabled{opacity:.35;cursor:default}
   <label class="sw"><span>Använd veckans erbjudanden<small>Av: allt räknas till ordinarie pris</small></span><input class="tg" type="checkbox" id="offers" checked></label>
   <div id="memtoggles"></div>
   <h2>Område</h2>
-  <div class="info"><b id="area"></b><div class="det">Fler butiker och orter kommer.</div></div>
+  <button class="locbar" data-loc><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><span class="loctxt"></span><u>Ändra</u></button>
+  <div class="info"><b id="area"></b><div class="det">Platsen används bara i appen och skickas aldrig vidare.</div></div>
   <h2>Återställ</h2>
   <button class="btn" id="resetmenu">Återställ veckans meny</button>
   <button class="btn" id="resetlist">Börja om med inköpslistan</button>
   <h2>Om priserna</h2>
   <div class="info"><ul id="infolist"></ul><ul><li>Vi räknar med att du har olja, salt, peppar och socker hemma.</li></ul></div>
-  <p class="foot"><img src="__LOGO_URI__" alt=""><b id="brandfoot">Middagsfynd</b><br><span id="tagline"></span></p>
+  <p class="foot"><img src="__LOGO_URI__" alt=""><b id="brandfoot">Middagsfynd</b><br><span id="tagline"></span><br><a href="https://leaskeg.github.io/middagsfynd-legal/privacy.html">Integritetspolicy</a> · <a href="https://leaskeg.github.io/middagsfynd-legal/terms.html">Villkor</a></p>
  </div>
 </section>
 
@@ -193,7 +226,7 @@ button:disabled{opacity:.35;cursor:default}
 
 <style>
 .bn{position:fixed;inset:auto 0 0 0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.bn .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.bn .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .bn button{border:0;background:none;min-height:66px;display:grid;place-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut);padding:8px 0}
 .bn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bn button[aria-current=page]{color:var(--g)}
@@ -203,11 +236,21 @@ button:disabled{opacity:.35;cursor:default}
 <nav class="bn" aria-label="Huvudmeny"><div class="wrap">
  <button data-v="meny" aria-current="page"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h4V3zM18 11v10"/></svg></span>Meny</button>
  <button data-v="handla"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11l2-8H6.5"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg></span><span id="navcnt">Handla</span></button>
+ <button data-v="sok"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>Sök</button>
  <button data-v="inst"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>Inställningar</button>
 </div></nav>
 <script>
 {
 /*DATA*/
+/* plats: sparas bara på telefonen */
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const LOC=Object.assign({name:META.area,lat:META.geo[0],lon:META.geo[1],r:25},load('middagsfynd-plats',{}));
+const km=(a,b)=>{const q=Math.PI/180,h=Math.sin((a-LOC.lat)*q/2)**2+Math.cos(a*q)*Math.cos(LOC.lat*q)*Math.sin((b-LOC.lon)*q/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const NEAR={};for(const [c,l] of Object.entries(PLACES)){let b=null;for(const s of l){const d=km(s[1],s[2]);if(!b||d<b.d)b={n:s[0],d}}if(b)NEAR[c]=b}
+const kmt=d=>d<10?d.toFixed(1).replace('.',',')+' km':Math.round(d)+' km';
+const inReach=s=>(s.geo?km(s.geo[0],s.geo[1]):NEAR[s.chain]?NEAR[s.chain].d:Infinity)<=LOC.r;
+const nearby=ALLSTORES.filter(inReach),FAR=!nearby.length;
+const STORES=FAR?ALLSTORES.filter(s=>!s.geo):nearby;
 const N=STORES.length,SID=STORES.map(s=>s.id);
 const CHAINS=[...new Map(STORES.filter(s=>s.program).map(s=>[s.chain,s])).values()];
 const CATS=['Kött & chark','Mejeri & ägg','Frukt & grönt','Skafferi'];
@@ -228,15 +271,18 @@ const tIdx=WEEK.findIndex(x=>x[1]===today);
 if(st.day<0||st.day>=WEEK.length)st.day=tIdx>=0?tIdx:0;
 
 /* priser: tuple = [etikett, ordinarie, erbjudande, medlemspris, t.o.m., villkor] */
-const T=(key,j)=>ITEMS[key].p[SID[j]];
-const memOn=j=>!!st.mem[STORES[j].chain];
-const pp=(key,j)=>{const t=T(key,j);if(!st.offers)return t[1];let v=t[1];if(typeof t[2]==='number')v=Math.min(v,t[2]);if(memOn(j)&&typeof t[3]==='number')v=Math.min(v,t[3]);return v};
+/* en butik kan sakna en vara: då räknas den från den billigaste butiken i närheten som har den */
+const has=(key,j)=>!!ITEMS[key].p[SID[j]];
+const src=(key,j)=>{if(has(key,j))return STORES[j];const b=best(key);return b>=0?STORES[b]:ALLSTORES.find(s=>ITEMS[key].p[s.id])};
+const T=(key,j)=>ITEMS[key].p[src(key,j).id];
+const pp=(key,j)=>{const t=T(key,j),s=src(key,j);if(!st.offers)return t[1];let v=t[1];if(typeof t[2]==='number')v=Math.min(v,t[2]);if(st.mem[s.chain]!==false&&typeof t[3]==='number')v=Math.min(v,t[3]);return v};
 const until=t=>t[4]?' t.o.m. '+(+t[4].slice(8))+'/'+(+t[4].slice(5,7)):'';
-const kind=(key,j)=>{const t=T(key,j),p=pp(key,j);if(!st.offers||p>=t[1])return '';const lbl=(memOn(j)&&t[3]===p)?(STORES[j].badge||'Medlemspris'):'Erbjudande';return lbl+(t[5]?' · '+t[5]:'')+until(t)};
+const kind=(key,j)=>{const t=T(key,j),p=pp(key,j),s=src(key,j);if(!st.offers||p>=t[1])return '';const lbl=(st.mem[s.chain]!==false&&t[3]===p)?(s.badge||'Medlemspris'):'Erbjudande';return lbl+(t[5]?' · '+t[5]:'')+until(t)};
 const needs=plan=>{const n={};plan.forEach(r=>{for(const [k,f] of Object.entries(R[r].need))n[k]=(n[k]||0)+f});const o={};for(const [k,f] of Object.entries(n))o[k]=Math.max(1,Math.ceil(f-1e-6));return o};
-const best=key=>{let b=0;for(let j=1;j<N;j++)if(pp(key,j)<pp(key,b))b=j;return b};
+const best=key=>{let b=-1;for(let j=0;j<N;j++)if(has(key,j)&&(b<0||pp(key,j)<pp(key,b)))b=j;return b};
 const curJ=()=>SID.indexOf(st.store);
-const col=key=>{const j=curJ();return j>=0?j:best(key)};
+const col=key=>{const j=curJ();return j>=0?j:Math.max(0,best(key))};
+const full=s=>s.name+(s.label?' '+s.label:'');
 const cost=(plan,j,only)=>{const n=needs(plan);let t=0;for(const [k,q] of Object.entries(n)){if(only&&!only(k))continue;t+=q*pp(k,j<0?best(k):j)}return t};
 
 /* meny */
@@ -268,12 +314,16 @@ function openSwap(){
  const cur=st.plan[st.day],j=curJ(),base=cost(st.plan,j);
  const rank=k=>k===cur?0:st.plan.includes(k)?3:R[k].offer?1:2;
  const opts=Object.keys(R).sort((a,b)=>rank(a)-rank(b));
- $('sheetin').innerHTML=`<div class="grab"></div><h2 id="sh-t">Byt rätt för ${WEEK[st.day][0].toLowerCase()}dag</h2><p class="small">Siffran visar hur veckans kostnad ändras.</p>`+
+ openSheet(`<div class="grab"></div><h2 id="sh-t">Byt rätt för ${WEEK[st.day][0].toLowerCase()}dag</h2><p class="small">Siffran visar hur veckans kostnad ändras.</p>`+
  opts.map(k=>{const p=st.plan.slice();p[st.day]=k;const d=cost(p,j)-base;const used=st.plan.indexOf(k);const other=used>=0&&k!==cur;
   return `<button class="opt" data-r="${k}" aria-current="${k===cur}"><span><b>${esc(R[k].t)}</b><span class="d">${R[k].m} min · ${esc(R[k].tag)}${other?' · finns redan på '+WEEK[used][0].toLowerCase():''}</span>${R[k].offer&&st.offers?'<br><span class="chip o">Bygger på erbjudanden</span>':''}</span><span class="delta${k!==cur&&d<0?' down':''}">${k===cur?'Vald':(d>=0?'+':'−')+krr(Math.abs(d))}</span></button>`}).join('')+
- `<button class="close" id="sheetclose">Stäng</button>`;
- if($('sheet').hidden)history.pushState({sheet:1},'',location.href); /* tillbaka-knappen stänger listan */
- $('sheet').hidden=false;$('sheetin').querySelector('[aria-current=true]')?.focus();
+ `<button class="close" id="sheetclose">Stäng</button>`);
+ $('sheetin').querySelector('[aria-current=true]')?.focus();
+}
+function openSheet(html){
+ lastFocus=document.activeElement;$('sheetin').innerHTML=html;$('sheetin').scrollTop=0;
+ if($('sheet').hidden)history.pushState({sheet:1},'',location.href); /* tillbaka-knappen stänger panelen */
+ $('sheet').hidden=false;
 }
 const hideSwap=()=>{$('sheet').hidden=true;lastFocus?.focus?.()};
 const closeSwap=()=>{hideSwap();if(history.state?.sheet)history.back()};
@@ -295,7 +345,7 @@ function handla(){
  $('shopcnt').textContent=`(${buyKeys.length})`;
  const total=j<0?M:TOT[j];
  const row=(k,cls,on,mark)=>{const q=n[k],i=col(k),t=T(k,i),kd=cls==='home'?'':kind(k,i),p=q*pp(k,i);
-  return `<li><button class="row ${cls}" data-k="${k}" aria-pressed="${on}"><span class="chk" aria-hidden="true">${mark}</span><span><span class="nm">${esc(ITEMS[k].n)}${q>1?' × '+q:''}</span><span class="det">${esc(t[0])}${st.store==='mix'?' · '+esc(sname(i)):''}</span>${cls==='home'?'<span class="chip">Har hemma</span>':''}${kd?`<span class="chip o">${esc(kd)}</span>`:''}</span><span class="p">${kr(p)}${kd?`<s>${kr(q*t[1])}</s>`:''}</span></button></li>`};
+  return `<li><button class="row ${cls}" data-k="${k}" aria-pressed="${on}"><span class="chk" aria-hidden="true">${mark}</span><span><span class="nm">${esc(ITEMS[k].n)}${q>1?' × '+q:''}</span><span class="det">${esc(t[0])}${st.store==='mix'?' · '+esc(full(src(k,i))):''}</span>${j>=0&&!has(k,j)?`<span class="chip">Finns på ${esc(full(src(k,j)))}</span>`:''}${cls==='home'?'<span class="chip">Har hemma</span>':''}${kd?`<span class="chip o">${esc(kd)}</span>`:''}</span><span class="p">${kr(p)}${kd?`<s>${kr(q*t[1])}</s>`:''}</span></button></li>`};
  const grouped=(list,fn)=>[...CATS,...new Set(list.map(k=>ITEMS[k].c).filter(c=>!CATS.includes(c)))].map(c=>{const r=list.filter(k=>ITEMS[k].c===c);return r.length?`<div class="grp"><h3>${esc(c)}</h3><ul class="list">${r.map(fn).join('')}</ul></div>`:''}).join('');
  if(st.mode==='plan'){
   $('sumlbl').textContent='Att köpa den här veckan';$('sum').textContent=krr(total);
@@ -323,6 +373,88 @@ $('groups').addEventListener('click',e=>{
  const m=st.mode==='plan'?st.home:st.got;if(m[k])delete m[k];else m[k]=1;save();refresh();
 });
 
+/* välj plats */
+const TOWNS=(()=>{const m={};for(const l of Object.values(PLACES))for(const s of l)if(s[3]){const t=m[s[3]]=m[s[3]]||[0,0,0];t[0]+=s[1];t[1]+=s[2];t[2]++}return Object.fromEntries(Object.entries(m).sort((a,b)=>a[0].localeCompare(b[0],'sv')).map(([k,t])=>[k,[t[0]/t[2],t[1]/t[2]]]))})();
+const fold=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function openLoc(){
+ openSheet(`<div class="grab"></div><h2 id="sh-t">Var handlar du?</h2><p class="small">Vi visar butiker i närheten. Platsen sparas bara på din telefon.</p><div class="lf">
+ <button class="primary" id="geo" style="margin:0">Använd min plats</button>
+ <label>Eller skriv en ort<input id="town" list="towns" autocomplete="off" placeholder="t.ex. Södertälje"></label><datalist id="towns">${Object.keys(TOWNS).map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
+ <label>Hur långt kan du åka?<select id="rad">${[5,10,25,50,100].map(r=>`<option value="${r}"${r===LOC.r?' selected':''}>${r} km</option>`).join('')}</select></label>
+ <p class="err" id="locerr" role="alert"></p><button class="primary" id="locok" style="margin:0">Spara</button></div><button class="close" id="sheetclose">Stäng</button>`);
+}
+const setLoc=o=>{localStorage.setItem('middagsfynd-plats',JSON.stringify(Object.assign({},LOC,o)));addEventListener('popstate',()=>location.reload(),{once:true});history.back()};
+document.querySelectorAll('[data-loc]').forEach(b=>b.addEventListener('click',openLoc));
+$('sheet').addEventListener('click',e=>{
+ const r=()=>+$('rad').value,err=m=>$('locerr').textContent=m;
+ if(e.target.id==='geo'){
+  if(!navigator.geolocation)return err('Telefonen kan inte dela platsen. Skriv en ort i stället.');
+  e.target.disabled=true;e.target.textContent='Letar…';
+  navigator.geolocation.getCurrentPosition(p=>setLoc({name:'din plats',lat:+p.coords.latitude.toFixed(2),lon:+p.coords.longitude.toFixed(2),r:r()}),
+   ()=>{e.target.disabled=false;e.target.textContent='Använd min plats';err('Det gick inte att hämta platsen. Skriv en ort i stället.')},{timeout:15000,maximumAge:600000});
+ }
+ if(e.target.id==='locok'){
+  const v=fold($('town').value.trim());if(!v)return setLoc({r:r()});
+  const k=Object.keys(TOWNS).find(t=>fold(t)===v)||Object.keys(TOWNS).find(t=>fold(t).startsWith(v));
+  if(!k)return err('Vi har ingen butik i den orten. Prova en större ort i närheten.');
+  setLoc({name:k,lat:TOWNS[k][0],lon:TOWNS[k][1],r:r()});
+ }
+});
+document.querySelectorAll('.loctxt').forEach(x=>x.textContent=`Nära ${LOC.name} · ${LOC.r} km`);
+
+/* sök: lägsta pris i närheten */
+let DB=null,dbErr='',sort='p',more=0;
+async function loadDB(){
+ if(DB)return;
+ const url=location.origin===new URL(META.site).origin||!location.protocol.startsWith('http')?'sok.json':location.hostname==='appassets.androidplatform.net'?META.site+'sok.json':'sok.json';
+ try{const r=await fetch(url);if(!r.ok)throw 0;DB=await r.json();await loadIca(url.replace('sok.json','ica/'));DB.v.forEach(x=>{x.w=fold(x[0]).split(/[^a-z0-9]+/);x.cw=fold(x[2]<0?x[0]:DB.cats[x[2]]).split(/[^a-z0-9]+/);x.d=fold(x[1])});dbErr=''}
+ catch(e){dbErr='Sökningen behöver internet. Kolla uppkopplingen och försök igen.'}
+ find();
+}
+/* ICA: bara de närmaste butikernas erbjudanden hämtas */
+async function loadIca(base){
+ const l=(DB.ica||[]).map(s=>({id:s[0],n:s[1],d:km(s[2],s[3])})).filter(s=>s.d<=LOC.r).sort((a,b)=>a.d-b.d).slice(0,4);
+ DB.icaNear=l.length;if(!l.length)return;
+ const ci=DB.chains.push({id:'ica',name:'ICA',program:'ICA Stammis'})-1,m={};
+ await Promise.all(l.map(async s=>{try{const r=await fetch(base+s.id+'.json');if(!r.ok)return;
+  for(const o of (await r.json()).v){const k=o[0]+'|'+o[1]+'|'+o[2];(m[k]=m[k]||[o[0],o[1],-1,o[2],[]])[4].push([ci,o[3],o[4],o[5],o[6],o[7],null,'',s])}}catch(e){}}));
+ DB.v.push(...Object.values(m));
+}
+const ENDS=/^(er|ar|or|en|et|n|r|t|s|na|arna|erna|orna)?$/;
+const head=(w,q)=>w.endsWith(q)||(w.startsWith(q)&&ENDS.test(w.slice(q.length)));
+/* "bryggkaffe" är kaffe, men "kaffefilter" är det inte: sista ledet i ordet avgör */
+function rank(x,qs){let s=2;for(const q of qs){const n=x.w.some(w=>head(w,q)),c=x.cw.some(w=>w.startsWith(q)&&ENDS.test(w.slice(q.length)));const r=n&&c?2:n||c?1:x.d.includes(q)?(qs.length>1?2:1):x.w.some(w=>w.startsWith(q))?0:-1;if(r<0)return -1;s=Math.min(s,r)}return s}
+function offer(x){
+ let best=null;const all=[];
+ for(const o of x[4]){const c=DB.chains[o[0]],near=o[8]||NEAR[c.id];if(!near||(near.d>LOC.r&&!FAR))continue;
+  const on=st.offers&&!(o[4]&&o[4]<today);let p=o[1]??Infinity,k='';if(on&&o[2]!=null&&o[2]<p){p=o[2];k='Erbjudande'}if(on&&st.mem[c.id]!==false&&o[3]!=null&&o[3]<p){p=o[3];k='Medlemspris'}
+  if(p===Infinity)continue;
+  const y={p,ord:o[1],k,c,near,until:o[4],cond:o[5],cmp:o[6]?o[6]*p/o[1]:null,u:o[7]};all.push(y);
+  if(!best||y.p<best.p||(y.p===best.p&&near.d<best.near.d))best=y}
+ return best&&{x,b:best,rest:all.filter(y=>y!==best).sort((a,b)=>a.p-b.p)};
+}
+function card(o,top){const {x,b,rest}=o,u=x[3]?'/kg':'';
+ return `<div class="sr${top?' top1':''}"><div><span class="nm">${esc(x[0])}</span><span class="det">${esc(x[1])}</span><span class="where">${esc(b.near.n)} · ${kmt(b.near.d)}</span>${b.k?`<span class="chip o">${b.k}${b.cond?' · '+esc(b.cond):''}${b.until?' t.o.m. '+(+b.until.slice(8))+'/'+(+b.until.slice(5,7)):''}</span>`:''}${rest.length?`<span class="det">${rest.map(y=>esc(y.c.id==='ica'?y.near.n:y.c.name)+' '+kr(y.p)+u).join(' · ')}</span>`:''}</div><div class="p">${kr(b.p)}${u}${b.k&&b.ord?`<s>${kr(b.ord)}</s>`:''}${b.cmp&&!x[3]?`<small>${kr(b.cmp)}/${esc(b.u)}</small>`:''}</div></div>`}
+function find(){
+ const raw=$('q').value.trim(),qs=fold(raw).split(/[^a-z0-9]+/).filter(Boolean);try{sessionStorage.setItem('q',raw)}catch(e){}
+ $('ssort').hidden=!qs.length||!DB;$('ssort').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===sort));
+ const d=DB&&DB.date,foot=DB?`<p class="hint">Webbpriser från ${DB.chains.map(c=>esc(c.name)).join(', ')}, hämtade ${+d.slice(8)}/${+d.slice(5,7)}. Priset i din butik kan skilja sig.${DB.chains.some(c=>c.id==='willys')?'':' Willys är inte med just nu.'}${DB.icaNear?' Från ICA visas bara veckans erbjudanden.':''}</p>`:'';
+ if(dbErr)return $('sres').innerHTML=`<p class="empty">${dbErr}</p>`;
+ if(!qs.length)return $('sres').innerHTML=`<div class="sugg">${['Kaffe','Mjölk','Smör','Ägg','Ost','Bröd','Kyckling','Pasta','Bananer','Toalettpapper'].map(w=>`<button data-q="${w}">${w}</button>`).join('')}</div>${foot}`;
+ if(!DB)return $('sres').innerHTML='<p class="empty">Hämtar priser…</p>';
+ const A=[],B=[];for(const x of DB.v){const s=rank(x,qs);if(s<0)continue;const o=offer(x);if(o)(s===2?A:B).push(Object.assign(o,{s}))}
+ const key=o=>sort==='c'?(o.b.cmp??1e9):o.b.p,by=(a,b)=>key(a)-key(b);A.sort(by);B.sort((a,b)=>b.s-a.s||by(a,b));
+ const main=A.length?A:B.filter(o=>o.s===1),extra=A.length?B:B.filter(o=>o.s<1),lim=30+more;
+ if(!main.length&&!extra.length)return $('sres').innerHTML=`<p class="empty">Inga träffar på ”${esc(raw)}” i butikerna nära dig.</p>${foot}`;
+ const M=main.slice(0,lim),E=extra.slice(0,Math.max(0,lim-M.length));
+ $('sres').innerHTML=(FAR?`<p class="hint">Ingen butik inom ${LOC.r} km. Visar de närmaste.</p>`:'')+(M.length?`<h3>${sort==='c'?'Lägst jämförpris':'Billigast'} nära ${esc(LOC.name)}</h3>`+M.map((o,i)=>card(o,!i)).join(''):'')+(E.length?`<h3>Liknande varor</h3>`+E.map(o=>card(o)).join(''):'')+(main.length+extra.length>lim?`<button class="btn" id="smore">Visa fler</button>`:'')+foot;
+}
+let typing;$('q').addEventListener('input',()=>{more=0;clearTimeout(typing);typing=setTimeout(find,120)});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+$('sres').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){$('q').value=b.dataset.q;more=0;find()}if(e.target.id==='smore'){more+=30;find()}});
+$('ssort').addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(b){sort=b.dataset.sort;more=0;find()}});
+try{$('q').value=sessionStorage.getItem('q')||''}catch(e){}
+
 /* inställningar */
 $('memtoggles').innerHTML=CHAINS.map(c=>`<label class="sw"><span>${esc(c.program)}<small>Räkna med medlemspriser</small></span><input class="tg" type="checkbox" data-chain="${esc(c.chain)}"${st.mem[c.chain]?' checked':''}></label>`).join('');
 $('offers').checked=st.offers;
@@ -330,19 +462,20 @@ $('v-inst').addEventListener('change',e=>{const t=e.target;if(t.id==='offers')st
 $('resetmenu').addEventListener('click',()=>{st.plan=DEF.slice();st.steps={};save();rec();refresh();show('meny')});
 $('resetlist').addEventListener('click',()=>{st.home={};st.got={};st.mode='plan';save();refresh();show('handla')});
 
-function refresh(){handla();$('topcost').textContent=krr(cost(st.plan,curJ(),k=>!st.home[k]))}
-function title(){$('title').textContent=st.view==='meny'?'Veckans middagar':st.view==='handla'?(st.mode==='shop'?'I butiken':'Inköpslista'):'Inställningar'}
+function refresh(){handla();if(st.view==='sok')find();$('topcost').textContent=krr(cost(st.plan,curJ(),k=>!st.home[k]))}
+function title(){$('title').textContent=st.view==='meny'?'Veckans middagar':st.view==='handla'?(st.mode==='shop'?'I butiken':'Inköpslista'):st.view==='sok'?'Hitta lägsta pris':'Inställningar'}
 
 /* nav */
-function show(v){st.view=v;save();for(const s of ['meny','handla','inst'])$('v-'+s).hidden=s!==v;document.querySelectorAll('.bn button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));title();history.replaceState(null,'','#'+v);scrollTo({top:0})}
+const VIEWS=['meny','handla','sok','inst'];
+function show(v){st.view=v;save();for(const s of VIEWS)$('v-'+s).hidden=s!==v;if(v==='sok'){find();loadDB()}document.querySelectorAll('.bn button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));title();history.replaceState(null,'','#'+v);scrollTo({top:0})}
 document.querySelector('.bn').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['meny','handla','inst'].includes(h)&&h!==st.view)show(h)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==st.view)show(h)});
 const BN=(META.brand&&META.brand.name)||'Middagsfynd';$('brandname').textContent=BN;$('brandfoot').textContent=BN;$('tagline').textContent=(META.brand&&META.brand.tagline)||'';document.title=BN;
 $('weeklbl').textContent=META.label;
-$('area').textContent=(META.area?META.area+' · ':'')+STORES.map((s,j)=>sname(j)).join(', ');
+$('area').textContent=(FAR?`Ingen butik inom ${LOC.r} km, visar ändå: `:'')+STORES.map((s,j)=>sname(j)).join(', ');
 $('infolist').innerHTML=META.info.map(x=>`<li>${esc(x)}</li>`).join('');
 days();rec();refresh();
-const h0=location.hash.slice(1);show(['meny','handla','inst'].includes(h0)?h0:st.view);
+const h0=location.hash.slice(1);show(VIEWS.includes(h0)?h0:st.view);
 requestAnimationFrame(()=>$('days').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'}));
 addEventListener('claude:export',e=>{const n=needs(st.plan);e.detail.setRows('#groups',Object.keys(n).map(k=>Object.assign({Vara:ITEMS[k].n,Antal:n[k],Avdelning:ITEMS[k].c,'Har hemma':st.home[k]?'Ja':'Nej','I vagnen':st.got[k]?'Ja':'Nej'},...STORES.map((s,j)=>({[sname(j)]:kr(n[k]*pp(k,j))})))))});
 }

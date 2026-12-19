@@ -1,0 +1,114 @@
+{
+ "kyck": [
+  {
+   "name_starts": "Kyckling Bröstfilé",
+   "line2_contains": "900G ELDORADO",
+   "count": 2,
+   "kg": null
+  }
+ ],
+ "flask": [
+  {
+   "name_starts": "Fläskfärs",
+   "line2_contains": "CA900G",
+   "count": 1,
+   "kg": 0.9
+  }
+ ],
+ "bacon": [
+  {
+   "name_starts": "Skivat Bacon",
+   "line2_contains": "120G ELDORADO",
+   "count": 3,
+   "kg": null
+  }
+ ],
+ "gradde": [
+  {
+   "name_starts": "Vispgrädde Laktosfri",
+   "line2_contains": "5DL",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "potatis": [
+  {
+   "name_starts": "Potatis Fast",
+   "line2_contains": "2KG",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "morot": [
+  {
+   "name_starts": "Morötter",
+   "line2_contains": "500G KLASS",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "lok": [
+  {
+   "name_starts": "Lök Gul i Påse",
+   "line2_contains": "1KG",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "brysselkal": [
+  {
+   "name_starts": "Brysselkål",
+   "line2_contains": "400G KLASS",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "gurka": [
+  {
+   "name_starts": "Gurka Sverige",
+   "line2_contains": "CA270G",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "isberg": [
+  {
+   "name_starts": "Isberg",
+   "line2_contains": "125G KLASS",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "citron": [
+  {
+   "name_starts": "Citron Vernas",
+   "line2_contains": "CA150G",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "pasta": [
+  {
+   "name_starts": "Fusilli",
+   "line2_contains": "500G MONTE CASTELLO",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "tortilla": [
+  {
+   "name_starts": "Tortilla Original Medium",
+   "line2_contains": "8-PACK GARANT",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "majs": [
+  {
+   "name_starts": "Majskorn",
+   "line2_contains": "340/285G ELDORADO",
+   "count": 1,
+   "kg": null
+  }
+ ]
+}

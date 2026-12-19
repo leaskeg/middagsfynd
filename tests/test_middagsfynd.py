@@ -9,14 +9,16 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from middagsfynd.__main__ import main, next_monday  # noqa: E402
+from middagsfynd import catalog  # noqa: E402
+from middagsfynd.__main__ import cached_catalogs, main, next_monday  # noqa: E402
+from middagsfynd.stores.katalog import match  # noqa: E402
 from middagsfynd.planner import plan_week  # noqa: E402
 from middagsfynd.models import Price  # noqa: E402
 from middagsfynd.render import info_lines  # noqa: E402
 from middagsfynd.stores.ica import IcaAdapter, match_offer, parse_offers  # noqa: E402
 from middagsfynd.stores.willys import price_product  # noqa: E402
 from middagsfynd.models import StoreRef  # noqa: E402
-from datetime import date  # noqa: E402
+from datetime import date, datetime, timezone  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -141,3 +143,57 @@ def test_offline_build(tmp_path):
     html = open(path, encoding="utf-8").read()
     assert "const STORES=" in html and "Vecka 52" in html and "/*DATA*/" not in html
     assert "__LOGO_URI__" not in html
+
+
+# --- Sök, plats och fler kedjor ---
+
+AX = {"code": "1_ST", "name": "Bryggkaffe Mellanrost", "productLine2": "GEVALIA, 450g", "priceValue": 69.9, "priceUnit": "kr/st",
+      "outOfStock": False, "googleAnalyticsCategory": "skafferi|kaffe|bryggkaffe", "comparePrice": "155,33 kr", "comparePriceUnit": "kg",
+      "potentialPromotions": [{"campaignType": "GENERAL", "qualifyingCount": 2, "conditionLabel": "2 för", "rewardLabel": "99,00",
+                               "price": {"value": 49.5}, "validUntil": 1797807599000}]}
+CG = {"id": "1_ST", "name": "Bryggkaffe Mellanrost", "subtitle": "450G GEVALIA", "superCategory": "Skafferiet", "category": "Kaffe, te & choklad",
+      "bfCategory": "Bryggkaffe", "productStoreDetails": {"prices": {
+          "ordinaryPrice": {"price": 71.95, "unit": "PCE", "comparativePrice": 159.89, "comparativePriceUnit": "KGM"},
+          "promotions": [{"membersOnly": True, "to": "2026-12-20T23:59:00+01:00", "minQuantity": 2, "value": 99,
+                          "minAmount": None, "priceDetails": {"price": 49.5}},
+                         {"membersOnly": False, "minAmount": 500, "minQuantity": None, "value": 10, "priceDetails": {"price": 10}}]}}}
+
+
+def test_catalog_parsers():
+    a, c = catalog.parse_axfood(AX), catalog.parse_citygross(CG)
+    assert (a["ord"], a["off"], a["mem"], a["cond"], a["until"]) == (69.9, 49.5, None, "2 för 99 kr", "2026-12-20")
+    # medlemspriset räknas, men inte kupongen som kräver köp för 500 kr
+    assert (c["ord"], c["off"], c["mem"], c["cond"]) == (71.95, None, 49.5, "2 för 99 kr")
+    assert catalog.parse_axfood({**AX, "outOfStock": True}) is None
+    assert catalog.parse_axfood({**AX, "googleAnalyticsCategory": "dryck|ol-cider-och-vin|ol"}) is None
+
+
+def test_search_merges_same_product():
+    d = catalog.build_search({"hemkop": [catalog.parse_axfood(AX)], "citygross": [catalog.parse_citygross(CG)]}, "2026-12-19", {})
+    assert len(d["v"]) == 1 and [o[0] for o in d["v"][0][4]] == [0, 1]
+
+
+def test_willys_visit_hours():
+    at = lambda h, m: catalog.open_now("willys", datetime(2026, 12, 21, h, m, tzinfo=timezone.utc))  # noqa: E731
+    assert at(4, 15) and at(8, 44) and not at(3, 59) and not at(8, 45) and not at(18, 0)
+    assert catalog.open_now("hemkop")
+
+
+def test_catalog_match_ignores_word_order():
+    p = catalog.parse_citygross({**CG, "name": "Fusilli Pasta", "subtitle": "500G MONTE CASTELLO"})
+    assert match([p], [{"name_starts": "Fusilli Pasta", "line2_contains": "MONTE CASTELLO", "count": 1, "kg": None}]).ord == 71.95
+    assert match([p], [{"name_starts": "Fusilli Pasta", "line2_contains": "GARANT", "count": 1, "kg": None}]) is None
+
+
+def test_old_catalog_drops_expired_offers(tmp_path):
+    p = catalog.parse_axfood(AX)
+    cached_catalogs(str(tmp_path), ["hemkop"], date(2026, 12, 19), {"hemkop": [p]}, lambda *a: None)
+    old = cached_catalogs(str(tmp_path), ["hemkop"], date(2026, 12, 22), {}, lambda *a: None)["hemkop"][0]
+    assert old["ord"] == 69.9 and old["off"] is None
+    assert cached_catalogs(str(tmp_path), ["hemkop"], date(2026, 12, 30), {}, lambda *a: None) == {}
+
+
+def test_ica_search_rows():
+    rows = {r[0]: r for r in map(catalog.ica_row, parse_offers(ica_html(ICA_OFFERS)))}
+    assert rows["Bregott"][3:] == [48.9, None, 35.0, "2026-12-27", "2 för 70 kr"]
+    assert rows["Brysselkål"][2] == 1 and rows["Fläskfärs"][4] == 49.9

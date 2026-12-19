@@ -48,6 +48,8 @@ Willys och ICA släpper nya erbjudanden på måndagar. Kör hellre måndag morgo
 | Butik | Ordinarie pris | Erbjudanden | Medlemspris |
 |---|---|---|---|
 | Willys | Live från willys.se | Live | Willys Plus, live |
+| Hemköp | Live, ur sortimentet till Sök | Live | Klubb Hemköp, live |
+| City Gross | Live, ur sortimentet till Sök | Live | City Gross Prio, live |
 | ICA | `data/baspriser.json` | Live från ica.se/erbjudanden | ICA Stammis, live |
 
 ICA:s e-handel har en "är du människa"-kontroll och går inte att läsa automatiskt (och ska inte
@@ -55,10 +57,15 @@ kringgås). Därför kommer ICA:s ordinarie priser från `data/baspriser.json`. 
 varje vecka från ICA:s öppna erbjudandesidor. Willys ordinarie priser sparas automatiskt till
 baspriserna efter varje körning, så de hålls färska.
 
+**Fliken Sök** läser hela matsortimentet från Willys, Hemköp och City Gross (`middagsfynd/catalog.py`) och skriver
+`site/sok.json`. För ICA läses veckans erbjudanden per butik (Maxi och Kvantum) till `site/ica/`. Pauserna i sajternas robots.txt följs, så det tar ungefär 20 minuter. Willys vill bara ha besök
+04:00–08:45 UTC; körs bygget en annan tid återanvänds senaste priserna. `--no-search` hoppar över steget.
+Butikernas lägen finns i `data/butiker.json`. Användarens plats stannar i telefonen.
+
 Om en butik inte svarar används senast kända priser, och appen byggs ändå.
 
 > Läs butikernas användarvillkor innan du kör detta offentligt. Skriptet är byggt för privat bruk,
-> gör få anrop med paus emellan och identifierar sig som `Middagsfynd/1.0`.
+> gör få anrop med paus emellan och identifierar sig som `Middagsfynd-bot/1.0` med länk till projektet.
 
 ## Bygga ut
 
@@ -142,7 +149,7 @@ Mappen `android/` är en färdig Android-app som visar Middagsfynd.
 
 - **Paketnamn:** `se.middagsfynd.app` (kan inte ändras efter första uppladdningen till Play)
 - **Target/compile SDK:** 36 (krävs för nya appar på Google Play), minSdk 24
-- **Version:** `versionCode` 2, `versionName` 1.0.0 (höj `versionCode` vid varje uppladdning,
+- **Version:** `versionCode` 3, `versionName` 1.0.0 (höj `versionCode` vid varje uppladdning,
   i `app/build.gradle.kts` eller med miljövariablerna `VERSION_CODE`/`VERSION_NAME`)
 
 **Veckans meny i appen.** Sätt adressen där du hostar webbappen i `android/gradle.properties`:

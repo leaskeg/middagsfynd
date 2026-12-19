@@ -1,5 +1,6 @@
 """ICA. Veckans erbjudanden läses från ica.se/erbjudanden/<butik>/ (öppen sida).
 
+Sidan släpper in skript som öppet säger vilka de är (se User-Agent), och robots.txt tillåter den.
 ICA:s e-handel har en "är du människa"-kontroll och ska inte läsas automatiskt,
 så ordinarie priser kommer från data/baspriser.json. Uppdatera den filen då och då
 (eller koppla in en annan prissource i middagsfynd/sources/).
@@ -15,7 +16,7 @@ import requests
 from ..models import Price
 from .base import StoreAdapter, register
 
-HEADERS = {"User-Agent": "Middagsfynd/1.0 (privat matplanerare)"}
+HEADERS = {"User-Agent": "Middagsfynd-bot/1.0 (+https://github.com/leaskeg/middagsfynd)"}
 OFFER_START = re.compile(r'\{\s*"id"\s*:\s*"\d+"\s*,\s*"details"\s*:\s*\{')
 
 

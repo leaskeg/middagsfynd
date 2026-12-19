@@ -9,10 +9,12 @@ from datetime import datetime, timedelta, timezone
 import requests
 
 from ..models import Location, Price, StoreRef
+from ..catalog import open_now
 from .base import StoreAdapter, register
+from .katalog import match
 
 BASE = "https://www.willys.se"
-HEADERS = {"Accept": "application/json", "User-Agent": "Middagsfynd/1.0 (privat matplanerare)"}
+HEADERS = {"Accept": "application/json", "User-Agent": "Middagsfynd-bot/1.0 (+https://github.com/leaskeg/middagsfynd)"}
 STHLM = timezone(timedelta(hours=1))
 
 
@@ -74,6 +76,15 @@ class WillysAdapter(StoreAdapter):
     def prices(self, item_keys, base):
         products = json.load(open(os.path.join(self.data_dir, "willys_products.json"), encoding="utf-8"))
         out: dict[str, Price] = {}
+        if self.catalog:  # sortimentet är redan hämtat, inga fler anrop behövs
+            for key in item_keys:
+                pr = match(self.catalog, products.get(key, []))
+                if pr or key in base:
+                    out[key] = pr or base[key]
+            return out
+        if not open_now("willys"):
+            self.log("  Willys: sajten vill bara ha besök 04:00–08:45 UTC. Använder senast kända priser.")
+            return {k: base[k] for k in item_keys if k in base}
         try:
             s = self._session()
         except requests.RequestException as e:

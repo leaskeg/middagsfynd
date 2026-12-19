@@ -51,13 +51,14 @@ def info_lines(stores: list[StoreRef], prices: dict, fetched: date, monday: date
     return lines
 
 
-def app_data(cfg, stores, items, recipes, prices, plan, flags, monday, fetched) -> str:
+def app_data(cfg, stores, items, recipes, prices, plan, flags, monday, fetched, places=None) -> str:
     stores_js = [{"id": s.id, "name": s.name, "label": s.label, "chain": s.chain,
-                  "program": s.member_program, "badge": s.member_badge} for s in stores]
+                  "program": s.member_program, "badge": s.member_badge,
+                  **({"geo": s.params["geo"]} if s.params.get("geo") else {})} for s in stores]
     items_js = {}
     for k, it in items.items():
         per = {s.id: prices[s.id][k].to_app() for s in stores if k in prices.get(s.id, {})}
-        if len(per) == len(stores):  # bara varor som finns i alla butiker
+        if per:  # appen klarar att en butik saknar en vara
             items_js[k] = {"n": it["name"], "u": it["unit"], "c": it["category"], "p": per}
     r_js = {k: {"t": r["title"], "m": r["minutes"], "tag": r["tag"], "offer": int(flags.get(k, False)),
                 "need": r["need"], "ing": r["ingredients"], "st": r["steps"], "tip": r["tip"]}
@@ -66,9 +67,11 @@ def app_data(cfg, stores, items, recipes, prices, plan, flags, monday, fetched) 
     meta = {"key": f"middagsfynd-{monday.isoformat()}", "label": week_label(monday),
             "info": info_lines(stores, prices, fetched, monday),
             "brand": cfg.get("brand", {}), "area": (cfg.get("location") or {}).get("city") or "",
+            "geo": [(cfg.get("location") or {}).get("lat") or 59.1955, (cfg.get("location") or {}).get("lon") or 17.6253],
+            "site": cfg.get("site_url", ""),
             "portions": cfg.get("household", {}).get("portions", 3)}
     j = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))  # noqa: E731
-    return (f"const STORES={j(stores_js)};\nconst ITEMS={j(items_js)};\nconst R={j(r_js)};\n"
+    return (f"const ALLSTORES={j(stores_js)};\nconst PLACES={j(places or {})};\nconst ITEMS={j(items_js)};\nconst R={j(r_js)};\n"
             f"const WEEK={j(week_dates(monday))};\nconst DEF={j(plan)};\nconst META={j(meta)};\n")
 
 

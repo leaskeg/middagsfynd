@@ -4,9 +4,13 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 from datetime import date, timedelta
 
-from . import location as loc
+import requests
+from concurrent.futures import ThreadPoolExecutor
+
+from . import catalog, location as loc
 from .models import Price
 from .planner import plan_week
 from .render import app_data, render
@@ -26,6 +30,36 @@ def load(path):
         return json.load(f)
 
 
+def cached_catalogs(folder: str, chains: list[str], today: date, fresh: dict, log) -> dict:
+    """Sparar nya sortiment och fyller på med högst åtta dagar gamla för kedjor som inte svarade."""
+    os.makedirs(folder, exist_ok=True)
+    out = {}
+    for c in chains:
+        path = os.path.join(folder, f"{c}.json")
+        if c in fresh:
+            out[c] = fresh[c]
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({"date": today.isoformat(), "v": fresh[c]}, f, ensure_ascii=False)
+        elif os.path.exists(path):
+            old = load(path)
+            if (today - date.fromisoformat(old["date"])).days <= 8:
+                log(f"  Sök: använder {c} från {old['date']}.")
+                # utgångna erbjudanden ska inte visas
+                out[c] = [p if not p["until"] or p["until"] >= today.isoformat()
+                          else {**p, "off": None, "mem": None, "until": None, "cond": None} for p in old["v"]]
+    return out
+
+
+def published(site: str, monday: date, log) -> dict:
+    """Priserna i den version av samma vecka som redan ligger ute (för kedjor vi inte får läsa just nu)."""
+    try:
+        r = requests.get(site + "data.json", timeout=20)
+        d = r.json() if r.ok else {}
+    except (requests.RequestException, ValueError):
+        return {}
+    return d.get("prices", {}) if d.get("monday") == monday.isoformat() else {}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="middagsfynd", description="Bygger veckans Middagsfynd.")
     ap.add_argument("--config", default=os.path.join(ROOT, "config.json"))
@@ -34,6 +68,8 @@ def main(argv=None):
     ap.add_argument("--out", help="Mapp för den färdiga appen (standard: output_dir i config)")
     ap.add_argument("--plan", help="Egen meny: receptnycklar separerade med komma (hoppar över planeraren)")
     ap.add_argument("--android", action="store_true", help="Kopiera även appen till android/app/src/main/assets/www/")
+    ap.add_argument("--no-search", action="store_true", help="Hoppa över sortimentet till fliken Sök")
+    ap.add_argument("--cache", default=os.path.join(ROOT, ".cache"), help="Mapp för senast hämtade sortiment")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
     log = (lambda *x: None) if a.quiet else print
@@ -46,6 +82,19 @@ def main(argv=None):
 
     log(f"Middagsfynd – {monday.isoformat()}")
     stores = loc.resolve_stores(cfg, log)
+    site = cfg.get("site_url", "")
+    places_path = os.path.join(data, "butiker.json")
+    cats: dict[str, list] = {}
+    ica_index, ica_dir = [], os.path.join(a.cache, "ica")
+    if not a.offline and not a.no_search:
+        chains = cfg.get("search_chains", [])
+        log("Hämtar sortiment till Sök (tar en stund, sajternas pauser följs)…")
+        catalog.update_stores(places_path, chains, log)
+        with ThreadPoolExecutor(max_workers=1) as ex:  # ICA läses samtidigt som de andra kedjorna
+            ica = ex.submit(catalog.fetch_ica, ica_dir, cfg.get("ica_formats", []), log) if cfg.get("ica_formats") else None
+            cats = cached_catalogs(a.cache, chains, date.today(), catalog.fetch_all(chains, log), log)
+            ica_index = ica.result() if ica else []
+    places = {c: v["stores"] for c, v in load(places_path).items()}
     prices: dict[str, dict[str, Price]] = {}
     snapshot = load(os.path.join(data, "snapshot.json")) if a.offline else None
     for s in stores:
@@ -55,21 +104,41 @@ def main(argv=None):
             continue
         base = {k: Price(label=v["label"], ord=v["ord"], source="baspris") for k, v in base_all.get(s.id, {}).items()}
         log(f"Hämtar {s.name} {s.label}…")
+        adapter.catalog = cats.get(s.chain)
+        if not adapter.catalog and s.chain in catalog.CHAINS and not catalog.open_now(s.chain):
+            old = published(site, monday, log).get(s.id)
+            if old:
+                log(f"  {s.name}: behåller veckans redan publicerade priser.")
+                prices[s.id] = {k: Price(**v) for k, v in old.items() if k in items}
+                continue
         prices[s.id] = adapter.prices(list(items), base)
 
     for src_cfg in cfg.get("offer_sources", []):
         prices = get_source(src_cfg, log).apply(prices, stores, loc.from_config(cfg))
 
-    plan, flags = plan_week(recipes, prices, cfg, log)
+    here = loc.from_config(cfg)
+
+    def near(s):  # menyn väljs efter butiker i närheten av orten i config.json
+        spots = [s.params["geo"]] if s.params.get("geo") else [(p[1], p[2]) for p in places.get(s.chain, [])]
+        return not here.has_coords or any(loc.distance_km((here.lat, here.lon), tuple(p)) <= 25 for p in spots)
+    plan, flags = plan_week(recipes, {s.id: prices[s.id] for s in stores if near(s)} or prices, cfg, log)
     if a.plan:
         plan = [k.strip() for k in a.plan.split(",") if k.strip() in recipes]
-    js = app_data(cfg, stores, items, recipes, prices, plan, flags, monday, date.today())
+    js = app_data(cfg, stores, items, recipes, prices, plan, flags, monday, date.today(), places)
     out = a.out or os.path.join(ROOT, cfg.get("output_dir", "site"))
     path = render(os.path.join(ROOT, "web", "template.html"), os.path.join(ROOT, "web", "logo.svg"), js, out)
     with open(os.path.join(out, "data.json"), "w", encoding="utf-8") as f:
         json.dump({"monday": monday.isoformat(), "plan": plan,
                    "prices": {s: {k: p.asdict() for k, p in v.items()} for s, v in prices.items()}},
                   f, ensure_ascii=False, indent=1)
+
+    if cats:
+        members = {s.chain: s.member_program for s in stores}
+        with open(os.path.join(out, "sok.json"), "w", encoding="utf-8") as f:
+            json.dump(catalog.build_search(cats, date.today().isoformat(), members, ica_index), f, ensure_ascii=False, separators=(",", ":"))
+
+        if ica_index:
+            shutil.copytree(ica_dir, os.path.join(out, "ica"), dirs_exist_ok=True)
 
     # Spara färska ordinarie priser som nya baspriser (bra fallback nästa vecka)
     if not a.offline:
@@ -80,7 +149,6 @@ def main(argv=None):
         with open(os.path.join(data, "baspriser.json"), "w", encoding="utf-8") as f:
             json.dump(base_all, f, ensure_ascii=False, indent=1)
     if a.android:
-        import shutil
         dest = os.path.join(ROOT, "android", "app", "src", "main", "assets", "www")
         os.makedirs(dest, exist_ok=True)
         shutil.copy(path, os.path.join(dest, "index.html"))

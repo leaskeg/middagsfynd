@@ -1,9 +1,11 @@
 package se.middagsfynd.app;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.net.Uri;
@@ -12,6 +14,8 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.webkit.GeolocationPermissions;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -39,6 +43,9 @@ public class MainActivity extends Activity {
     private WebViewAssetLoader assets;
     private boolean usingFallback = false;
     private boolean clearHistoryOnce = false;
+    private static final int ASK_LOCATION = 1;
+    private String geoOrigin;
+    private GeolocationPermissions.Callback geoCallback;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -106,6 +113,23 @@ public class MainActivity extends Activity {
             }
         });
 
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {
+                String host = Uri.parse(origin).getHost();
+                if (host == null || !(host.equals("appassets.androidplatform.net") || isSiteHost(host))) {
+                    callback.invoke(origin, false, false);
+                } else if (checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)
+                        == PackageManager.PERMISSION_GRANTED) {
+                    callback.invoke(origin, true, false);
+                } else {
+                    geoOrigin = origin;
+                    geoCallback = callback;
+                    requestPermissions(new String[]{Manifest.permission.ACCESS_COARSE_LOCATION}, ASK_LOCATION);
+                }
+            }
+        });
+
         // Android 13+ (och alltid från Android 16): tillbaka-knappen går bakåt i appen först.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
@@ -124,6 +148,16 @@ public class MainActivity extends Activity {
             } else {
                 web.loadUrl(site);
             }
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(requestCode, permissions, results);
+        if (requestCode == ASK_LOCATION && geoCallback != null) {
+            boolean ok = results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED;
+            geoCallback.invoke(geoOrigin, ok, false);
+            geoCallback = null;
         }
     }
 
