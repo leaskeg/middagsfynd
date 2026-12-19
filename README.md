@@ -6,7 +6,7 @@ Middagsfynd läser veckans erbjudanden från dina matbutiker, väljer sju middag
 blir billiga just den veckan, räknar ut vad allt kostar i varje butik och bygger
 en mobilapp (en enda HTML-fil) med:
 
-- veckomeny med recept steg för steg, och **Byt rätt** för varje dag
+- veckans sju middagar i en lista: tryck på en för receptet steg för steg, eller byt rätt direkt i listan
 - **Anpassa veckan**: välj veckans fynd, billigt, enkelt eller lite lyxigare, och vad du är extra sugen på (`lux` och råvaran i `data/recipes.json` styr)
 - inköpslista i två steg: *Vad har du hemma?* → *I butiken* (checklista)
 - prisjämförelse mellan butikerna, med erbjudanden och medlemspriser som går att slå av

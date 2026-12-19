@@ -18,7 +18,7 @@
 --ong:light-dark(#ffffff,#08140c);--o:#ff8a1f;--ot:light-dark(#fff1e3,#3a2614);--oink:light-dark(#b4530a,#ffb26b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(88px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:88px;-webkit-font-smoothing:antialiased}
 h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.01em}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible{outline:3px solid var(--o);outline-offset:2px}
@@ -56,14 +56,23 @@ button:disabled{opacity:.35;cursor:default}
 </div></header>
 
 <style>
-.days{position:sticky;top:0;z-index:4;background:var(--bg)}
-.days .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
-.days .wrap::-webkit-scrollbar{display:none}
-.days button{flex:0 0 auto;scroll-snap-align:start;border:0;background:var(--soft);border-radius:16px;width:56px;height:64px;display:grid;place-content:center;gap:1px;line-height:1.1}
-.days b{font-size:15px;font-weight:700}.days span{font-size:13px;color:var(--mut)}
-.days button[aria-pressed=true]{background:var(--g);color:var(--ong)}
-.days button[aria-pressed=true] span{color:var(--ong);opacity:.85}
-.days button.today:not([aria-pressed=true]){box-shadow:inset 0 0 0 2px var(--g)}
+.week{list-style:none;margin:8px 0 0;padding:0}
+.week li{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line)}
+.week li:last-child{border-bottom:0}
+.week .go{flex:1;display:flex;align-items:center;gap:14px;border:0;background:none;text-align:start;padding:11px 0;min-height:78px}
+.week .d{flex:none;background:var(--soft);border-radius:14px;width:52px;height:56px;display:grid;place-content:center;justify-items:center;gap:1px;line-height:1.1}
+.week .d b{font-size:15px;font-weight:700}.week .d small{font-size:13px;color:var(--mut)}
+.week .today .d{background:var(--g);color:var(--ong)}.week .today .d small{color:inherit}
+.week .t{display:block;font-size:17px;font-weight:700;line-height:1.25}
+.week .past .t{color:var(--mut)}
+.week .i{display:block;font-size:14px;color:var(--mut);margin-top:3px;line-height:1.3}
+.week .i em{font-style:normal;font-weight:600;color:var(--oink)}
+.week .sw1{flex:none;width:48px;height:48px;border:0;border-radius:14px;background:none;color:var(--gink);display:grid;place-items:center;margin-inline-end:-8px}
+.week .sw1:active{background:var(--gt)}
+.week svg,.back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--gink);font-weight:700;min-height:48px;padding:0 12px 0 0;margin-inline-start:-5px}
+.rec .when{color:var(--mut);font-size:15px;font-weight:600;margin:6px 0 10px}
+.rec h2:focus{outline:none}
 .rec{padding:10px 0 8px}
 .rec h2{font-size:clamp(25px,6.4vw,32px);font-weight:800;margin:14px 0 12px}
 .meta{display:flex;flex-wrap:wrap;gap:8px}
@@ -96,9 +105,9 @@ button:disabled{opacity:.35;cursor:default}
 .opt.sty{grid-template-columns:auto minmax(0,1fr) auto}
 </style>
 <section id="v-meny">
- <div class="wrap"><button class="adj" id="adj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg><span><b>Anpassa veckan</b><small id="adjtxt"></small></span></button></div>
- <nav class="days" aria-label="Välj dag"><div class="wrap" id="days"></div></nav>
- <div class="wrap"><article class="rec" id="rec"></article></div>
+ <div class="wrap"><button class="adj" id="adj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg><span><b>Anpassa veckan</b><small id="adjtxt"></small></span></button>
+  <ol class="week" id="week"></ol>
+  <article class="rec" id="rec" hidden></article></div>
 </section>
 
 <style>
@@ -220,7 +229,7 @@ button:disabled{opacity:.35;cursor:default}
 
 <style>
 .sheet{position:fixed;inset:0;z-index:20;background:rgba(10,20,14,.4);display:flex;align-items:flex-end}
-.sheet .in{background:var(--bg);width:100%;max-width:720px;margin:0 auto;border-radius:24px 24px 0 0;max-height:86vh;overflow:auto;padding:10px 20px calc(20px + env(safe-area-inset-bottom))}
+.sheet .in{background:var(--bg);width:100%;max-width:720px;margin:0 auto;border-radius:24px 24px 0 0;max-height:86vh;overflow:auto;padding:10px 20px 20px}
 .sheet .grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:2px auto 14px}
 .sheet h2{font-size:22px;font-weight:800}
 .sheet .small{font-size:14px;color:var(--mut);margin:4px 0 8px}
@@ -236,7 +245,7 @@ button:disabled{opacity:.35;cursor:default}
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="in" id="sheetin"></div></div>
 
 <style>
-.bn{position:fixed;inset:auto 0 0 0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bn{position:fixed;inset:auto 0 0 0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .bn .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .bn button{border:0;background:none;min-height:66px;display:grid;place-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut);padding:8px 0}
 .bn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -298,25 +307,35 @@ const full=s=>s.name+(s.label?' '+s.label:'');
 const cost=(plan,j,only)=>{const n=needs(plan);let t=0;for(const [k,q] of Object.entries(n)){if(only&&!only(k))continue;t+=q*pp(k,j<0?best(k):j)}return t};
 
 /* meny */
-function days(){$('days').innerHTML=WEEK.map((x,i)=>`<button data-d="${i}" aria-pressed="${i===st.day}" class="${i===tIdx?'today':''}"><b>${x[0]}</b><span>${+x[1].slice(8)}/${+x[1].slice(5,7)}</span></button>`).join('')}
+const LONG={'Mån':'Måndag','Tis':'Tisdag','Ons':'Onsdag','Tor':'Torsdag','Fre':'Fredag','Lör':'Lördag','Sön':'Söndag'};
+const dm=i=>+WEEK[i][1].slice(8)+'/'+ +WEEK[i][1].slice(5,7);
+const nOff=k=>st.offers?Object.keys(R[k].need).filter(i=>SID.some((s,j)=>kind(i,j))).length:0;
+const SWAP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>';
+let open=-1,listY=0; /* vilken dags recept som är öppet, -1 = hela veckan */
+function week(){$('week').innerHTML=WEEK.map((x,i)=>{const k=st.plan[i],r=R[k],o=nOff(k),day=LONG[x[0]]||x[0];
+ return `<li class="${i===tIdx?'today':i<tIdx?'past':''}"><button class="go" data-o="${i}"><span class="d" aria-hidden="true"><b>${x[0]}</b><small>${dm(i)}</small></span><span><span class="t">${esc(r.t)}</span><span class="i">${r.m} min${o?` · <em>${o} på erbjudande</em>`:''}</span></span></button><button class="sw1" data-x="${i}" aria-label="Byt rätt för ${day.toLowerCase()}">${SWAP}</button></li>`}).join('')}
 function rec(){
  const key=st.plan[st.day],x=R[key],sd=st.steps[st.day]||{};
- const offerItems=Object.keys(x.need).filter(k=>SID.some((s,j)=>kind(k,j))).map(k=>ITEMS[k].n.toLowerCase());
- const nOffer=Object.keys(x.need).filter(k=>SID.some((s,j)=>kind(k,j))).length;
+ const nOffer=nOff(key);
  const prev=st.day>0?WEEK[st.day-1][0]:'',next=st.day<WEEK.length-1?WEEK[st.day+1][0]:'';
- $('rec').innerHTML=`<div class="meta"><span class="chip g">${esc(x.tag)}</span><span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>${x.m} min</span><span class="chip">${META.portions} port.</span>${nOffer&&st.offers?`<span class="chip o"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>${nOffer} på erbjudande</span>`:''}</div>
- <h2>${esc(x.t)}</h2>
+ $('rec').innerHTML=`<button class="back" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Hela veckan</button><p class="when">${LONG[WEEK[st.day][0]]||WEEK[st.day][0]} ${dm(st.day)}</p><div class="meta"><span class="chip g">${esc(x.tag)}</span><span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>${x.m} min</span><span class="chip">${META.portions} port.</span>${nOffer?`<span class="chip o"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>${nOffer} på erbjudande</span>`:''}</div>
+ <h2 tabindex="-1">${esc(x.t)}</h2>
  <div class="sec"><h3>Ingredienser</h3><ul class="ing">${x.ing.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>
  <div class="sec"><h3>Gör så här · tryck på ett steg när det är klart</h3><ol class="steps">${x.st.map((a,k)=>`<li><button data-s="${k}" aria-pressed="${!!sd[k]}">${esc(a)}</button></li>`).join('')}</ol></div>
  <p class="tip">${esc(x.tip)}</p>
- <div class="actions"><button class="swap" id="swapbtn"><svg viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>Byt till en annan rätt</button><button data-go="-1"${prev?'':' disabled'}>‹ ${prev}</button><button data-go="1"${next?'':' disabled'}>${next} ›</button></div>`;
+ <div class="actions"><button class="swap" id="swapbtn">${SWAP}Byt till en annan rätt</button><button data-go="-1"${prev?'':' disabled'}>‹ ${prev}</button><button data-go="1"${next?'':' disabled'}>${next} ›</button></div>`;
 }
-function pickDay(d){st.day=d;save();days();rec();scrollTo({top:0});$('days').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
-$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)pickDay(+b.dataset.d)});
+/* ett recept är en egen sida: tillbaka-knappen leder till veckan */
+function mode(){const on=open>=0;$('rec').hidden=!on;$('week').hidden=$('adj').hidden=on;$('title').hidden=$('weeklbl').hidden=on&&st.view==='meny'}
+function drawMeny(){week();rec()}
+function openDay(d,push){if(open<0)listY=scrollY;open=st.day=d;save();history[push?'pushState':'replaceState']({rec:d},'','#meny');rec();mode();scrollTo({top:0});$('rec').querySelector('h2').focus({preventScroll:true})}
+function closeDay(){const d=open;open=-1;week();mode();scrollTo({top:listY});$('week').querySelector(`[data-o="${d}"]`)?.focus({preventScroll:true})}
+$('week').addEventListener('click',e=>{const o=e.target.closest('[data-o]'),x=e.target.closest('[data-x]');if(o)openDay(+o.dataset.o,true);if(x){st.day=+x.dataset.x;openSwap()}});
 $('rec').addEventListener('click',e=>{
+ if(e.target.closest('#back'))return history.back();
  if(e.target.closest('#swapbtn'))return openSwap();
  const s=e.target.closest('[data-s]');if(s){const sd=st.steps[st.day]=st.steps[st.day]||{};sd[s.dataset.s]=!sd[s.dataset.s];s.setAttribute('aria-pressed',sd[s.dataset.s]);save();return}
- const g=e.target.closest('[data-go]');if(g)pickDay(Math.max(0,Math.min(WEEK.length-1,st.day+ +g.dataset.go)));
+ const g=e.target.closest('[data-go]');if(g)openDay(Math.max(0,Math.min(WEEK.length-1,st.day+ +g.dataset.go)));
 });
 
 /* anpassa veckan: inriktning och råvaror man är sugen på. Gäller bara den här veckan. */
@@ -355,7 +374,7 @@ $('sheet').addEventListener('click',e=>{
  if(s||w){const y=$('sheetin').scrollTop;$('sheetin').innerHTML=drawAdj();$('sheetin').scrollTop=y;$('sheetin').querySelector(s?`[data-sty=${draft.style}]`:`[data-w="${w.dataset.w}"]`).focus({preventScroll:true})}
  if(e.target.id==='adjok'){
   const plan=makePlan(draft.style,draft.wish);plan.forEach((k,i)=>{if(k!==st.plan[i])st.steps[i]={}});
-  Object.assign(st,{plan,style:draft.style,wish:draft.wish});if(st.day<FROM)st.day=FROM;save();closeSwap();days();rec();refresh();adjText();
+  Object.assign(st,{plan,style:draft.style,wish:draft.wish});save();closeSwap();drawMeny();refresh();adjText();
  }
 });
 
@@ -379,8 +398,8 @@ function openSheet(html){
 }
 const hideSwap=()=>{$('sheet').hidden=true;lastFocus?.focus?.()};
 const closeSwap=()=>{hideSwap();if(history.state?.sheet)history.back()};
-addEventListener('popstate',()=>{if(!$('sheet').hidden)hideSwap()});
-$('sheet').addEventListener('click',e=>{if(e.target===$('sheet')||e.target.closest('#sheetclose'))return closeSwap();const b=e.target.closest('[data-r]');if(!b)return;st.plan[st.day]=b.dataset.r;st.steps[st.day]={};save();closeSwap();rec();refresh()});
+addEventListener('popstate',()=>{if(!$('sheet').hidden)hideSwap();const d=history.state?.rec;if(d==null){if(open>=0)closeDay()}else if(d!==open&&!history.state.sheet)openDay(d)});
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet')||e.target.closest('#sheetclose'))return closeSwap();const b=e.target.closest('[data-r]');if(!b)return;st.plan[st.day]=b.dataset.r;st.steps[st.day]={};save();closeSwap();drawMeny();refresh();(open<0?$('week').querySelector(`[data-x="${st.day}"]`):$('swapbtn')).focus({preventScroll:true})});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeSwap()});
 
 /* handla */
@@ -510,8 +529,8 @@ try{$('q').value=sessionStorage.getItem('q')||''}catch(e){}
 /* inställningar */
 $('memtoggles').innerHTML=CHAINS.map(c=>`<label class="sw"><span>${esc(c.program)}<small>Räkna med medlemspriser</small></span><input class="tg" type="checkbox" data-chain="${esc(c.chain)}"${st.mem[c.chain]?' checked':''}></label>`).join('');
 $('offers').checked=st.offers;
-$('v-inst').addEventListener('change',e=>{const t=e.target;if(t.id==='offers')st.offers=t.checked;if(t.dataset.chain)st.mem[t.dataset.chain]=t.checked;save();refresh();rec()});
-$('resetmenu').addEventListener('click',()=>{Object.assign(st,{plan:DEF.slice(),steps:{},style:'fynd',wish:[]});save();adjText();rec();refresh();show('meny')});
+$('v-inst').addEventListener('change',e=>{const t=e.target;if(t.id==='offers')st.offers=t.checked;if(t.dataset.chain)st.mem[t.dataset.chain]=t.checked;save();refresh();drawMeny()});
+$('resetmenu').addEventListener('click',()=>{Object.assign(st,{plan:DEF.slice(),steps:{},style:'fynd',wish:[]});save();adjText();drawMeny();refresh();show('meny')});
 $('resetlist').addEventListener('click',()=>{st.home={};st.got={};st.mode='plan';save();refresh();show('handla')});
 
 function refresh(){handla();if(st.view==='sok')find();$('topcost').textContent=krr(cost(st.plan,curJ(),k=>!st.home[k]))}
@@ -519,16 +538,17 @@ function title(){$('title').textContent=st.view==='meny'?'Veckans middagar':st.v
 
 /* nav */
 const VIEWS=['meny','handla','sok','inst'];
-function show(v){st.view=v;save();for(const s of VIEWS)$('v-'+s).hidden=s!==v;if(v==='sok'){find();loadDB()}document.querySelectorAll('.bn button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));title();history.replaceState(null,'','#'+v);scrollTo({top:0})}
-document.querySelector('.bn').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)});
+function show(v){open=-1;st.view=v;mode();save();for(const s of VIEWS)$('v-'+s).hidden=s!==v;if(v==='sok'){find();loadDB()}document.querySelectorAll('.bn button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));title();history.replaceState(null,'','#'+v);scrollTo({top:0})}
+document.querySelector('.bn').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;if(open>=0&&b.dataset.v==='meny')history.back();else show(b.dataset.v)});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==st.view)show(h)});
 const BN=(META.brand&&META.brand.name)||'Middagsfynd';$('brandname').textContent=BN;$('brandfoot').textContent=BN;$('tagline').textContent=(META.brand&&META.brand.tagline)||'';document.title=BN;
 $('weeklbl').textContent=META.label;
 $('area').textContent=(FAR?`Ingen butik inom ${LOC.r} km, visar ändå: `:'')+STORES.map((s,j)=>sname(j)).join(', ');
 $('infolist').innerHTML=META.info.map(x=>`<li>${esc(x)}</li>`).join('');
-days();rec();refresh();adjText();
+const back0=history.state?.rec; /* sidan laddades om med ett recept öppet */
+drawMeny();refresh();adjText();
 const h0=location.hash.slice(1);show(VIEWS.includes(h0)?h0:st.view);
-requestAnimationFrame(()=>$('days').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'}));
+if(back0>=0&&back0<WEEK.length&&st.view==='meny')openDay(back0);
 addEventListener('claude:export',e=>{const n=needs(st.plan);e.detail.setRows('#groups',Object.keys(n).map(k=>Object.assign({Vara:ITEMS[k].n,Antal:n[k],Avdelning:ITEMS[k].c,'Har hemma':st.home[k]?'Ja':'Nej','I vagnen':st.got[k]?'Ja':'Nej'},...STORES.map((s,j)=>({[sname(j)]:kr(n[k]*pp(k,j))})))))});
 }
 </script>
