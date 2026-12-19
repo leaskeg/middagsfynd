@@ -10,11 +10,11 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from middagsfynd import catalog  # noqa: E402
-from middagsfynd.__main__ import cached_catalogs, main, next_monday  # noqa: E402
+from middagsfynd.__main__ import cached_catalogs, fetched_today, main, next_monday  # noqa: E402
 from middagsfynd.stores.katalog import match  # noqa: E402
 from middagsfynd.planner import plan_week  # noqa: E402
 from middagsfynd.models import Price  # noqa: E402
-from middagsfynd.render import info_lines  # noqa: E402
+from middagsfynd.render import cravings, info_lines  # noqa: E402
 from middagsfynd.stores.ica import IcaAdapter, match_offer, parse_offers  # noqa: E402
 from middagsfynd.stores.willys import price_product  # noqa: E402
 from middagsfynd.models import StoreRef  # noqa: E402
@@ -204,3 +204,22 @@ def test_alcohol_and_nicotine_are_left_out():
         assert catalog.restricted(name), name
     for name in ("Vetemjöl", "Mjöl", "Bratwurst GÖL korv ölkorv", "Toalettpapper 3 Lager", "Oxfond med Rödvin", "Röd Rom Finkornig", "Glögg Alkoholfri", "Vinäger", "Kaffe"):
         assert not catalog.restricted(name), name
+
+
+def test_recipes_are_complete_and_cover_the_cravings():
+    data = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+    recipes, items, rules = (json.load(open(os.path.join(data, f"{f}.json"), encoding="utf-8"))
+                             for f in ("recipes", "items", "willys_products"))
+    for r in recipes.values():
+        assert set(r["need"]) <= set(items) and set(r["need"]) <= set(rules), r["title"]
+        assert all(f > 0 for f in r["need"].values()) and r["steps"] and r["ingredients"]
+    wanted = {w for r in recipes.values() for w in cravings(r)}
+    assert {"Kyckling", "Kebab", "Torsk", "Lax", "Nötkött", "Fläsk", "Korv", "Vegetariskt"} <= wanted
+    assert sum(bool(r.get("lux")) for r in recipes.values()) >= 7
+
+
+def test_same_day_rebuild_does_not_fetch_again(tmp_path):
+    (tmp_path / "hemkop.json").write_text(json.dumps({"date": date.today().isoformat(), "v": []}), encoding="utf-8")
+    (tmp_path / "citygross.json").write_text(json.dumps({"date": "2026-01-01", "v": []}), encoding="utf-8")
+    assert fetched_today(str(tmp_path), "hemkop")
+    assert not fetched_today(str(tmp_path), "citygross") and not fetched_today(str(tmp_path), "willys")

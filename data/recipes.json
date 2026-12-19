@@ -420,5 +420,608 @@
    "Smaka av och servera med ris."
   ],
   "tip": "En klassiker som barn brukar gilla."
+ },
+ "torskugn": {
+  "title": "Ugnsbakad torsk med citron och dill",
+  "minutes": 35,
+  "tag": "Ugnsrätt",
+  "protein": "fisk",
+  "need": {
+   "torsk": 1,
+   "potatis": 0.4,
+   "morot": 0.5,
+   "fraiche": 1,
+   "citron": 0.5,
+   "dill": 0.4
+  },
+  "ingredients": [
+   "400 g torskfilé (tinad)",
+   "800 g fast potatis",
+   "3 morötter",
+   "2 dl laktosfri crème fraiche",
+   "½ citron",
+   "3 msk hackad dill"
+  ],
+  "steps": [
+   "Sätt ugnen på 200 °C och koka potatisen mjuk, ca 20 min.",
+   "Lägg torsken i en smord form. Salta, peppra och pressa över lite citron.",
+   "Rör ihop crème fraiche och dill och bred ut över fisken.",
+   "Baka mitt i ugnen i 15–18 min tills fisken delar sig lätt.",
+   "Riv morötterna, vänd med lite citron och servera till."
+  ],
+  "tip": "Tina torsken i kylen över natten och torka av den, så blir såsen inte vattnig."
+ },
+ "torskcurry": {
+  "title": "Torsk i röd curry med ris",
+  "minutes": 30,
+  "tag": "Mustig",
+  "protein": "fisk",
+  "need": {
+   "torsk": 1,
+   "kokos": 1,
+   "curry": 0.3,
+   "ris": 0.5,
+   "paprika": 1,
+   "lok": 0.1,
+   "lime": 1
+  },
+  "ingredients": [
+   "400 g torskfilé (tinad)",
+   "4 dl kokosmjölk",
+   "2 msk röd currypasta",
+   "3 dl jasminris",
+   "1 röd spetspaprika",
+   "1 gul lök",
+   "1 lime"
+  ],
+  "steps": [
+   "Koka riset enligt paketet.",
+   "Fräs hackad lök och currypasta i olja i 2 min.",
+   "Häll i kokosmjölken och strimlad paprika och låt sjuda i 8 min.",
+   "Lägg i torsken i stora bitar och sjud under lock i 5 min. Rör inte för mycket.",
+   "Smaka av med limesaft och salt och servera med riset."
+  ],
+  "tip": "Börja med 1 msk currypasta om ni vill ha det milt."
+ },
+ "torskrygg": {
+  "title": "Torskrygg med ostgratinerad potatis och citronsås",
+  "minutes": 45,
+  "tag": "Lite lyxigare",
+  "protein": "fisk",
+  "need": {
+   "torskrygg": 1,
+   "potatis": 0.4,
+   "grana": 0.6,
+   "fraiche": 1,
+   "citron": 0.5,
+   "spenat": 1
+  },
+  "ingredients": [
+   "420 g torskryggfilé (tinad)",
+   "800 g fast potatis",
+   "60 g riven grana padano",
+   "2 dl laktosfri crème fraiche",
+   "½ citron",
+   "65 g babyspenat"
+  ],
+  "steps": [
+   "Sätt ugnen på 225 °C. Skiva potatisen tunt, vänd med olja och salt och rosta på plåt i 20 min.",
+   "Strö osten över potatisen. Lägg torskryggen i en smord form, salta och peppra och ställ in båda i 12–15 min till.",
+   "Värm crème fraiche med rivet skal och saft från citronen. Låt den inte koka.",
+   "Vänd ner spenaten i såsen precis innan du serverar.",
+   "Lägg upp fisken på potatisen och skeda över såsen."
+  ],
+  "tip": "Torskryggen är klar vid 52–54 °C i mitten. Då blir den saftig.",
+  "lux": true
+ },
+ "kebabpita": {
+  "title": "Kebab i pitabröd med vitlökssås",
+  "minutes": 20,
+  "tag": "Snabbast",
+  "protein": "kebab",
+  "need": {
+   "kebab": 0.5,
+   "pita": 0.5,
+   "vitsas": 0.4,
+   "isberg": 1,
+   "tomat": 1,
+   "gurka": 0.5,
+   "rodlok": 0.4
+  },
+  "ingredients": [
+   "375 g kebabkött",
+   "3 pitabröd",
+   "1 ¼ dl vitlökssås",
+   "1 isbergssallad",
+   "250 g babyplommontomater",
+   "½ gurka",
+   "1 rödlök"
+  ],
+  "steps": [
+   "Stek kebabköttet i en het panna tills det fått knaprig yta, ca 6 min.",
+   "Strimla salladen, skiva gurka och rödlök och halvera tomaterna.",
+   "Värm pitabröden i ugn eller brödrost och öppna dem.",
+   "Fyll bröden med grönsaker, kebab och sås."
+  ],
+  "tip": "Hälften av kebabköttet räcker. Låt resten ligga kvar i frysen till en annan dag."
+ },
+ "kebabtallrik": {
+  "title": "Kebabtallrik med klyftpotatis",
+  "minutes": 30,
+  "tag": "Mys",
+  "protein": "kebab",
+  "need": {
+   "kebab": 0.5,
+   "klyft": 1,
+   "vitsas": 0.4,
+   "isberg": 1,
+   "tomat": 1,
+   "rodlok": 0.4
+  },
+  "ingredients": [
+   "375 g kebabkött",
+   "750 g fryst klyftpotatis",
+   "1 ¼ dl vitlökssås",
+   "1 isbergssallad",
+   "250 g babyplommontomater",
+   "1 rödlök"
+  ],
+  "steps": [
+   "Tillaga klyftpotatisen i ugnen enligt paketet.",
+   "Stek kebabköttet i en het panna när potatisen har ca 8 min kvar.",
+   "Strimla salladen, halvera tomaterna och skiva rödlöken tunt.",
+   "Lägg upp allt på tallrikar och ringla över såsen."
+  ],
+  "tip": "Låt rödlöken ligga i ättika och socker en stund, så blir den mildare."
+ },
+ "kebabpasta": {
+  "title": "Krämig kebabpasta",
+  "minutes": 25,
+  "tag": "Snabb",
+  "protein": "kebab",
+  "need": {
+   "kebab": 0.5,
+   "pasta": 1,
+   "gradde": 0.5,
+   "krossade": 0.5,
+   "lok": 0.1,
+   "vitlok": 0.2
+  },
+  "ingredients": [
+   "375 g kebabkött",
+   "500 g fusilli",
+   "2,5 dl laktosfri vispgrädde",
+   "250 g krossade tomater",
+   "1 gul lök",
+   "2 vitlöksklyftor"
+  ],
+  "steps": [
+   "Koka pastan enligt paketet.",
+   "Stek kebabköttet i en het panna i 5 min och lägg det åt sidan.",
+   "Fräs hackad lök och pressad vitlök i samma panna.",
+   "Häll i tomater och grädde och låt sjuda i 5 min. Salta och peppra.",
+   "Vänd ner kebab och pasta och servera."
+  ],
+  "tip": "Vill ni ha hetta, strö i lite chiliflingor."
+ },
+ "flaskfilesvamp": {
+  "title": "Fläskfilé med svampsås och rostad potatis",
+  "minutes": 50,
+  "tag": "Lite lyxigare",
+  "protein": "flask",
+  "need": {
+   "flaskfil": 1,
+   "champ": 1,
+   "gradde": 0.5,
+   "potatis": 0.4,
+   "lok": 0.1,
+   "soja": 0.05
+  },
+  "ingredients": [
+   "ca 650 g fläskfilé (tinad)",
+   "250 g champinjoner",
+   "2,5 dl laktosfri vispgrädde",
+   "800 g fast potatis",
+   "1 gul lök",
+   "1 msk sojasås"
+  ],
+  "steps": [
+   "Sätt ugnen på 200 °C. Klyfta potatisen, vänd med olja och salt och rosta i 35 min.",
+   "Bryn filén runt om i het panna, salta och peppra. Ställ in i ugnen i 15–20 min.",
+   "Stek skivade champinjoner och hackad lök gyllene i samma panna.",
+   "Häll i grädde och soja och låt sjuda till en krämig sås.",
+   "Låt köttet vila i 5 min, skiva det och servera med potatis och sås."
+  ],
+  "tip": "Ta ut filén vid 65 °C, så är den klar men fortfarande saftig.",
+  "lux": true
+ },
+ "flaskfilebacon": {
+  "title": "Baconlindad fläskfilé med brysselkål",
+  "minutes": 55,
+  "tag": "Lite lyxigare",
+  "protein": "flask",
+  "need": {
+   "flaskfil": 1,
+   "bacon": 0.35,
+   "brysselkal": 1,
+   "potatis": 0.4,
+   "gradde": 0.5,
+   "senap": 0.1
+  },
+  "ingredients": [
+   "ca 650 g fläskfilé (tinad)",
+   "1 paket bacon (ca 130 g)",
+   "400 g brysselkål",
+   "800 g fast potatis",
+   "2,5 dl laktosfri vispgrädde",
+   "2 msk senap"
+  ],
+  "steps": [
+   "Sätt ugnen på 200 °C. Dela potatis och brysselkål, vänd med olja och salt och lägg på en plåt.",
+   "Peppra filén och linda baconet runt den. Lägg den på plåten.",
+   "Rosta allt i ca 30 min tills filén är 65 °C i mitten.",
+   "Koka upp grädde och senap och låt sjuda i 5 min. Salta försiktigt.",
+   "Låt köttet vila i 5 min, skiva och servera med såsen."
+  ],
+  "tip": "Lägg baconets skarv nedåt, så håller det ihop.",
+  "lux": true
+ },
+ "laxpesto": {
+  "title": "Pestobakad lax med broccoli",
+  "minutes": 30,
+  "tag": "Lite lyxigare",
+  "protein": "fisk",
+  "need": {
+   "lax": 1,
+   "pesto": 0.5,
+   "potatis": 0.4,
+   "broccoli": 1,
+   "citron": 0.5
+  },
+  "ingredients": [
+   "4 laxfiléer (tinade)",
+   "1 dl grön pesto",
+   "800 g fast potatis",
+   "250 g broccoli",
+   "½ citron"
+  ],
+  "steps": [
+   "Sätt ugnen på 200 °C och koka potatisen mjuk, ca 20 min.",
+   "Lägg laxen i en smord form, salta lätt och bred pesto över.",
+   "Baka i 12–15 min.",
+   "Koka broccolin i 3 min så att den behåller tuggmotståndet.",
+   "Pressa citron över laxen och servera."
+  ],
+  "tip": "Peston är salt, så salta försiktigt.",
+  "lux": true
+ },
+ "laxpasta": {
+  "title": "Krämig laxpasta med spenat",
+  "minutes": 25,
+  "tag": "Snabb",
+  "protein": "fisk",
+  "need": {
+   "lax": 1,
+   "pasta": 1,
+   "gradde": 0.5,
+   "spenat": 1,
+   "citron": 0.5,
+   "vitlok": 0.2
+  },
+  "ingredients": [
+   "4 laxfiléer (tinade)",
+   "500 g fusilli",
+   "2,5 dl laktosfri vispgrädde",
+   "65 g babyspenat",
+   "½ citron",
+   "2 vitlöksklyftor"
+  ],
+  "steps": [
+   "Koka pastan enligt paketet.",
+   "Skär laxen i bitar och stek dem försiktigt i olja i 3 min. Lägg åt sidan.",
+   "Fräs pressad vitlök, häll i grädden och låt sjuda i 3 min.",
+   "Vänd ner spenat, pasta och lax. Smaka av med citron, salt och peppar."
+  ],
+  "tip": "Spara en skvätt pastavatten och späd såsen om den blir tjock."
+ },
+ "risotto": {
+  "title": "Krämig svamprisotto",
+  "minutes": 45,
+  "tag": "Lite lyxigare",
+  "protein": "veg",
+  "need": {
+   "arborio": 0.5,
+   "champ": 2,
+   "lok": 0.1,
+   "vitlok": 0.2,
+   "grana": 1,
+   "buljong": 0.2
+  },
+  "ingredients": [
+   "250 g risottoris",
+   "500 g champinjoner",
+   "1 gul lök",
+   "2 vitlöksklyftor",
+   "100 g riven grana padano",
+   "1 liter grönsaksbuljong"
+  ],
+  "steps": [
+   "Stek skivade champinjoner i olja tills de är gyllene. Lägg hälften åt sidan.",
+   "Fräs hackad lök, vitlök och riset i pannan i 2 min.",
+   "Häll i varm buljong, en slev i taget, och rör tills riset sugit upp den. Det tar ca 20 min.",
+   "Rör ner osten, salta och peppra.",
+   "Toppa med resten av svampen och servera direkt."
+  ],
+  "tip": "Risotton ska vara rinnig. Späd med lite buljong om den hinner stelna.",
+  "lux": true
+ },
+ "hogrevsburgare": {
+  "title": "Högrevsburgare med klyftpotatis",
+  "minutes": 35,
+  "tag": "Lite lyxigare",
+  "protein": "not",
+  "need": {
+   "burgare": 0.75,
+   "hbrod": 0.75,
+   "klyft": 1,
+   "rodlok": 0.4,
+   "isberg": 1,
+   "tomat": 1,
+   "vitsas": 0.3
+  },
+  "ingredients": [
+   "3 högrevsburgare à 150 g",
+   "3 hamburgerbröd",
+   "750 g fryst klyftpotatis",
+   "1 rödlök",
+   "1 isbergssallad",
+   "250 g babyplommontomater",
+   "1 dl vitlökssås"
+  ],
+  "steps": [
+   "Tillaga klyftpotatisen i ugnen enligt paketet.",
+   "Skiva rödlöken tunt och lägg den i 2 msk ättika, 1 msk socker och lite salt.",
+   "Stek burgarna i het panna enligt paketet. Salta och peppra.",
+   "Rosta bröden snabbt med snittytan nedåt.",
+   "Bygg burgarna med sallad, tomat, rödlök och sås."
+  ],
+  "tip": "Har du ingen ättika hemma går det bra med pressad citron.",
+  "lux": true
+ },
+ "citronkyckling": {
+  "title": "Citronkyckling med ostgratinerad potatis",
+  "minutes": 50,
+  "tag": "Lite lyxigare",
+  "protein": "kyckling",
+  "need": {
+   "kyck": 0.35,
+   "citron": 1,
+   "potatis": 0.4,
+   "grana": 0.6,
+   "vitlok": 0.3,
+   "broccoli": 1
+  },
+  "ingredients": [
+   "700 g kycklingfilé (tinad)",
+   "1 citron",
+   "800 g fast potatis",
+   "60 g riven grana padano",
+   "3 vitlöksklyftor",
+   "250 g broccoli"
+  ],
+  "steps": [
+   "Sätt ugnen på 200 °C. Klyfta potatisen, vänd med olja och salt och rosta i 20 min.",
+   "Lägg kycklingen i en form med skivad citron, pressad vitlök, olja, salt och peppar.",
+   "Ställ in kycklingen och strö osten över potatisen. Rosta i 20–25 min till.",
+   "Koka broccolin i 3 min.",
+   "Skiva kycklingen och skeda över skyn från formen."
+  ],
+  "tip": "Kycklingen är klar vid 72 °C i den tjockaste delen.",
+  "lux": true
+ },
+ "linssoppa": {
+  "title": "Röd linssoppa med kokos",
+  "minutes": 30,
+  "tag": "Vegetariskt",
+  "protein": "veg",
+  "need": {
+   "linser": 0.6,
+   "kokos": 1,
+   "krossade": 1,
+   "curry": 0.2,
+   "lok": 0.2,
+   "morot": 0.4,
+   "buljong": 0.1
+  },
+  "ingredients": [
+   "240 g röda linser",
+   "4 dl kokosmjölk",
+   "500 g krossade tomater",
+   "1 msk röd currypasta",
+   "2 gula lökar",
+   "2 morötter",
+   "5 dl grönsaksbuljong"
+  ],
+  "steps": [
+   "Fräs hackad lök, tärnade morötter och currypasta i olja i 4 min.",
+   "Skölj linserna och lägg i dem med tomater, kokosmjölk och buljong.",
+   "Låt sjuda i 15–18 min tills linserna är mjuka.",
+   "Mixa slätt om ni vill, och smaka av med salt."
+  ],
+  "tip": "Räcker ofta till en matlåda. Den går bra att frysa."
+ },
+ "bonchili": {
+  "title": "Chili med svarta bönor",
+  "minutes": 30,
+  "tag": "Vegetariskt",
+  "protein": "veg",
+  "need": {
+   "svartb": 2,
+   "krossade": 1,
+   "majs": 1,
+   "lok": 0.2,
+   "vitlok": 0.2,
+   "tacokrydda": 1,
+   "ris": 0.5
+  },
+  "ingredients": [
+   "2 burkar svarta bönor",
+   "500 g krossade tomater",
+   "1 burk majs",
+   "2 gula lökar",
+   "2 vitlöksklyftor",
+   "1 påse tacokrydda",
+   "3 dl jasminris"
+  ],
+  "steps": [
+   "Koka riset enligt paketet.",
+   "Fräs hackad lök och pressad vitlök i olja i 3 min.",
+   "Rör ner tacokryddan, tomaterna och 1 dl vatten.",
+   "Lägg i sköljda bönor och majs och låt sjuda i 12 min.",
+   "Servera med riset."
+  ],
+  "tip": "Smular du ner en bit mörk choklad blir smaken rundare."
+ },
+ "falukorvugn": {
+  "title": "Falukorv i ugn med senap och rostad potatis",
+  "minutes": 45,
+  "tag": "Ugnsrätt",
+  "protein": "korv",
+  "need": {
+   "falu": 0.8,
+   "potatis": 0.4,
+   "senap": 0.1,
+   "tomat": 1,
+   "lok": 0.2
+  },
+  "ingredients": [
+   "ca 500 g falukorv",
+   "800 g fast potatis",
+   "2 msk senap",
+   "250 g babyplommontomater",
+   "2 gula lökar"
+  ],
+  "steps": [
+   "Sätt ugnen på 200 °C. Klyfta potatisen, vänd med olja och salt och rosta i 20 min.",
+   "Dra skinnet av korven, skär djupa skåror och bred senap i dem.",
+   "Lägg korv, lökklyftor och tomater på plåten.",
+   "Rosta i 25 min till tills korven har fått färg."
+  ],
+  "tip": "Stick in en löskiva i varje skåra, så blir korven extra saftig."
+ },
+ "gnocchi": {
+  "title": "Gnocchi med spenat och tomat",
+  "minutes": 15,
+  "tag": "Snabbast",
+  "protein": "veg",
+  "need": {
+   "gnocchi": 1,
+   "tomat": 1,
+   "spenat": 1,
+   "gradde": 0.4,
+   "grana": 0.5,
+   "vitlok": 0.2
+  },
+  "ingredients": [
+   "500 g gnocchi",
+   "250 g babyplommontomater",
+   "65 g babyspenat",
+   "2 dl laktosfri vispgrädde",
+   "50 g riven grana padano",
+   "2 vitlöksklyftor"
+  ],
+  "steps": [
+   "Koka gnocchin enligt paketet, bara några minuter.",
+   "Stek halverade tomater och pressad vitlök i olja i 3 min.",
+   "Häll i grädden och låt sjuda i 3 min.",
+   "Vänd ner spenat, gnocchi och ost. Salta, peppra och servera."
+  ],
+  "tip": "Stek gnocchin i stället för att koka den om ni vill ha knaprig yta."
+ },
+ "pestopasta": {
+  "title": "Pestopasta med rostade tomater",
+  "minutes": 20,
+  "tag": "Snabb",
+  "protein": "veg",
+  "need": {
+   "pasta": 1,
+   "pesto": 1,
+   "tomat": 1,
+   "spenat": 1,
+   "grana": 0.4
+  },
+  "ingredients": [
+   "500 g fusilli",
+   "190 g grön pesto",
+   "250 g babyplommontomater",
+   "65 g babyspenat",
+   "40 g riven grana padano"
+  ],
+  "steps": [
+   "Koka pastan enligt paketet och spara 1 dl av kokvattnet.",
+   "Stek tomaterna hela i olja på hög värme tills skalet spricker.",
+   "Vänd ihop pasta, pesto, spenat och lite av kokvattnet.",
+   "Toppa med tomaterna och osten."
+  ],
+  "tip": "God kall också, så den passar i matlådan."
+ },
+ "fiskpinnar": {
+  "title": "Fiskpinnar med potatis och dillsås",
+  "minutes": 25,
+  "tag": "Barnfavorit",
+  "protein": "fisk",
+  "need": {
+   "fiskp": 1,
+   "potatis": 0.4,
+   "fraiche": 1,
+   "dill": 0.3,
+   "morot": 0.5,
+   "citron": 0.5
+  },
+  "ingredients": [
+   "15 fiskpinnar",
+   "800 g fast potatis",
+   "2 dl laktosfri crème fraiche",
+   "2 msk hackad dill",
+   "3 morötter",
+   "½ citron"
+  ],
+  "steps": [
+   "Koka potatisen mjuk, ca 20 min.",
+   "Tillaga fiskpinnarna enligt paketet.",
+   "Rör ihop crème fraiche och dill med lite salt och citron.",
+   "Riv eller stava morötterna och servera allt tillsammans."
+  ],
+  "tip": "Skär potatisen i mindre bitar, så kokar den på halva tiden."
+ },
+ "stektris": {
+  "title": "Stekt ris med ägg och morot",
+  "minutes": 25,
+  "tag": "Restmat",
+  "protein": "veg",
+  "need": {
+   "ris": 0.6,
+   "agg": 0.4,
+   "morot": 0.5,
+   "sallok": 1,
+   "soja": 0.1,
+   "vitlok": 0.2
+  },
+  "ingredients": [
+   "3,5 dl jasminris",
+   "6 ägg",
+   "3 morötter",
+   "1 knippe salladslök",
+   "3 msk sojasås",
+   "2 vitlöksklyftor"
+  ],
+  "steps": [
+   "Koka riset enligt paketet och låt det ånga av.",
+   "Stek rivna morötter och vitlök i olja i 3 min.",
+   "Skjut undan grönsakerna, knäck i äggen och rör tills de stelnat.",
+   "Lägg i ris och soja och stek på hög värme i 4 min.",
+   "Strö över skivad salladslök."
+  ],
+  "tip": "Allra bäst blir det med ris som är kokt dagen före."
  }
 }

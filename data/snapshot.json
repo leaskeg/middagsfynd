@@ -820,5 +820,937 @@
    "until": null,
    "cond": null
   }
+ },
+ "hemkop": {
+  "kyck": {
+   "label": "Kyckling Filé Fryst ELDORADO, 2kg",
+   "ord": 141.0,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "flask": {
+   "label": "Fläskfärs GARANT, 800g",
+   "ord": 62.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "not": {
+   "label": "Nötfärs Irland 20% 800g",
+   "ord": 102.0,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "prins": {
+   "label": "Prinskorv GARANT, 900g",
+   "ord": 74.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "bacon": {
+   "label": "Skivat Bacon 3-pack ELDORADO, 360g",
+   "ord": 30.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "lax": {
+   "label": "Laxfilé Fryst OMEGA, 4x125g",
+   "ord": 105.0,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "agg": {
+   "label": "Ägg 15p Frigående Inne Medium/large GARANT, 15p",
+   "ord": 39.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "gradde": {
+   "label": "Vispgrädde Laktosfri 36% GARANT, 5dl",
+   "ord": 31.97,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "feta": {
+   "label": "Feta Laktosfri 23% GARANT, 150g",
+   "ord": 28.35,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "potatis": {
+   "label": "Potatis Fast Klass 1 GARANT, 2kg",
+   "ord": 29.95,
+   "off": null,
+   "mem": 20.0,
+   "until": "2026-12-20",
+   "cond": null
+  },
+  "kalrot": {
+   "label": "Kålrot Hel Sverige Klass 1 ca 738g",
+   "ord": 17.46,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "morot": {
+   "label": "Morötter Klass 1 GARANT, 500g",
+   "ord": 10.45,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "lok": {
+   "label": "Lök Gul i Påse Klass 1 GARANT, 1kg",
+   "ord": 10.45,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "vitlok": {
+   "label": "Vitlök Kapsel Klass 1 100g",
+   "ord": 12.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "paprika": {
+   "label": "Spetspaprika Röd Klass 1 200g",
+   "ord": 19.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "tomat": {
+   "label": "Tomater Cocktail Klass 1 250g",
+   "ord": 19.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "sallok": {
+   "label": "Salladslök Knippe 100g",
+   "ord": 17.95,
+   "off": 15.0,
+   "mem": null,
+   "until": null,
+   "cond": "2 för"
+  },
+  "brysselkal": {
+   "label": "Brysselkål Klass 1 400g",
+   "ord": 18.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "gurka": {
+   "label": "Gurka Import Klass 1 270g",
+   "ord": 15.95,
+   "off": 10.0,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": null
+  },
+  "isberg": {
+   "label": "Isberg Klass 1 125g",
+   "ord": 15.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "citron": {
+   "label": "Citron Klass 1 ca150g",
+   "ord": 7.5,
+   "off": 6.0,
+   "mem": null,
+   "until": null,
+   "cond": "2 för"
+  },
+  "pasta": {
+   "label": "Fusilli Pasta MONTE CASTELLO, 500g",
+   "ord": 9.41,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "nudlar": {
+   "label": "Äggnudlar SPICEFIELD, 250g",
+   "ord": 12.25,
+   "off": 10.0,
+   "mem": 8.0,
+   "until": null,
+   "cond": "2 för"
+  },
+  "ris": {
+   "label": "Jasminris GARANT EKO, 500g",
+   "ord": 29.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "kikarter": {
+   "label": "Kikärter Naturella GARANT, 380/230g",
+   "ord": 11.83,
+   "off": 10.0,
+   "mem": null,
+   "until": null,
+   "cond": "2 för"
+  },
+  "krossade": {
+   "label": "Tomater Krossade ELDORADO, 500g",
+   "ord": 10.36,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "curry": {
+   "label": "Red Curry Paste GARANT, 110g",
+   "ord": 19.82,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "soja": {
+   "label": "Mörk Sojasås ELDORADO, 500ml",
+   "ord": 20.77,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "senap": {
+   "label": "Senap Sötstark Finmalen GARANT, 500g",
+   "ord": 15.61,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "tortilla": {
+   "label": "Tortilla Original Medium 8-pack GARANT, 320g",
+   "ord": 14.14,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "tacosas": {
+   "label": "Tacosås Medium GARANT, 230g",
+   "ord": 14.66,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "tacokrydda": {
+   "label": "Taco Kryddmix Original GARANT, 30g",
+   "ord": 10.36,
+   "off": 8.5,
+   "mem": null,
+   "until": null,
+   "cond": "2 för"
+  },
+  "majs": {
+   "label": "Majskorn ELDORADO, 340/285g",
+   "ord": 11.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "torsk": {
+   "label": "Torskfilé OMEGA, 400g",
+   "ord": 95.0,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "torskrygg": {
+   "label": "Torskryggfilé GARANT, 420g",
+   "ord": 136.7,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "fiskp": {
+   "label": "Fiskpinnar Frysta/15-pack ELDORADO, 450g",
+   "ord": 25.75,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "kebab": {
+   "label": "Kebab Grillad Och Skuren Fryst ELDORADO, 750g",
+   "ord": 103.1,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "flaskfil": {
+   "label": "Fläskfilé Fryst Danmark DANISH CROWN, ca 650g",
+   "ord": 64.35,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "burgare": {
+   "label": "Hamburgare Högrev 99% Frysta PRIME PATROL, 600g",
+   "ord": 92.0,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "falu": {
+   "label": "Falukorv ELDORADO, 600g",
+   "ord": 25.2,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "fraiche": {
+   "label": "Crème Fraiche Lätt Laktosfri 13% GARANT, 2dl",
+   "ord": 15.5,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "grana": {
+   "label": "Grana Padano Riven Hårdost 12månader GARANT, 100g",
+   "ord": 29.85,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "champ": {
+   "label": "Champinjoner Klass 1 GARANT, 250g",
+   "ord": 15.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "broccoli": {
+   "label": "Broccoli Klass 1 GARANT, 250g",
+   "ord": 14.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "rodlok": {
+   "label": "Lök Röd Klass 1 GARANT, 300g",
+   "ord": 15.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "spenat": {
+   "label": "Babyspenat Klass 1 GARANT, 65g",
+   "ord": 15.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "lime": {
+   "label": "Lime Klass 1 75g",
+   "ord": 6.95,
+   "off": 6.0,
+   "mem": null,
+   "until": null,
+   "cond": "3 för"
+  },
+  "dill": {
+   "label": "Dill Finhackad Fryst GARANT, 50g",
+   "ord": 11.3,
+   "off": 9.5,
+   "mem": null,
+   "until": null,
+   "cond": "2 för"
+  },
+  "klyft": {
+   "label": "Klyftpotatis Frysta ELDORADO, 750g",
+   "ord": 19.45,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "pita": {
+   "label": "Pitabröd 6-pack ELDORADO, 480g",
+   "ord": 18.88,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "hbrod": {
+   "label": "Hamburgerbröd 4-pack ELDORADO, 344g",
+   "ord": 18.88,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "vitsas": {
+   "label": "Vitlökssås ELDORADO, 320ml",
+   "ord": 19.95,
+   "off": 17.0,
+   "mem": null,
+   "until": null,
+   "cond": "2 för"
+  },
+  "pesto": {
+   "label": "Pesto Genovese MONTE CASTELLO, 190g",
+   "ord": 15.09,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "gnocchi": {
+   "label": "Gnocchi Pasta GARANT EKO, 500g",
+   "ord": 17.93,
+   "off": 16.0,
+   "mem": 13.0,
+   "until": null,
+   "cond": "2 för"
+  },
+  "arborio": {
+   "label": "Arborioris Rundkornigt Till Risotto GARANT, 500g",
+   "ord": 29.49,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "linser": {
+   "label": "Röda Linser GOGREEN, 400g",
+   "ord": 19.5,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "svartb": {
+   "label": "Svarta Bönor Naturella GARANT, 380/230g",
+   "ord": 11.83,
+   "off": 10.0,
+   "mem": null,
+   "until": null,
+   "cond": "2 för"
+  },
+  "buljong": {
+   "label": "Grönsaks Buljong Tärningar GARANT EKO, 6p/3l",
+   "ord": 13.2,
+   "off": 11.5,
+   "mem": null,
+   "until": null,
+   "cond": "2 för"
+  }
+ },
+ "citygross": {
+  "kyck": {
+   "label": "2 × Kyckling Bröstfilé 900G FRYST ELDORADO",
+   "ord": 139.9,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "flask": {
+   "label": "Fläskfärs CA900G CITY GROSS",
+   "ord": 67.45,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "not": {
+   "label": "Nötfärs Irland 20% 800G",
+   "ord": 99.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "prins": {
+   "label": "Prinskorv 900G GARANT",
+   "ord": 75.65,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "bacon": {
+   "label": "3 × Skivat Bacon 120G ELDORADO",
+   "ord": 32.85,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "lax": {
+   "label": "Laxfilé Fryst 4X125G OMEGA",
+   "ord": 94.55,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "agg": {
+   "label": "Ägg 15P Frigående Inne 15P MEDIUM/LARGE GARANT",
+   "ord": 40.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "gradde": {
+   "label": "Vispgrädde Laktosfri 5DL 36% ARLA",
+   "ord": 33.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "potatis": {
+   "label": "Potatis Fast 2KG",
+   "ord": 24.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "kalrot": {
+   "label": "Kålrot Hel Sverige CA738G KLASS 1",
+   "ord": 18.86,
+   "off": 10.46,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": null
+  },
+  "morot": {
+   "label": "Morötter 500G KLASS 1",
+   "ord": 10.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "lok": {
+   "label": "Lök Gul i Påse 1KG KLASS 1",
+   "ord": 10.95,
+   "off": 9.95,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": null
+  },
+  "vitlok": {
+   "label": "Vitlök Kapsel 100G KLASS 1",
+   "ord": 12.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "paprika": {
+   "label": "Spetspaprika Röd 200G KLASS 1",
+   "ord": 21.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "tomat": {
+   "label": "Tomater Babyplommon 250G KLASS 1",
+   "ord": 21.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "sallok": {
+   "label": "Salladslök Knippe 100G",
+   "ord": 14.95,
+   "off": 12.5,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": "2 för 25 kr"
+  },
+  "brysselkal": {
+   "label": "Brysselkål 400G KLASS 1",
+   "ord": 19.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "gurka": {
+   "label": "Gurka Sverige CA270G KLASS 1",
+   "ord": 19.95,
+   "off": 17.5,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": "2 för 35 kr"
+  },
+  "isberg": {
+   "label": "Isberg 125G KLASS 1",
+   "ord": 13.2,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "citron": {
+   "label": "Citron Vernas CA150G KLASS 1",
+   "ord": 6.95,
+   "off": 6.0,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": "3 för 18 kr"
+  },
+  "pasta": {
+   "label": "Fusilli 500G PASTA MONTE CASTELLO",
+   "ord": 8.5,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "nudlar": {
+   "label": "Äggnudlar 250G SPICEFIELD",
+   "ord": 9.5,
+   "off": 9.0,
+   "mem": null,
+   "until": "2027-01-03",
+   "cond": "2 för 18 kr"
+  },
+  "ris": {
+   "label": "Jasminris 500G GARANT EKO",
+   "ord": 25.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "kikarter": {
+   "label": "Kikärter Ekologiska 380/230G NATURELLA GARANT EKO",
+   "ord": 13.2,
+   "off": 11.0,
+   "mem": null,
+   "until": "2027-01-03",
+   "cond": "2 för 22 kr"
+  },
+  "krossade": {
+   "label": "Tomater Krossade 500G ELDORADO",
+   "ord": 8.45,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "kokos": {
+   "label": "Kokosmjölk 6% 375ML SPICEFIELD",
+   "ord": 10.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "curry": {
+   "label": "Red Curry Paste 110G GARANT",
+   "ord": 18.85,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "soja": {
+   "label": "Mörk Sojasås 500ML ELDORADO",
+   "ord": 18.85,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "senap": {
+   "label": "Senap Sötstark Finmalen 500G GARANT",
+   "ord": 16.55,
+   "off": 14.95,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": null
+  },
+  "tortilla": {
+   "label": "Tortilla Original Medium 320G 8-PACK GARANT",
+   "ord": 14.1,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "tacosas": {
+   "label": "Tacosås Medium 230G GARANT",
+   "ord": 12.95,
+   "off": 12.0,
+   "mem": null,
+   "until": "2026-12-27",
+   "cond": "2 för 24 kr"
+  },
+  "tacokrydda": {
+   "label": "Taco Kryddmix Original 30G GARANT",
+   "ord": 9.4,
+   "off": 7.5,
+   "mem": null,
+   "until": "2027-01-03",
+   "cond": "4 för 30 kr"
+  },
+  "majs": {
+   "label": "Majskorn 340/285G ELDORADO",
+   "ord": 9.5,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "torsk": {
+   "label": "Torskfilé 400G FRYST FELDTS",
+   "ord": 89.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "torskrygg": {
+   "label": "Torskryggfilé 420G GARANT",
+   "ord": 145.0,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "fiskp": {
+   "label": "Fiskpinnar 450G FRYSTA/15-PACK ELDORADO",
+   "ord": 23.5,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "kebab": {
+   "label": "Kebab Grillad Och Skuren 750G FRYST ELDORADO",
+   "ord": 94.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "flaskfil": {
+   "label": "Fläskfilé Fryst CA 650G DANMARK DANISH CROWN",
+   "ord": 64.97,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "burgare": {
+   "label": "Hamburgare Högrev 99% 600G FRYSTA PRIME PATROL",
+   "ord": 89.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "falu": {
+   "label": "Falukorv 600G ELDORADO",
+   "ord": 23.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "fraiche": {
+   "label": "Crème Fraiche 2DL LAKTOSFRI 32% GARANT",
+   "ord": 15.5,
+   "off": 13.5,
+   "mem": null,
+   "until": "2027-01-03",
+   "cond": "2 för 27 kr"
+  },
+  "grana": {
+   "label": "Grana Padano Riven Hårdost 100G 12MÅNADER GARANT",
+   "ord": 28.95,
+   "off": 27.5,
+   "mem": null,
+   "until": "2027-01-03",
+   "cond": "2 för 55 kr"
+  },
+  "champ": {
+   "label": "Champinjoner 250G KLASS 1",
+   "ord": 17.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "broccoli": {
+   "label": "Broccoli 250G KLASS 1",
+   "ord": 16.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "rodlok": {
+   "label": "Lök Röd 300G KLASS 1",
+   "ord": 15.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "spenat": {
+   "label": "Babyspenat Ekologisk 65G KLASS 1",
+   "ord": 19.95,
+   "off": 16.0,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": "2 för 32 kr"
+  },
+  "lime": {
+   "label": "Lime 75G KLASS 1",
+   "ord": 6.95,
+   "off": 6.0,
+   "mem": null,
+   "until": "2026-12-20",
+   "cond": "3 för 18 kr"
+  },
+  "dill": {
+   "label": "Dill Finhackad 50G FRYST GARANT",
+   "ord": 9.25,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "klyft": {
+   "label": "Klyftpotatis 750G FRYSTA ELDORADO",
+   "ord": 15.5,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "pita": {
+   "label": "Pitabröd 480G 6-PACK ELDORADO",
+   "ord": 14.5,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "hbrod": {
+   "label": "Hamburgerbröd Extra Stora 344G 4-PACK ELDORADO",
+   "ord": 18.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "vitsas": {
+   "label": "Vitlökssås 320ML ELDORADO",
+   "ord": 18.95,
+   "off": 17.5,
+   "mem": null,
+   "until": "2027-01-03",
+   "cond": "2 för 35 kr"
+  },
+  "pesto": {
+   "label": "Pesto Genovese 190G MONTE CASTELLO",
+   "ord": 13.5,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "gnocchi": {
+   "label": "Gnocchi 500G GARANT",
+   "ord": 14.1,
+   "off": 12.5,
+   "mem": null,
+   "until": "2027-01-03",
+   "cond": "4 för 50 kr"
+  },
+  "arborio": {
+   "label": "Arborioris Rundkornigt 500G TILL RISOTTO GARANT",
+   "ord": 27.95,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "linser": {
+   "label": "Röda Linser 400G GOGREEN",
+   "ord": 20.75,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  },
+  "svartb": {
+   "label": "Svarta Bönor 380/230G NATURELLA GARANT",
+   "ord": 12.25,
+   "off": 10.5,
+   "mem": null,
+   "until": "2027-01-03",
+   "cond": "4 för 42 kr"
+  },
+  "buljong": {
+   "label": "Grönsaks Buljong 6P/3L TÄRNINGAR GARANT EKO",
+   "ord": 12.25,
+   "off": null,
+   "mem": null,
+   "until": null,
+   "cond": null
+  }
  }
 }

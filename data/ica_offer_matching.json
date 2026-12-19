@@ -359,6 +359,96 @@
     "count": 1,
     "kg": null
    }
+  ],
+  "torsk": [
+   {
+    "words": [
+     "torskfilé"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "torskrygg": [
+   {
+    "words": [
+     "torskrygg"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "flaskfil": [
+   {
+    "words": [
+     "fläskfilé"
+    ],
+    "count": 1,
+    "kg": 0.65
+   }
+  ],
+  "falu": [
+   {
+    "words": [
+     "falukorv"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "kebab": [
+   {
+    "words": [
+     "kebab"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "champ": [
+   {
+    "words": [
+     "champinjon"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "broccoli": [
+   {
+    "words": [
+     "broccoli"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "fiskp": [
+   {
+    "words": [
+     "fiskpinnar"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "gnocchi": [
+   {
+    "words": [
+     "gnocchi"
+    ],
+    "count": 1,
+    "kg": null
+   }
+  ],
+  "pesto": [
+   {
+    "words": [
+     "pesto"
+    ],
+    "count": 1,
+    "kg": null
+   }
   ]
  }
 }

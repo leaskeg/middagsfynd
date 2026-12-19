@@ -13,6 +13,17 @@ MONTHS = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "august
           "oktober", "november", "december"]
 
 
+# Det man kan vara "extra sugen på": råvara i receptet -> val i appen
+CRAVINGS = {"kyck": "Kyckling", "kebab": "Kebab", "torsk": "Torsk", "torskrygg": "Torsk", "lax": "Lax", "not": "Nötkött",
+            "burgare": "Nötkött", "flask": "Fläsk", "flaskfil": "Fläsk", "bacon": "Fläsk", "prins": "Korv", "falu": "Korv"}
+
+
+def cravings(recipe: dict) -> list[str]:
+    if recipe["protein"] == "veg":
+        return ["Vegetariskt"]
+    return sorted({CRAVINGS[k] for k in recipe["need"] if k in CRAVINGS})
+
+
 def week_dates(monday: date) -> list[list[str]]:
     return [[DAYS[i], (monday + timedelta(days=i)).isoformat()] for i in range(7)]
 
@@ -61,7 +72,8 @@ def app_data(cfg, stores, items, recipes, prices, plan, flags, monday, fetched, 
         if per:  # appen klarar att en butik saknar en vara
             items_js[k] = {"n": it["name"], "u": it["unit"], "c": it["category"], "p": per}
     r_js = {k: {"t": r["title"], "m": r["minutes"], "tag": r["tag"], "offer": int(flags.get(k, False)),
-                "need": r["need"], "ing": r["ingredients"], "st": r["steps"], "tip": r["tip"]}
+                "need": r["need"], "ing": r["ingredients"], "st": r["steps"], "tip": r["tip"],
+                "p": r["protein"], "w": cravings(r), "l": int(r.get("lux", False))}
             for k, r in recipes.items() if all(n in items_js for n in r["need"])}
     plan = [k for k in plan if k in r_js]
     meta = {"key": f"middagsfynd-{monday.isoformat()}", "label": week_label(monday),

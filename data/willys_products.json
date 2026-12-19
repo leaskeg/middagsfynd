@@ -374,5 +374,293 @@
    "count": 1,
    "kg": null
   }
+ ],
+ "torsk": [
+  {
+   "query": "torskfilé",
+   "name_starts": "Torskfilé",
+   "line2_contains": "400g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "torskrygg": [
+  {
+   "query": "torskrygg",
+   "name_starts": "Torskryggfilé",
+   "line2_contains": "420g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "fiskp": [
+  {
+   "query": "fiskpinnar",
+   "name_starts": "Fiskpinnar",
+   "line2_contains": "450g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "kebab": [
+  {
+   "query": "kebabkött",
+   "name_starts": "Kebab Grillad Och Skuren",
+   "line2_contains": "750g",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "kebabkött",
+   "name_starts": "Kebabskav",
+   "line2_contains": "750g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "flaskfil": [
+  {
+   "query": "fläskfilé",
+   "name_starts": "Fläskfilé",
+   "line2_contains": "ca 650g",
+   "count": 1,
+   "kg": 0.65
+  }
+ ],
+ "burgare": [
+  {
+   "query": "högrevsburgare",
+   "name_starts": "Hamburgare Högrev",
+   "line2_contains": "600g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "falu": [
+  {
+   "query": "falukorv",
+   "name_starts": "Falukorv",
+   "line2_contains": "600g",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "falukorv",
+   "name_starts": "Falukorv",
+   "line2_contains": "GARANT, 800g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "fraiche": [
+  {
+   "query": "laktosfri crème fraiche",
+   "name_starts": "Crème Fraiche Laktosfri",
+   "line2_contains": "2dl",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "laktosfri crème fraiche",
+   "name_starts": "Crème Fraiche Lätt Laktosfri",
+   "line2_contains": "2dl",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "grana": [
+  {
+   "query": "riven grana padano",
+   "name_starts": "Grana Padano Riven",
+   "line2_contains": "100g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "champ": [
+  {
+   "query": "champinjoner",
+   "name_starts": "Champinjoner Klass 1",
+   "line2_contains": "250g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "broccoli": [
+  {
+   "query": "broccoli",
+   "name_starts": "Broccoli Klass 1",
+   "line2_contains": "250g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "rodlok": [
+  {
+   "query": "rödlök",
+   "name_starts": "Lök Röd Klass 1",
+   "line2_contains": "300g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "spenat": [
+  {
+   "query": "babyspenat",
+   "name_starts": "Babyspenat Klass 1",
+   "line2_contains": "65g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "lime": [
+  {
+   "query": "lime",
+   "name_starts": "Lime Klass 1",
+   "line2_contains": "75g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "dill": [
+  {
+   "query": "hackad dill",
+   "name_starts": "Dill Finhackad",
+   "line2_contains": "50g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "klyft": [
+  {
+   "query": "klyftpotatis",
+   "name_starts": "Klyftpotatis",
+   "line2_contains": "750g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "pita": [
+  {
+   "query": "pitabröd",
+   "name_starts": "Pitabröd",
+   "line2_contains": "ELDORADO, 480g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "hbrod": [
+  {
+   "query": "hamburgerbröd",
+   "name_starts": "Hamburgerbröd",
+   "line2_contains": "4-pack",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "hamburgerbröd",
+   "name_starts": "Hamburgerbröd 4-pack",
+   "line2_contains": "",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "hamburgerbröd",
+   "name_starts": "Hamburgerbröd Brioche 4-pack",
+   "line2_contains": "",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "vitsas": [
+  {
+   "query": "vitlökssås",
+   "name_starts": "Vitlökssås",
+   "line2_contains": "ELDORADO, 320ml",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "pesto": [
+  {
+   "query": "grön pesto",
+   "name_starts": "Pesto Genovese",
+   "line2_contains": "MONTE CASTELLO, 190g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "gnocchi": [
+  {
+   "query": "gnocchi",
+   "name_starts": "Gnocchi",
+   "line2_contains": "GARANT, 500g",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "gnocchi",
+   "name_starts": "Gnocchi",
+   "line2_contains": "500g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "arborio": [
+  {
+   "query": "risottoris",
+   "name_starts": "Arborioris Rundkornigt",
+   "line2_contains": "500g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "linser": [
+  {
+   "query": "röda linser",
+   "name_starts": "Röda Linser",
+   "line2_contains": "GOGREEN, 400g",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "röda linser",
+   "name_starts": "Röda Linser",
+   "line2_contains": "ELDORADO, 800g",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "svartb": [
+  {
+   "query": "svarta bönor",
+   "name_starts": "Svarta Bönor",
+   "line2_contains": "NATURELLA GARANT",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "svarta bönor",
+   "name_starts": "Svarta Bönor Naturella",
+   "line2_contains": "GARANT",
+   "count": 1,
+   "kg": null
+  }
+ ],
+ "buljong": [
+  {
+   "query": "grönsaksbuljong",
+   "name_starts": "Grönsak Buljong Tärning",
+   "line2_contains": "ELDORADO",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "grönsaksbuljong",
+   "name_starts": "Grönsaks Buljong Tärningar",
+   "line2_contains": "GARANT EKO",
+   "count": 1,
+   "kg": null
+  }
  ]
 }

@@ -133,8 +133,12 @@ class IcaAdapter(StoreAdapter):
         rules = json.load(open(os.path.join(self.data_dir, "ica_offer_matching.json"), encoding="utf-8"))
         for k in item_keys:
             m = match_offer(offers, rules["items"].get(k, []), rules["exclude"])
-            if not m or k not in out:
+            if not m:
                 continue
+            if k not in out:  # inget baspris: räkna med varan bara om erbjudandet visar ordinarie pris
+                if not m["ord"]:
+                    continue
+                out[k] = Price(label=m["label"], ord=m["ord"], source="erbjudande")
             p = out[k]
             ord_ = m["ord"] or p.ord
             if m["price"] >= min(ord_, p.ord):

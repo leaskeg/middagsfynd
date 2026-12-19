@@ -168,5 +168,130 @@
   "name": "Majs",
   "unit": "1 burk",
   "category": "Skafferi"
+ },
+ "torsk": {
+  "name": "Torskfilé (fryst)",
+  "unit": "400 g",
+  "category": "Kött & chark"
+ },
+ "torskrygg": {
+  "name": "Torskrygg (fryst)",
+  "unit": "420 g",
+  "category": "Kött & chark"
+ },
+ "fiskp": {
+  "name": "Fiskpinnar",
+  "unit": "450 g",
+  "category": "Kött & chark"
+ },
+ "kebab": {
+  "name": "Kebabkött (fryst)",
+  "unit": "750 g",
+  "category": "Kött & chark"
+ },
+ "flaskfil": {
+  "name": "Fläskfilé",
+  "unit": "ca 650 g",
+  "category": "Kött & chark"
+ },
+ "burgare": {
+  "name": "Högrevsburgare (frysta)",
+  "unit": "600 g",
+  "category": "Kött & chark"
+ },
+ "falu": {
+  "name": "Falukorv",
+  "unit": "600–800 g",
+  "category": "Kött & chark"
+ },
+ "fraiche": {
+  "name": "Laktosfri crème fraiche",
+  "unit": "2 dl",
+  "category": "Mejeri & ägg"
+ },
+ "grana": {
+  "name": "Riven grana padano",
+  "unit": "100 g",
+  "category": "Mejeri & ägg"
+ },
+ "champ": {
+  "name": "Champinjoner",
+  "unit": "250 g",
+  "category": "Frukt & grönt"
+ },
+ "broccoli": {
+  "name": "Broccoli",
+  "unit": "250 g",
+  "category": "Frukt & grönt"
+ },
+ "rodlok": {
+  "name": "Rödlök",
+  "unit": "300 g",
+  "category": "Frukt & grönt"
+ },
+ "spenat": {
+  "name": "Babyspenat",
+  "unit": "65 g",
+  "category": "Frukt & grönt"
+ },
+ "lime": {
+  "name": "Lime",
+  "unit": "1 st",
+  "category": "Frukt & grönt"
+ },
+ "dill": {
+  "name": "Hackad dill (fryst)",
+  "unit": "50 g",
+  "category": "Frukt & grönt"
+ },
+ "klyft": {
+  "name": "Klyftpotatis (fryst)",
+  "unit": "750 g",
+  "category": "Frukt & grönt"
+ },
+ "pita": {
+  "name": "Pitabröd",
+  "unit": "6 st",
+  "category": "Skafferi"
+ },
+ "hbrod": {
+  "name": "Hamburgerbröd",
+  "unit": "4 st",
+  "category": "Skafferi"
+ },
+ "vitsas": {
+  "name": "Vitlökssås",
+  "unit": "320 ml",
+  "category": "Skafferi"
+ },
+ "pesto": {
+  "name": "Grön pesto",
+  "unit": "190 g",
+  "category": "Skafferi"
+ },
+ "gnocchi": {
+  "name": "Gnocchi",
+  "unit": "500 g",
+  "category": "Skafferi"
+ },
+ "arborio": {
+  "name": "Risottoris",
+  "unit": "500 g",
+  "category": "Skafferi"
+ },
+ "linser": {
+  "name": "Röda linser",
+  "unit": "400–800 g",
+  "category": "Skafferi"
+ },
+ "svartb": {
+  "name": "Svarta bönor",
+  "unit": "1 burk",
+  "category": "Skafferi"
+ },
+ "buljong": {
+  "name": "Grönsaksbuljong",
+  "unit": "1 förpackning",
+  "category": "Skafferi"
  }
 }

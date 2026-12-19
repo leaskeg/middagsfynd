@@ -57,7 +57,7 @@ button:disabled{opacity:.35;cursor:default}
 
 <style>
 .days{position:sticky;top:0;z-index:4;background:var(--bg)}
-.days .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.days .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
 .days .wrap::-webkit-scrollbar{display:none}
 .days button{flex:0 0 auto;scroll-snap-align:start;border:0;background:var(--soft);border-radius:16px;width:56px;height:64px;display:grid;place-content:center;gap:1px;line-height:1.1}
 .days b{font-size:15px;font-weight:700}.days span{font-size:13px;color:var(--mut)}
@@ -84,8 +84,19 @@ button:disabled{opacity:.35;cursor:default}
 .actions button{border:0;background:var(--soft);border-radius:14px;min-height:52px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
 .actions .swap{grid-column:1/-1;background:var(--gt);color:var(--gink)}
 .actions svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.adj{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--gt);color:var(--gink);border-radius:16px;min-height:56px;padding:8px 16px;margin-top:12px;text-align:start}
+.adj svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.adj b{display:block;font-weight:700;line-height:1.3}.adj small{display:block;font-size:13px;line-height:1.3}
+.crave{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.crave button{border:0;border-radius:999px;background:var(--soft);font-weight:600;min-height:44px;padding:0 16px}
+.crave button[aria-pressed=true]{background:var(--g);color:var(--ong)}
+.sheet h3{font-size:16px;font-weight:700;margin:22px 0 0}
+.opt .dot{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line)}
+.opt[aria-pressed=true] .dot{box-shadow:inset 0 0 0 7px var(--g)}
+.opt.sty{grid-template-columns:auto minmax(0,1fr) auto}
 </style>
 <section id="v-meny">
+ <div class="wrap"><button class="adj" id="adj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg><span><b>Anpassa veckan</b><small id="adjtxt"></small></span></button></div>
  <nav class="days" aria-label="Välj dag"><div class="wrap" id="days"></div></nav>
  <div class="wrap"><article class="rec" id="rec"></article></div>
 </section>
@@ -259,11 +270,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const kr=n=>n.toFixed(2).replace('.',',')+' kr';
 const krr=n=>Math.round(n).toLocaleString('sv-SE')+' kr';
 const sname=j=>j<0?'Bästa mix':(STORES[j].name+(STORES[j].label?' '+STORES[j].label:''));
-let st={view:'meny',day:-1,plan:DEF.slice(),store:'mix',mode:'plan',home:{},got:{},mem:{},offers:true,steps:{}};
+let st={view:'meny',day:-1,plan:DEF.slice(),store:'mix',mode:'plan',home:{},got:{},mem:{},offers:true,steps:{},style:'fynd',wish:[]};
 CHAINS.forEach(c=>st.mem[c.chain]=true);
 try{const saved=JSON.parse(localStorage.getItem(META.key)||'{}');Object.assign(st,saved,{mem:Object.assign(st.mem,saved.mem||{})})}catch(e){}
 try{const g=JSON.parse(localStorage.getItem('middagsfynd-settings')||'{}');if(typeof g.offers==='boolean')st.offers=g.offers;Object.assign(st.mem,g.mem||{});if(g.store)st.store=g.store}catch(e){}
-if(!Array.isArray(st.plan)||st.plan.length!==DEF.length||st.plan.some(k=>!R[k]))st.plan=DEF.slice();
+if(!Array.isArray(st.plan)||st.plan.length!==DEF.length||st.plan.some(k=>!R[k]))Object.assign(st,{plan:DEF.slice(),style:'fynd',wish:[]});
+if(!Array.isArray(st.wish))st.wish=[];
 if(st.store!=='mix'&&!SID.includes(st.store))st.store='mix';
 const save=()=>{try{localStorage.setItem(META.key,JSON.stringify(st));localStorage.setItem('middagsfynd-settings',JSON.stringify({offers:st.offers,mem:st.mem,store:st.store}))}catch(e){}};
 const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
@@ -305,6 +317,46 @@ $('rec').addEventListener('click',e=>{
  if(e.target.closest('#swapbtn'))return openSwap();
  const s=e.target.closest('[data-s]');if(s){const sd=st.steps[st.day]=st.steps[st.day]||{};sd[s.dataset.s]=!sd[s.dataset.s];s.setAttribute('aria-pressed',sd[s.dataset.s]);save();return}
  const g=e.target.closest('[data-go]');if(g)pickDay(Math.max(0,Math.min(WEEK.length-1,st.day+ +g.dataset.go)));
+});
+
+/* anpassa veckan: inriktning och råvaror man är sugen på. Gäller bara den här veckan. */
+const STYLES={fynd:['Veckans fynd','Rätter där mest är nedsatt just nu'],billigt:['Billigt','Håller nere kostnaden för hela veckan'],enkelt:['Enkelt att laga','Snabba rätter med få steg'],lyx:['Lite lyxigare','Finare råvaror och lite mer tid i köket']};
+const WISHES=['Kyckling','Kebab','Torsk','Lax','Nötkött','Fläsk','Korv','Vegetariskt'].filter(w=>Object.values(R).some(r=>r.w.includes(w)));
+const FROM=Math.max(0,tIdx); /* dagar som redan passerat ändras inte */
+function makePlan(style,wish){
+ if(style==='fynd'&&!wish.length&&!FROM)return DEF.slice();
+ const j=curJ(),fixed=st.plan.slice(0,FROM),n=WEEK.length-FROM,out=[],cnt={};
+ const saved=k=>Object.entries(R[k].need).reduce((a,[i,f])=>{const c=j<0?best(i):j;return a+f*(T(i,c)[1]-pp(i,c))},0);
+ const val={fynd:k=>(DEF.includes(k)?0:1e4)-saved(k),billigt:k=>cost([...fixed,...out,k],j),enkelt:k=>R[k].m*100+R[k].st.length*10+Object.keys(R[k].need).length,lyx:k=>(R[k].l?0:1e4)-saved(k)}[style];
+ const add=ok=>{let b=null,bv=Infinity;for(const k of Object.keys(R)){if(fixed.includes(k)||out.includes(k)||!ok(k))continue;const v=val(k);if(v<bv){b=k;bv=v}}if(b){out.push(b);cnt[R[b].p]=(cnt[R[b].p]||0)+1}return b};
+ for(const w of wish)if(out.length<n&&!out.some(k=>R[k].w.includes(w)))add(k=>R[k].w.includes(w));
+ while(out.length<n&&add(k=>(cnt[R[k].p]||0)<2));
+ while(out.length<n&&add(()=>true));
+ /* samma sorts kött eller fisk ska helst inte komma två dagar i rad */
+ const left=out.slice(),res=fixed.slice();
+ while(left.length){const prev=res.length?R[res[res.length-1]].p:'',num=k=>left.filter(x=>R[x].p===R[k].p).length;
+  const c=left.filter(k=>R[k].p!==prev),k=(c.length?c:left).reduce((a,b)=>num(b)>num(a)?b:a);res.push(k);left.splice(left.indexOf(k),1)}
+ return res;
+}
+const adjText=()=>$('adjtxt').textContent=[STYLES[st.style]?STYLES[st.style][0]:'Veckans fynd',...st.wish].join(' · ');
+let draft=null;
+function drawAdj(){
+ const j=curJ();
+ return `<div class="grab"></div><h2 id="sh-t">Anpassa veckan</h2><p class="small">Gäller bara den här veckan.${FROM?' Dagar som redan passerat ändras inte.':''}</p>`+
+ Object.entries(STYLES).map(([k,x])=>`<button class="opt sty" data-sty="${k}" aria-pressed="${draft.style===k}"><span class="dot" aria-hidden="true"></span><span><b>${x[0]}</b><span class="d">${x[1]}</span></span><span class="delta">${krr(cost(makePlan(k,draft.wish),j,i=>!st.home[i]))}</span></button>`).join('')+
+ `<h3>Extra sugen på något?</h3><p class="small">Minst en middag blir med det du väljer.</p><div class="crave">${WISHES.map(w=>`<button data-w="${w}" aria-pressed="${draft.wish.includes(w)}">${w}</button>`).join('')}</div>
+ <button class="primary" id="adjok">Gör veckans meny</button><button class="close" id="sheetclose">Stäng</button>`;
+}
+$('adj').addEventListener('click',()=>{draft={style:STYLES[st.style]?st.style:'fynd',wish:st.wish.filter(w=>WISHES.includes(w))};openSheet(drawAdj())});
+$('sheet').addEventListener('click',e=>{
+ const s=e.target.closest('[data-sty]'),w=e.target.closest('[data-w]');
+ if(s)draft.style=s.dataset.sty;
+ if(w){const v=w.dataset.w;if(draft.wish.includes(v))draft.wish=draft.wish.filter(x=>x!==v);else if(draft.wish.length<WEEK.length-FROM)draft.wish=[...draft.wish,v]}
+ if(s||w){const y=$('sheetin').scrollTop;$('sheetin').innerHTML=drawAdj();$('sheetin').scrollTop=y;$('sheetin').querySelector(s?`[data-sty=${draft.style}]`:`[data-w="${w.dataset.w}"]`).focus({preventScroll:true})}
+ if(e.target.id==='adjok'){
+  const plan=makePlan(draft.style,draft.wish);plan.forEach((k,i)=>{if(k!==st.plan[i])st.steps[i]={}});
+  Object.assign(st,{plan,style:draft.style,wish:draft.wish});if(st.day<FROM)st.day=FROM;save();closeSwap();days();rec();refresh();adjText();
+ }
 });
 
 /* byt rätt */
@@ -459,7 +511,7 @@ try{$('q').value=sessionStorage.getItem('q')||''}catch(e){}
 $('memtoggles').innerHTML=CHAINS.map(c=>`<label class="sw"><span>${esc(c.program)}<small>Räkna med medlemspriser</small></span><input class="tg" type="checkbox" data-chain="${esc(c.chain)}"${st.mem[c.chain]?' checked':''}></label>`).join('');
 $('offers').checked=st.offers;
 $('v-inst').addEventListener('change',e=>{const t=e.target;if(t.id==='offers')st.offers=t.checked;if(t.dataset.chain)st.mem[t.dataset.chain]=t.checked;save();refresh();rec()});
-$('resetmenu').addEventListener('click',()=>{st.plan=DEF.slice();st.steps={};save();rec();refresh();show('meny')});
+$('resetmenu').addEventListener('click',()=>{Object.assign(st,{plan:DEF.slice(),steps:{},style:'fynd',wish:[]});save();adjText();rec();refresh();show('meny')});
 $('resetlist').addEventListener('click',()=>{st.home={};st.got={};st.mode='plan';save();refresh();show('handla')});
 
 function refresh(){handla();if(st.view==='sok')find();$('topcost').textContent=krr(cost(st.plan,curJ(),k=>!st.home[k]))}
@@ -474,7 +526,7 @@ const BN=(META.brand&&META.brand.name)||'Middagsfynd';$('brandname').textContent
 $('weeklbl').textContent=META.label;
 $('area').textContent=(FAR?`Ingen butik inom ${LOC.r} km, visar ändå: `:'')+STORES.map((s,j)=>sname(j)).join(', ');
 $('infolist').innerHTML=META.info.map(x=>`<li>${esc(x)}</li>`).join('');
-days();rec();refresh();
+days();rec();refresh();adjText();
 const h0=location.hash.slice(1);show(VIEWS.includes(h0)?h0:st.view);
 requestAnimationFrame(()=>$('days').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'}));
 addEventListener('claude:export',e=>{const n=needs(st.plan);e.detail.setRows('#groups',Object.keys(n).map(k=>Object.assign({Vara:ITEMS[k].n,Antal:n[k],Avdelning:ITEMS[k].c,'Har hemma':st.home[k]?'Ja':'Nej','I vagnen':st.got[k]?'Ja':'Nej'},...STORES.map((s,j)=>({[sname(j)]:kr(n[k]*pp(k,j))})))))});

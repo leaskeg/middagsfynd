@@ -15,7 +15,7 @@ import os
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import requests
 
@@ -242,6 +242,9 @@ def fetch_ica(folder: str, formats: list[str], log=print) -> list[list]:
     except requests.RequestException as e:
         log(f"  Sök: ICA:s butikslista kunde inte läsas ({e}).")
     for sid, slug in stores.items():
+        own = os.path.join(folder, f"{sid}.json")
+        if os.path.exists(own) and date.fromtimestamp(os.path.getmtime(own)) == date.today():
+            continue  # redan läst i dag
         time.sleep(ICA_PAUSE)
         try:
             r = s.get(f"https://www.ica.se/erbjudanden/{slug}/", timeout=40)

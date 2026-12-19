@@ -15,6 +15,8 @@ Sju middagar, en inköpslista och en ungefärlig prislapp för hela veckan. Midd
 VECKANS MENY
 • Sju middagar med recept steg för steg
 • Bocka av stegen medan du lagar
+• Välj inriktning varje vecka: veckans fynd, billigt, enkelt att laga eller lite lyxigare
+• Extra sugen på kebab, torsk eller kyckling? Säg till, så hamnar det på menyn
 • Passar en rätt inte? Byt ut den och se direkt hur veckans kostnad ändras
 
 INKÖPSLISTA I TVÅ STEG
@@ -48,4 +50,4 @@ Middagsfynd är en oberoende app och har inget samarbete med Willys, Hemköp, Ci
 
 ## Versionsinformation (max 500 tecken)
 
-Första versionen av Middagsfynd: veckomeny med recept, inköpslista, sökning efter lägsta pris nära dig och prisjämförelse mellan butikerna.
+Första versionen av Middagsfynd: veckomeny med recept som du anpassar efter smak och plånbok, inköpslista, sökning efter lägsta pris nära dig och prisjämförelse mellan butikerna.

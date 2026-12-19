@@ -30,6 +30,12 @@ def load(path):
         return json.load(f)
 
 
+def fetched_today(folder: str, chain: str) -> bool:
+    """Byggs appen om samma dag läser vi inte kedjans sajt en gång till."""
+    path = os.path.join(folder, f"{chain}.json")
+    return os.path.exists(path) and load(path)["date"] == date.today().isoformat()
+
+
 def cached_catalogs(folder: str, chains: list[str], today: date, fresh: dict, log) -> dict:
     """Sparar nya sortiment och fyller på med högst åtta dagar gamla för kedjor som inte svarade."""
     os.makedirs(folder, exist_ok=True)
@@ -92,7 +98,7 @@ def main(argv=None):
         catalog.update_stores(places_path, chains, log)
         with ThreadPoolExecutor(max_workers=1) as ex:  # ICA läses samtidigt som de andra kedjorna
             ica = ex.submit(catalog.fetch_ica, ica_dir, cfg.get("ica_formats", []), log) if cfg.get("ica_formats") else None
-            cats = cached_catalogs(a.cache, chains, date.today(), catalog.fetch_all(chains, log), log)
+            cats = cached_catalogs(a.cache, chains, date.today(), catalog.fetch_all([c for c in chains if not fetched_today(a.cache, c)], log), log)
             ica_index = ica.result() if ica else []
     places = {c: v["stores"] for c, v in load(places_path).items()}
     prices: dict[str, dict[str, Price]] = {}
