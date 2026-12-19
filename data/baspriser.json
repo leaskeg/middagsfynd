@@ -412,5 +412,273 @@
    "label": "Majskorn 3-pack, ICA Basic",
    "ord": 19.88
   }
+ },
+ "hemkop": {
+  "kyck": {
+   "label": "Kyckling Filé Fryst ELDORADO, 2kg",
+   "ord": 141.0
+  },
+  "flask": {
+   "label": "Fläskfärs GARANT, 800g",
+   "ord": 62.95
+  },
+  "not": {
+   "label": "Nötfärs Irland 20% 800g",
+   "ord": 102.0
+  },
+  "prins": {
+   "label": "Prinskorv GARANT, 900g",
+   "ord": 74.95
+  },
+  "bacon": {
+   "label": "Skivat Bacon 3-pack ELDORADO, 360g",
+   "ord": 30.95
+  },
+  "lax": {
+   "label": "Laxfilé Fryst OMEGA, 4x125g",
+   "ord": 105.0
+  },
+  "agg": {
+   "label": "Ägg 15p Frigående Inne Medium/large GARANT, 15p",
+   "ord": 39.95
+  },
+  "gradde": {
+   "label": "Vispgrädde Laktosfri 36% GARANT, 5dl",
+   "ord": 31.97
+  },
+  "feta": {
+   "label": "Feta Laktosfri 23% GARANT, 150g",
+   "ord": 28.35
+  },
+  "potatis": {
+   "label": "Potatis Fast Klass 1 GARANT, 2kg",
+   "ord": 29.95
+  },
+  "kalrot": {
+   "label": "Kålrot Hel Sverige Klass 1 ca 738g",
+   "ord": 17.46
+  },
+  "morot": {
+   "label": "Morötter Klass 1 GARANT, 500g",
+   "ord": 10.45
+  },
+  "lok": {
+   "label": "Lök Gul i Påse Klass 1 GARANT, 1kg",
+   "ord": 10.45
+  },
+  "vitlok": {
+   "label": "Vitlök Kapsel Klass 1 100g",
+   "ord": 12.95
+  },
+  "paprika": {
+   "label": "Spetspaprika Röd Klass 1 200g",
+   "ord": 19.95
+  },
+  "tomat": {
+   "label": "Tomater Cocktail Klass 1 250g",
+   "ord": 19.95
+  },
+  "sallok": {
+   "label": "Salladslök Knippe 100g",
+   "ord": 17.95
+  },
+  "brysselkal": {
+   "label": "Brysselkål Klass 1 400g",
+   "ord": 18.95
+  },
+  "gurka": {
+   "label": "Gurka Import Klass 1 270g",
+   "ord": 15.95
+  },
+  "isberg": {
+   "label": "Isberg Klass 1 125g",
+   "ord": 15.95
+  },
+  "citron": {
+   "label": "Citron Klass 1 ca150g",
+   "ord": 7.5
+  },
+  "pasta": {
+   "label": "Fusilli Pasta MONTE CASTELLO, 500g",
+   "ord": 9.41
+  },
+  "nudlar": {
+   "label": "Äggnudlar SPICEFIELD, 250g",
+   "ord": 12.25
+  },
+  "ris": {
+   "label": "Jasminris GARANT EKO, 500g",
+   "ord": 29.95
+  },
+  "kikarter": {
+   "label": "Kikärter Naturella GARANT, 380/230g",
+   "ord": 11.83
+  },
+  "krossade": {
+   "label": "Tomater Krossade ELDORADO, 500g",
+   "ord": 10.36
+  },
+  "curry": {
+   "label": "Red Curry Paste GARANT, 110g",
+   "ord": 19.82
+  },
+  "soja": {
+   "label": "Mörk Sojasås ELDORADO, 500ml",
+   "ord": 20.77
+  },
+  "senap": {
+   "label": "Senap Sötstark Finmalen GARANT, 500g",
+   "ord": 15.61
+  },
+  "tortilla": {
+   "label": "Tortilla Original Medium 8-pack GARANT, 320g",
+   "ord": 14.14
+  },
+  "tacosas": {
+   "label": "Tacosås Medium GARANT, 230g",
+   "ord": 14.66
+  },
+  "tacokrydda": {
+   "label": "Taco Kryddmix Original GARANT, 30g",
+   "ord": 10.36
+  },
+  "majs": {
+   "label": "Majskorn ELDORADO, 340/285g",
+   "ord": 11.95
+  }
+ },
+ "citygross": {
+  "kyck": {
+   "label": "2 × Kyckling Bröstfilé 900G FRYST ELDORADO",
+   "ord": 139.9
+  },
+  "flask": {
+   "label": "Fläskfärs CA900G CITY GROSS",
+   "ord": 67.45
+  },
+  "not": {
+   "label": "Nötfärs Irland 20% 800G",
+   "ord": 99.95
+  },
+  "prins": {
+   "label": "Prinskorv 900G GARANT",
+   "ord": 75.65
+  },
+  "bacon": {
+   "label": "3 × Skivat Bacon 120G ELDORADO",
+   "ord": 32.85
+  },
+  "lax": {
+   "label": "Laxfilé Fryst 4X125G OMEGA",
+   "ord": 94.55
+  },
+  "agg": {
+   "label": "Ägg 15P Frigående Inne 15P MEDIUM/LARGE GARANT",
+   "ord": 40.95
+  },
+  "gradde": {
+   "label": "Vispgrädde Laktosfri 5DL 36% ARLA",
+   "ord": 33.95
+  },
+  "potatis": {
+   "label": "Potatis Fast 2KG",
+   "ord": 24.95
+  },
+  "kalrot": {
+   "label": "Kålrot Hel Sverige CA738G KLASS 1",
+   "ord": 18.86
+  },
+  "morot": {
+   "label": "Morötter 500G KLASS 1",
+   "ord": 10.95
+  },
+  "lok": {
+   "label": "Lök Gul i Påse 1KG KLASS 1",
+   "ord": 10.95
+  },
+  "vitlok": {
+   "label": "Vitlök Kapsel 100G KLASS 1",
+   "ord": 12.95
+  },
+  "paprika": {
+   "label": "Spetspaprika Röd 200G KLASS 1",
+   "ord": 21.95
+  },
+  "tomat": {
+   "label": "Tomater Babyplommon 250G KLASS 1",
+   "ord": 21.95
+  },
+  "sallok": {
+   "label": "Salladslök Knippe 100G",
+   "ord": 14.95
+  },
+  "brysselkal": {
+   "label": "Brysselkål 400G KLASS 1",
+   "ord": 19.95
+  },
+  "gurka": {
+   "label": "Gurka Sverige CA270G KLASS 1",
+   "ord": 19.95
+  },
+  "isberg": {
+   "label": "Isberg 125G KLASS 1",
+   "ord": 13.2
+  },
+  "citron": {
+   "label": "Citron Vernas CA150G KLASS 1",
+   "ord": 6.95
+  },
+  "pasta": {
+   "label": "Fusilli 500G PASTA MONTE CASTELLO",
+   "ord": 8.5
+  },
+  "nudlar": {
+   "label": "Äggnudlar 250G SPICEFIELD",
+   "ord": 9.5
+  },
+  "ris": {
+   "label": "Jasminris 500G GARANT EKO",
+   "ord": 25.95
+  },
+  "kikarter": {
+   "label": "Kikärter Ekologiska 380/230G NATURELLA GARANT EKO",
+   "ord": 13.2
+  },
+  "krossade": {
+   "label": "Tomater Krossade 500G ELDORADO",
+   "ord": 8.45
+  },
+  "kokos": {
+   "label": "Kokosmjölk 6% 375ML SPICEFIELD",
+   "ord": 10.95
+  },
+  "curry": {
+   "label": "Red Curry Paste 110G GARANT",
+   "ord": 18.85
+  },
+  "soja": {
+   "label": "Mörk Sojasås 500ML ELDORADO",
+   "ord": 18.85
+  },
+  "senap": {
+   "label": "Senap Sötstark Finmalen 500G GARANT",
+   "ord": 16.55
+  },
+  "tortilla": {
+   "label": "Tortilla Original Medium 320G 8-PACK GARANT",
+   "ord": 14.1
+  },
+  "tacosas": {
+   "label": "Tacosås Medium 230G GARANT",
+   "ord": 12.95
+  },
+  "tacokrydda": {
+   "label": "Taco Kryddmix Original 30G GARANT",
+   "ord": 9.4
+  },
+  "majs": {
+   "label": "Majskorn 340/285G ELDORADO",
+   "ord": 9.5
+  }
  }
 }
