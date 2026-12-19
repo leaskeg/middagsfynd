@@ -76,6 +76,7 @@ Projektet är uppdelat så att nya delar kan läggas till utan att röra resten.
 config.json                 butiker, område, hushåll, inställningar
 data/items.json             varor (en "förpackning" per vara)
 data/recipes.json           receptbanken, med hur mycket av varje vara som går åt
+data/kost.json              vad varorna innehåller, byten för olika koster och vad man bör läsa på förpackningen
 data/willys_products.json   vilka Willys-produkter som räknas som varje vara
 data/ica_offer_matching.json  hur ICA-erbjudanden matchas mot varor
 middagsfynd/stores/            en adapter per butikskedja
@@ -121,7 +122,15 @@ automatiskt den nya butiken, dess medlemsreglage och priser.
 
 **Fler recept:** lägg till i `data/recipes.json`. `need` anger hur stor del av en förpackning
 receptet använder (0.5 = halva paketet). Nya varor läggs in i `items.json`, `willys_products.json`,
-`ica_offer_matching.json` och `baspriser.json`.
+`ica_offer_matching.json`, `baspriser.json` och `snapshot.json`, och får sitt innehåll i `kost.json`.
+Mängder, tider och temperaturer ska vara kontrollerade mot flera publicerade recept, gärna från olika
+sajter. Texten skriver vi alltid själva, med en egen liten twist i `tip`. Kopiera aldrig någon annans text.
+
+**Kost och allergier:** användaren väljer kost, vad man undviker och hur ofta det ska bli fisk,
+vegetariskt och rött kött. Valen sparas i telefonen. Appen byter varor och ord enligt `data/kost.json`
+(`har` = innehåll, `byt` = [ny vara, hur många förpackningar det motsvarar], `ord` = ordbyten i texten,
+`kolla` = läs på förpackningen) och visar bara rätter som går att laga. `tests/test_kost.py` kör samma kod
+i Node och kontrollerar att inget otillåtet blir kvar. Recepten är laktosfria från början.
 
 ## Tester
 

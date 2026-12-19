@@ -7,6 +7,7 @@ import os
 from datetime import date, timedelta
 
 from .models import Price, StoreRef
+from .planner import main_item
 
 DAYS = ["Mån", "Tis", "Ons", "Tor", "Fre", "Lör", "Sön"]
 MONTHS = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september",
@@ -14,8 +15,11 @@ MONTHS = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "august
 
 
 # Det man kan vara "extra sugen på": råvara i receptet -> val i appen
-CRAVINGS = {"kyck": "Kyckling", "kebab": "Kebab", "torsk": "Torsk", "torskrygg": "Torsk", "lax": "Lax", "not": "Nötkött",
-            "burgare": "Nötkött", "flask": "Fläsk", "flaskfil": "Fläsk", "bacon": "Fläsk", "prins": "Korv", "falu": "Korv"}
+CRAVINGS = {item: wish for wish, names in {
+    "Kyckling": "kyck kfars lar klubba", "Kebab": "kebab", "Torsk": "torsk torskrygg", "Lax": "lax roktlax kallax",
+    "Nötkött": "not burgare notgryta lovbiff",
+    "Fläsk": "flask flaskfil bacon flaskgryta kassler kotlett karre sidflask revben",
+    "Korv": "prins falu isterband chorizo grillkorv"}.items() for item in names.split()}
 
 
 def cravings(recipe: dict) -> list[str]:
@@ -62,7 +66,7 @@ def info_lines(stores: list[StoreRef], prices: dict, fetched: date, monday: date
     return lines
 
 
-def app_data(cfg, stores, items, recipes, prices, plan, flags, monday, fetched, places=None) -> str:
+def app_data(cfg, stores, items, recipes, prices, plan, flags, monday, fetched, places=None, kost=None) -> str:
     stores_js = [{"id": s.id, "name": s.name, "label": s.label, "chain": s.chain,
                   "program": s.member_program, "badge": s.member_badge,
                   **({"geo": s.params["geo"]} if s.params.get("geo") else {})} for s in stores]
@@ -73,7 +77,7 @@ def app_data(cfg, stores, items, recipes, prices, plan, flags, monday, fetched, 
             items_js[k] = {"n": it["name"], "u": it["unit"], "c": it["category"], "p": per}
     r_js = {k: {"t": r["title"], "m": r["minutes"], "tag": r["tag"], "offer": int(flags.get(k, False)),
                 "need": r["need"], "ing": r["ingredients"], "st": r["steps"], "tip": r["tip"],
-                "p": r["protein"], "w": cravings(r), "l": int(r.get("lux", False))}
+                "p": r["protein"], "h": main_item(r), "w": cravings(r), "l": int(r.get("lux", False))}
             for k, r in recipes.items() if all(n in items_js for n in r["need"])}
     plan = [k for k in plan if k in r_js]
     meta = {"key": f"middagsfynd-{monday.isoformat()}", "label": week_label(monday),
@@ -83,7 +87,7 @@ def app_data(cfg, stores, items, recipes, prices, plan, flags, monday, fetched, 
             "site": cfg.get("site_url", ""),
             "portions": cfg.get("household", {}).get("portions", 3)}
     j = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))  # noqa: E731
-    return (f"const ALLSTORES={j(stores_js)};\nconst PLACES={j(places or {})};\nconst ITEMS={j(items_js)};\nconst R={j(r_js)};\n"
+    return (f"const ALLSTORES={j(stores_js)};\nconst PLACES={j(places or {})};\nconst ITEMS={j(items_js)};\nconst RAW={j(r_js)};\nconst KOST={j({k: v for k, v in (kost or {}).items() if k != '_'})};\n"
             f"const WEEK={j(week_dates(monday))};\nconst DEF={j(plan)};\nconst META={j(meta)};\n")
 
 

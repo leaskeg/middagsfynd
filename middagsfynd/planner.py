@@ -28,6 +28,35 @@ def score_recipe(r: dict, bp: dict) -> tuple[float, float]:
     return saving, cost
 
 
+# Vegetariska rätters huvudråvara. Övriga rätter räknas efter första varan i receptet som är kött eller fisk.
+VEG_MAINS = ("halloumi tofu vegofars linser kikarter svartb vitabonor kidney feta blomkal aubergine pumpa champ spenat "
+             "agg broccoli mozz vasterb grana mjol").split()
+MEATS = ("kyck kfars lar klubba kebab not burgare notgryta lovbiff flaskfil flask flaskgryta kassler kotlett karre revben skinka falu "
+         "prins isterband chorizo grillkorv lammfars renskav lax torsk torskrygg fiskp sill sej rodspatta roktlax kallax "
+         "tonfisk ansjovis sidflask blodpud bacon").split()
+LONG = 75  # minuter: längre kok hamnar på helgen, högst ett i veckan
+
+
+def main_item(recipe: dict) -> str:
+    """Huvudråvaran, så att veckan inte får tre rätter på samma sak."""
+    need = recipe["need"]
+    return next((k for k in (VEG_MAINS if recipe["protein"] == "veg" else MEATS) if k in need), next(iter(need)))
+
+
+def _weekend(keys: list[str], recipes: dict) -> list[str]:
+    """Flyttar ett långkok till lördag eller söndag, den dag som ger minst upprepning."""
+    i = next((i for i, k in enumerate(keys[:5]) if recipes[k]["minutes"] > LONG), None)
+    if i is None or len(keys) < 7:
+        return keys
+
+    def moved(d):
+        out = keys[:]
+        out[i], out[d] = out[d], out[i]
+        return out
+    repeats = lambda ks: sum(recipes[a]["protein"] == recipes[b]["protein"] for a, b in zip(ks, ks[1:]))  # noqa: E731
+    return min(moved(5), moved(6), key=repeats)
+
+
 def _order(keys: list[str], recipes: dict) -> list[str]:
     """Sprider ut proteinerna så att samma sort inte kommer två dagar i rad."""
     left, out = keys[:], []
@@ -47,12 +76,16 @@ def plan_week(recipes: dict, prices: dict, cfg: dict, log=print) -> tuple[list[s
     scored = {k: score_recipe(r, bp) for k, r in recipes.items()}
     # Högst besparing först, sedan billigast
     ranked = sorted(recipes, key=lambda k: (-scored[k][0], scored[k][1]))
-    chosen, per_protein = [], {}
+    chosen, per_protein, mains = [], {}, set()
     for k in ranked:
-        p = recipes[k]["protein"]
-        if scored[k][0] < -1e8 or per_protein.get(p, 0) >= max_p:
+        p, m = recipes[k]["protein"], main_item(recipes[k])
+        slow = recipes[k]["minutes"] > LONG
+        if scored[k][0] < -1e8 or per_protein.get(p, 0) >= max_p or m in mains:
+            continue
+        if slow and any(recipes[c]["minutes"] > LONG for c in chosen):
             continue
         chosen.append(k)
+        mains.add(m)
         per_protein[p] = per_protein.get(p, 0) + 1
         if len(chosen) == n:
             break
@@ -64,4 +97,4 @@ def plan_week(recipes: dict, prices: dict, cfg: dict, log=print) -> tuple[list[s
     cut = sorted((scored[k][0] for k in recipes), reverse=True)[max(0, len(recipes) // 3 - 1)]
     flags = {k: scored[k][0] >= max(10, cut) for k in recipes}  # bara de tydligaste fynden
     log("  Veckans val: " + ", ".join(f"{recipes[k]['title']} (−{math.floor(scored[k][0])} kr)" for k in chosen))
-    return _order(chosen, recipes), flags
+    return _weekend(_order(chosen, recipes), recipes), flags

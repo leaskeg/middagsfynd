@@ -130,7 +130,7 @@ def main(argv=None):
     plan, flags = plan_week(recipes, {s.id: prices[s.id] for s in stores if near(s)} or prices, cfg, log)
     if a.plan:
         plan = [k.strip() for k in a.plan.split(",") if k.strip() in recipes]
-    js = app_data(cfg, stores, items, recipes, prices, plan, flags, monday, date.today(), places)
+    js = app_data(cfg, stores, items, recipes, prices, plan, flags, monday, date.today(), places, load(os.path.join(data, "kost.json")))
     out = a.out or os.path.join(ROOT, cfg.get("output_dir", "site"))
     path = render(os.path.join(ROOT, "web", "template.html"), os.path.join(ROOT, "web", "logo.svg"), js, out)
     with open(os.path.join(out, "data.json"), "w", encoding="utf-8") as f:

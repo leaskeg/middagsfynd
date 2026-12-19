@@ -293,5 +293,665 @@
   "name": "Grönsaksbuljong",
   "unit": "1 förpackning",
   "category": "Skafferi"
+ },
+ "kfars": {
+  "name": "Kycklingfärs",
+  "unit": "500 g",
+  "category": "Kött & chark"
+ },
+ "lar": {
+  "name": "Kycklinglårfilé",
+  "unit": "ca 900 g",
+  "category": "Kött & chark"
+ },
+ "klubba": {
+  "name": "Kycklingben (fryst)",
+  "unit": "1 kg",
+  "category": "Kött & chark"
+ },
+ "notgryta": {
+  "name": "Grytbitar av nöt",
+  "unit": "ca 600 g",
+  "category": "Kött & chark"
+ },
+ "flaskgryta": {
+  "name": "Grytbitar av fläsk",
+  "unit": "ca 600 g",
+  "category": "Kött & chark"
+ },
+ "kassler": {
+  "name": "Kassler",
+  "unit": "ca 500 g",
+  "category": "Kött & chark"
+ },
+ "kotlett": {
+  "name": "Fläskkotlett",
+  "unit": "ca 600 g",
+  "category": "Kött & chark"
+ },
+ "karre": {
+  "name": "Fläskkarré",
+  "unit": "ca 500 g",
+  "category": "Kött & chark"
+ },
+ "sidflask": {
+  "name": "Stekfläsk, skivat",
+  "unit": "375 g",
+  "category": "Kött & chark"
+ },
+ "isterband": {
+  "name": "Isterband",
+  "unit": "300 g",
+  "category": "Kött & chark"
+ },
+ "blodpud": {
+  "name": "Blodpudding",
+  "unit": "500 g",
+  "category": "Kött & chark"
+ },
+ "skinka": {
+  "name": "Rökt skinka, strimlad",
+  "unit": "180 g",
+  "category": "Kött & chark"
+ },
+ "chorizo": {
+  "name": "Chorizo",
+  "unit": "240–300 g",
+  "category": "Kött & chark"
+ },
+ "lovbiff": {
+  "name": "Lövbiff",
+  "unit": "ca 450 g",
+  "category": "Kött & chark"
+ },
+ "renskav": {
+  "name": "Renskav (fryst)",
+  "unit": "240 g",
+  "category": "Kött & chark"
+ },
+ "sill": {
+  "name": "Strömming- eller sillfilé",
+  "unit": "300–500 g",
+  "category": "Kött & chark"
+ },
+ "sej": {
+  "name": "Sejfilé (fryst)",
+  "unit": "400 g",
+  "category": "Kött & chark"
+ },
+ "rodspatta": {
+  "name": "Rödspättafilé (fryst)",
+  "unit": "300 g",
+  "category": "Kött & chark"
+ },
+ "roktlax": {
+  "name": "Varmrökt lax",
+  "unit": "2 bitar, ca 250 g",
+  "category": "Kött & chark"
+ },
+ "kallax": {
+  "name": "Kallrökt lax",
+  "unit": "150 g",
+  "category": "Kött & chark"
+ },
+ "tonfisk": {
+  "name": "Tonfisk på burk",
+  "unit": "170 g",
+  "category": "Skafferi"
+ },
+ "vegofars": {
+  "name": "Vegofärs",
+  "unit": "450 g",
+  "category": "Kött & chark"
+ },
+ "tofu": {
+  "name": "Tofu, fast",
+  "unit": "400 g",
+  "category": "Frukt & grönt"
+ },
+ "halloumi": {
+  "name": "Laktosfri halloumi",
+  "unit": "200 g",
+  "category": "Mejeri & ägg"
+ },
+ "mjolk": {
+  "name": "Laktosfri mjölk",
+  "unit": "1 liter",
+  "category": "Mejeri & ägg"
+ },
+ "smor": {
+  "name": "Laktosfritt smör (gärna smör & raps)",
+  "unit": "200–250 g",
+  "category": "Mejeri & ägg"
+ },
+ "vasterb": {
+  "name": "Västerbottensost, riven",
+  "unit": "150 g",
+  "category": "Mejeri & ägg"
+ },
+ "mozz": {
+  "name": "Laktosfri mozzarella",
+  "unit": "125 g",
+  "category": "Mejeri & ägg"
+ },
+ "yoghurt": {
+  "name": "Laktosfri turkisk yoghurt",
+  "unit": "500 g",
+  "category": "Mejeri & ägg"
+ },
+ "purjo": {
+  "name": "Purjolök",
+  "unit": "1 st",
+  "category": "Frukt & grönt"
+ },
+ "vitkal": {
+  "name": "Vitkål",
+  "unit": "ca 1 kg",
+  "category": "Frukt & grönt"
+ },
+ "blomkal": {
+  "name": "Blomkål",
+  "unit": "1 st",
+  "category": "Frukt & grönt"
+ },
+ "palster": {
+  "name": "Palsternacka",
+  "unit": "500 g",
+  "category": "Frukt & grönt"
+ },
+ "rotselleri": {
+  "name": "Rotselleri",
+  "unit": "ca 500 g",
+  "category": "Frukt & grönt"
+ },
+ "zucchini": {
+  "name": "Zucchini",
+  "unit": "1 st",
+  "category": "Frukt & grönt"
+ },
+ "aubergine": {
+  "name": "Aubergine",
+  "unit": "1 st",
+  "category": "Frukt & grönt"
+ },
+ "sotpot": {
+  "name": "Sötpotatis",
+  "unit": "ca 700 g",
+  "category": "Frukt & grönt"
+ },
+ "rodbeta": {
+  "name": "Färska rödbetor",
+  "unit": "500–600 g",
+  "category": "Frukt & grönt"
+ },
+ "avokado": {
+  "name": "Avokado",
+  "unit": "1 st",
+  "category": "Frukt & grönt"
+ },
+ "ingefara": {
+  "name": "Ingefära, hackad (fryst)",
+  "unit": "100 g",
+  "category": "Frukt & grönt"
+ },
+ "persilja": {
+  "name": "Persilja",
+  "unit": "1 kruka eller påse",
+  "category": "Frukt & grönt"
+ },
+ "basilika": {
+  "name": "Basilika",
+  "unit": "1 kruka",
+  "category": "Frukt & grönt"
+ },
+ "koriander": {
+  "name": "Koriander",
+  "unit": "25 g",
+  "category": "Frukt & grönt"
+ },
+ "apple": {
+  "name": "Äpple",
+  "unit": "2 st",
+  "category": "Frukt & grönt"
+ },
+ "roman": {
+  "name": "Romansallad",
+  "unit": "1 st",
+  "category": "Frukt & grönt"
+ },
+ "haricot": {
+  "name": "Haricots verts (frysta)",
+  "unit": "450 g–1 kg",
+  "category": "Frukt & grönt"
+ },
+ "artor": {
+  "name": "Gröna ärter (frysta)",
+  "unit": "1 kg",
+  "category": "Frukt & grönt"
+ },
+ "wokmix": {
+  "name": "Wokgrönsaker (frysta)",
+  "unit": "500 g–1 kg",
+  "category": "Frukt & grönt"
+ },
+ "pumpa": {
+  "name": "Butternutpumpa",
+  "unit": "ca 1 kg",
+  "category": "Frukt & grönt"
+ },
+ "gronkal": {
+  "name": "Grönkål",
+  "unit": "225–400 g",
+  "category": "Frukt & grönt"
+ },
+ "fankal": {
+  "name": "Fänkål",
+  "unit": "1 st",
+  "category": "Frukt & grönt"
+ },
+ "vitabonor": {
+  "name": "Stora vita bönor",
+  "unit": "380 g",
+  "category": "Skafferi"
+ },
+ "kidney": {
+  "name": "Kidneybönor",
+  "unit": "380 g",
+  "category": "Skafferi"
+ },
+ "brunabonor": {
+  "name": "Bruna bönor (kokta)",
+  "unit": "500 g",
+  "category": "Skafferi"
+ },
+ "gulartor": {
+  "name": "Gula ärtor (torkade)",
+  "unit": "500 g",
+  "category": "Skafferi"
+ },
+ "spaghetti": {
+  "name": "Spaghetti",
+  "unit": "500 g–1 kg",
+  "category": "Skafferi"
+ },
+ "makaroner": {
+  "name": "Makaroner",
+  "unit": "750 g–1 kg",
+  "category": "Skafferi"
+ },
+ "lasagne": {
+  "name": "Lasagneplattor",
+  "unit": "250–500 g",
+  "category": "Skafferi"
+ },
+ "risnudlar": {
+  "name": "Risnudlar",
+  "unit": "180–250 g",
+  "category": "Skafferi"
+ },
+ "couscous": {
+  "name": "Couscous",
+  "unit": "500 g",
+  "category": "Skafferi"
+ },
+ "bulgur": {
+  "name": "Bulgur",
+  "unit": "500 g–1 kg",
+  "category": "Skafferi"
+ },
+ "tompure": {
+  "name": "Tomatpuré",
+  "unit": "200 g",
+  "category": "Skafferi"
+ },
+ "strobrod": {
+  "name": "Ströbröd",
+  "unit": "400 g",
+  "category": "Skafferi"
+ },
+ "panko": {
+  "name": "Panko",
+  "unit": "200 g",
+  "category": "Skafferi"
+ },
+ "jordnot": {
+  "name": "Jordnötssmör",
+  "unit": "350 g",
+  "category": "Skafferi"
+ },
+ "cashew": {
+  "name": "Cashewnötter",
+  "unit": "110–150 g",
+  "category": "Skafferi"
+ },
+ "oliver": {
+  "name": "Kalamataoliver",
+  "unit": "350 g",
+  "category": "Skafferi"
+ },
+ "kapris": {
+  "name": "Kapris",
+  "unit": "100–205 g",
+  "category": "Skafferi"
+ },
+ "ansjovis": {
+  "name": "Ansjovis",
+  "unit": "125 g",
+  "category": "Skafferi"
+ },
+ "lingon": {
+  "name": "Lingonsylt",
+  "unit": "400 g",
+  "category": "Skafferi"
+ },
+ "saltgurka": {
+  "name": "Saltgurka",
+  "unit": "500 g",
+  "category": "Skafferi"
+ },
+ "inlrod": {
+  "name": "Inlagda rödbetor",
+  "unit": "370–700 g",
+  "category": "Skafferi"
+ },
+ "salsa": {
+  "name": "Mild salsa",
+  "unit": "300 g",
+  "category": "Skafferi"
+ },
+ "rostlok": {
+  "name": "Rostad lök",
+  "unit": "150 g",
+  "category": "Skafferi"
+ },
+ "majo": {
+  "name": "Majonnäs",
+  "unit": "350 g",
+  "category": "Skafferi"
+ },
+ "sweetchili": {
+  "name": "Sweet chilisås",
+  "unit": "200 ml–1 l",
+  "category": "Skafferi"
+ },
+ "honung": {
+  "name": "Honung",
+  "unit": "350–500 g",
+  "category": "Skafferi"
+ },
+ "gron": {
+  "name": "Grön currypasta",
+  "unit": "110 g",
+  "category": "Skafferi"
+ },
+ "mjol": {
+  "name": "Vetemjöl",
+  "unit": "2 kg",
+  "category": "Skafferi"
+ },
+ "kottbulj": {
+  "name": "Kött- eller kycklingbuljong, tärning",
+  "unit": "6–12 st",
+  "category": "Skafferi"
+ },
+ "nachos": {
+  "name": "Tortillachips, saltade",
+  "unit": "200 g",
+  "category": "Skafferi"
+ },
+ "soltorkad": {
+  "name": "Soltorkade tomater i olja",
+  "unit": "280 g",
+  "category": "Skafferi"
+ },
+ "ajvar": {
+  "name": "Mild ajvar",
+  "unit": "350 g",
+  "category": "Skafferi"
+ },
+ "sesam": {
+  "name": "Sesamfrön",
+  "unit": "100 g",
+  "category": "Skafferi"
+ },
+ "ananas": {
+  "name": "Ananas på burk",
+  "unit": "567 g",
+  "category": "Skafferi"
+ },
+ "appelmos": {
+  "name": "Äppelmos",
+  "unit": "360–720 g",
+  "category": "Skafferi"
+ },
+ "pizzadeg": {
+  "name": "Pizzadeg",
+  "unit": "400 g",
+  "category": "Mejeri & ägg"
+ },
+ "kantarell": {
+  "name": "Kantareller på burk",
+  "unit": "190 g",
+  "category": "Skafferi"
+ },
+ "gele": {
+  "name": "Svartvinbärsgelé",
+  "unit": "420 g",
+  "category": "Skafferi"
+ },
+ "grillkorv": {
+  "name": "Grillkorv eller bratwurst",
+  "unit": "300–400 g",
+  "category": "Kött & chark"
+ },
+ "baguette": {
+  "name": "Baguette",
+  "unit": "250–300 g",
+  "category": "Skafferi"
+ },
+ "russin": {
+  "name": "Russin",
+  "unit": "250 g",
+  "category": "Skafferi"
+ },
+ "lammfars": {
+  "name": "Lammfärs",
+  "unit": "400–500 g",
+  "category": "Kött & chark"
+ },
+ "banan": {
+  "name": "Bananer",
+  "unit": "2 st",
+  "category": "Frukt & grönt"
+ },
+ "apelsin": {
+  "name": "Apelsin",
+  "unit": "1 st",
+  "category": "Frukt & grönt"
+ },
+ "saffran": {
+  "name": "Saffran",
+  "unit": "0,5 g",
+  "category": "Skafferi"
+ },
+ "garam": {
+  "name": "Garam masala",
+  "unit": "30–40 g",
+  "category": "Skafferi"
+ },
+ "pepparrot": {
+  "name": "Pepparrot, riven",
+  "unit": "90–185 g",
+  "category": "Skafferi"
+ },
+ "revben": {
+  "name": "Revbensspjäll",
+  "unit": "ca 1 kg",
+  "category": "Kött & chark"
+ },
+ "ketchup": {
+  "name": "Ketchup",
+  "unit": "500–560 g",
+  "category": "Skafferi"
+ },
+ "gradde_v": {
+  "name": "Vispgrädde",
+  "unit": "5 dl",
+  "category": "Mejeri & ägg"
+ },
+ "fraiche_v": {
+  "name": "Crème fraiche",
+  "unit": "2 dl",
+  "category": "Mejeri & ägg"
+ },
+ "mjolk_v": {
+  "name": "Mjölk",
+  "unit": "1 liter",
+  "category": "Mejeri & ägg"
+ },
+ "smor_v": {
+  "name": "Smör",
+  "unit": "200–250 g",
+  "category": "Mejeri & ägg"
+ },
+ "mozz_v": {
+  "name": "Mozzarella",
+  "unit": "125 g",
+  "category": "Mejeri & ägg"
+ },
+ "yoghurt_v": {
+  "name": "Turkisk yoghurt",
+  "unit": "500 g",
+  "category": "Mejeri & ägg"
+ },
+ "halloumi_v": {
+  "name": "Halloumi",
+  "unit": "200 g",
+  "category": "Mejeri & ägg"
+ },
+ "gradde_h": {
+  "name": "Havregrädde (till matlagning)",
+  "unit": "5 dl",
+  "category": "Mejeri & ägg"
+ },
+ "fraiche_h": {
+  "name": "Havrefraiche",
+  "unit": "2 dl",
+  "category": "Mejeri & ägg"
+ },
+ "mjolk_h": {
+  "name": "Havredryck",
+  "unit": "1 liter",
+  "category": "Mejeri & ägg"
+ },
+ "smor_h": {
+  "name": "Mjölkfritt margarin",
+  "unit": "400 g",
+  "category": "Mejeri & ägg"
+ },
+ "mozz_h": {
+  "name": "Riven vegansk ost",
+  "unit": "150 g",
+  "category": "Mejeri & ägg"
+ },
+ "feta_h": {
+  "name": "Vegansk vitost",
+  "unit": "200 g",
+  "category": "Mejeri & ägg"
+ },
+ "yoghurt_h": {
+  "name": "Havregurt, naturell",
+  "unit": "1 kg",
+  "category": "Mejeri & ägg"
+ },
+ "majo_h": {
+  "name": "Vegansk majonnäs",
+  "unit": "230 g",
+  "category": "Skafferi"
+ },
+ "sirap": {
+  "name": "Ljus sirap",
+  "unit": "750 g",
+  "category": "Skafferi"
+ },
+ "pasta_g": {
+  "name": "Glutenfri pasta",
+  "unit": "400–500 g",
+  "category": "Skafferi"
+ },
+ "spaghetti_g": {
+  "name": "Glutenfri spaghetti",
+  "unit": "500 g",
+  "category": "Skafferi"
+ },
+ "makaroner_g": {
+  "name": "Glutenfria makaroner",
+  "unit": "500 g",
+  "category": "Skafferi"
+ },
+ "lasagne_g": {
+  "name": "Glutenfria lasagneplattor",
+  "unit": "250 g",
+  "category": "Skafferi"
+ },
+ "soja_g": {
+  "name": "Tamari, glutenfri sojasås",
+  "unit": "250 ml",
+  "category": "Skafferi"
+ },
+ "strobrod_g": {
+  "name": "Glutenfritt ströbröd",
+  "unit": "200 g",
+  "category": "Skafferi"
+ },
+ "panko_g": {
+  "name": "Glutenfri panko",
+  "unit": "200 g",
+  "category": "Skafferi"
+ },
+ "mjol_g": {
+  "name": "Glutenfri mjölmix",
+  "unit": "900 g–1 kg",
+  "category": "Skafferi"
+ },
+ "baguette_g": {
+  "name": "Glutenfria baguetter",
+  "unit": "300 g",
+  "category": "Skafferi"
+ },
+ "hbrod_g": {
+  "name": "Glutenfria hamburgerbröd",
+  "unit": "300 g",
+  "category": "Skafferi"
+ },
+ "pita_g": {
+  "name": "Glutenfria pitabröd",
+  "unit": "230 g",
+  "category": "Skafferi"
+ },
+ "tortilla_g": {
+  "name": "Glutenfria tortillabröd",
+  "unit": "216–250 g",
+  "category": "Skafferi"
+ },
+ "quinoa": {
+  "name": "Quinoa",
+  "unit": "500 g",
+  "category": "Skafferi"
+ },
+ "rostlok_g": {
+  "name": "Rostad lök utan gluten",
+  "unit": "100 g",
+  "category": "Skafferi"
+ },
+ "pumpafro": {
+  "name": "Pumpakärnor",
+  "unit": "200 g",
+  "category": "Skafferi"
+ },
+ "pesto_h": {
+  "name": "Vegansk pesto",
+  "unit": "200 g",
+  "category": "Skafferi"
  }
 }
