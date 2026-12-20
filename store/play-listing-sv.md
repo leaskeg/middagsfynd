@@ -19,6 +19,8 @@ VECKANS MENY
 • Välj inriktning varje vecka: veckans fynd, billigt, enkelt att laga eller lite lyxigare
 • Extra sugen på kebab, torsk eller kyckling? Säg till, så hamnar det på menyn
 • Passar en rätt inte? Sök fram en annan och se direkt hur veckans kostnad ändras
+• Spara favoriter, så kommer de oftare. Välj "Inte igen", så slipper ni rätten
+• Få en påminnelse på måndagar när nya menyn är klar, om du vill
 
 ANPASSA EFTER ER
 • Välj antal portioner, 1 till 12. Mängder, inköpslista och pris räknas om
@@ -30,6 +32,7 @@ INKÖPSLISTA I TVÅ STEG
 • Markera först det du redan har hemma
 • Gå sedan till butiken med en färdig checklista, sorterad efter varugrupp
 • Se hur mycket du har kvar att handla för
+• Skicka listan till någon med ett tryck
 
 SÖK LÄGSTA PRIS
 • Sök på kaffe, mjölk, toalettpapper eller något annat du behöver
@@ -58,9 +61,8 @@ Middagsfynd är en oberoende app och har inget samarbete med Willys, Hemköp, Ci
 
 ## Versionsinformation (max 500 tecken)
 
-• 218 middagsrätter att välja bland
-• Välj antal portioner, 1 till 12. Mängder, inköpslista och pris räknas om
-• Ställ in vad ni äter: vegetariskt, veganskt, utan gluten, laktos, nötter med mera
-• Bestäm hur ofta ni vill ha fisk, vegetariskt och rött kött
-• Ny veckolista: se hela veckan direkt och byt en rätt med ett tryck
-• Sök bland rätterna när du byter
+• Påminnelse på måndagar när nya veckans meny är klar (slå på den i Inställningar)
+• Skicka inköpslistan till någon med ett tryck
+• Spara favoriter, och välj "Inte igen" för rätter ni inte vill ha
+• Erbjudanden från Lidl, ICA Supermarket och ICA Nära
+• Stäng av butiker du inte handlar i
