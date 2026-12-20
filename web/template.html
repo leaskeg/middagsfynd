@@ -714,7 +714,7 @@ const APP=window.MiddagsfyndApp,be=o=>APP.postMessage(JSON.stringify(o));
 function listText(){
  const n=needs(st.plan),kvar=Object.keys(n).filter(k=>!st.home[k]&&!st.got[k]),cats=[...new Set([...CATS,...kvar.map(k=>ITEMS[k].c)])],j=curJ();
  if(!kvar.length)return '';
- return `Inköpslista, ${META.label.charAt(0).toLowerCase()+META.label.slice(1)}\n`+(j>=0?`Butik: ${full(STORES[j])}\n`:'')+cats.map(c=>{const l=kvar.filter(k=>ITEMS[k].c===c);return l.length?`\n${c.toUpperCase()}\n`+l.map(k=>{const i=col(k);return `• ${ITEMS[k].n}${n[k]>1?' × '+n[k]:''} (${T(k,i)[0]}${j<0||!has(k,j)?', '+full(src(k,i)):''})`}).join('\n')+'\n':''}).join('')+`\nUngefär ${krr(kvar.reduce((a,k)=>a+n[k]*pp(k,col(k)),0))}. Från appen Middagsfynd.`;
+ return `Inköpslista, ${META.label.charAt(0).toLowerCase()+META.label.slice(1)}\n`+(j>=0?`Butik: ${full(STORES[j])}\n`:'')+cats.map(c=>{const l=kvar.filter(k=>ITEMS[k].c===c);return l.length?`\n${c.toUpperCase()}\n`+l.map(k=>{const i=col(k),v=T(k,i)[0],m=ITEMS[k].n;return `• ${n[k]>1?n[k]+' × ':''}${fold(v).includes(fold(m).split(' ')[0])?v:`${m} (${v})`}${j<0||!has(k,j)?' – '+full(src(k,i)):''}`}).join('\n')+'\n':''}).join('')+`\nUngefär ${krr(kvar.reduce((a,k)=>a+n[k]*pp(k,col(k)),0))}. Från appen Middagsfynd.`;
 }
 const KAN=!!(APP||navigator.share);
 $('dela').querySelector('span').textContent=KAN?'Skicka listan till någon':'Kopiera listan';

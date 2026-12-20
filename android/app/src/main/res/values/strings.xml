@@ -5,5 +5,5 @@
     <string name="note_channel">Ny vecka</string>
     <string name="note_channel_info">Säger till på måndagen när nya veckans meny är klar</string>
     <string name="note_title">Nya veckans meny är klar</string>
-    <string name="note_text">Sju nya middagar efter veckans priser. Kika in och se vad det blir.</string>
+    <string name="note_text">Sju nya middagar efter veckans priser.</string>
 </resources>
