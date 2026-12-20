@@ -8,6 +8,7 @@ en mobilapp (en enda HTML-fil) med:
 
 - veckans sju middagar i en lista: tryck på en för receptet steg för steg, eller byt rätt direkt i listan
 - **Anpassa veckan**: välj veckans fynd, billigt, enkelt eller lite lyxigare, och vad du är extra sugen på (`lux` och råvaran i `data/recipes.json` styr)
+- **Favorit** och **Inte igen** på varje recept: favoriter kommer oftare på menyn (var och en ungefär två veckor av fem), bortvalda rätter föreslås aldrig mer och byts ut direkt. Sparas på telefonen (`middagsfynd-tycke`) och ändras under Inställningar
 - inköpslista i två steg: *Vad har du hemma?* → *I butiken* (checklista)
 - prisjämförelse mellan butikerna, med erbjudanden och medlemspriser som går att slå av
 

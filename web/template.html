@@ -93,6 +93,15 @@ button:disabled{opacity:.35;cursor:default}
 .actions button{border:0;background:var(--soft);border-radius:14px;min-height:52px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
 .actions .swap{grid-column:1/-1;background:var(--gt);color:var(--gink)}
 .actions svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.actions button[aria-pressed=true]{background:var(--gt);color:var(--gink)}
+.hj{display:inline-block;width:15px;height:15px;margin-inline-end:6px;vertical-align:-1px}.hj svg,.week .hj svg{display:block;width:15px;height:15px;fill:var(--g);stroke:var(--g);stroke-width:2}
+[aria-pressed=true]>svg.fy{fill:currentColor}
+.nej{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--mut);font-weight:600;font-size:15px;text-align:start;min-height:48px;padding:6px 2px}
+.nej svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.tyrad{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0;min-height:56px}
+.tyrad button{flex:none;border:0;background:none;color:var(--gink);font-weight:700;min-height:48px;padding:0 4px}
+.toast{position:fixed;inset:auto 12px calc(78px + env(safe-area-inset-bottom,0px));z-index:30;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 16px;min-height:56px;font-size:15px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.toast span{flex:1}.toast button{flex:none;border:0;background:none;color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px}
 .adj{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--gt);color:var(--gink);border-radius:16px;min-height:56px;padding:8px 16px;margin-top:12px;text-align:start}
 .adj svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .adj b{display:block;font-weight:700;line-height:1.3}.adj small{display:block;font-size:13px;line-height:1.3}
@@ -222,6 +231,7 @@ button:disabled{opacity:.35;cursor:default}
  <div class="wrap">
   <h2>Mat och kost</h2>
   <button class="adj" data-kost style="margin-top:8px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c8 2 14-4 14-14C9 5 3 11 5 19zM5 19c2-5 5-8 9-10"/></svg><span><b>Portioner, kost och allergier</b><small id="kosttxt"></small></span></button>
+  <button class="adj" id="tyknapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg><span><b>Favoriter och bortvalda rätter</b><small id="tytxt"></small></span></button>
   <h2>Priser</h2>
   <label class="sw"><span>Använd veckans erbjudanden<small>Av: allt räknas till ordinarie pris</small></span><input class="tg" type="checkbox" id="offers" checked></label>
   <div id="memtoggles"></div>
@@ -255,6 +265,7 @@ button:disabled{opacity:.35;cursor:default}
 .delta.down{color:var(--gink)}
 .close{width:100%;margin-top:16px;border:0;background:var(--soft);border-radius:14px;min-height:52px;font-weight:600}
 </style>
+<div role="status" aria-live="polite"><div class="toast" id="toast" hidden></div></div>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="in" id="sheetin"></div></div>
 
 <style>
@@ -373,12 +384,16 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const kr=n=>n.toFixed(2).replace('.',',')+' kr';
 const krr=n=>Math.round(n).toLocaleString('sv-SE')+' kr';
 const sname=j=>j<0?'Bästa mix':(STORES[j].name+(STORES[j].label?' '+STORES[j].label:''));
+/* vad ni tycker om rätterna: {id:1} = favorit, {id:-1} = inte igen. Sparas på telefonen, gäller alla veckor */
+const TYNYCKEL='middagsfynd-tycke';
+let TY=load(TYNYCKEL,{});if(typeof TY!=='object'||Array.isArray(TY))TY={};
+const fav=k=>TY[k]>0,nej=k=>TY[k]<0;
 const KOSTNYCKEL='middagsfynd-kost';
 const giltig=k=>k&&DIETER[k.diet]&&Array.isArray(k.undvik)&&[k.fisk,k.veg,k.rott].every(Number.isInteger)?{...k,port:k.port>=1&&k.port<=12?Math.round(k.port):META.portions}:null;
 let kost=giltig(load(KOSTNYCKEL,null))||{...KOSTSTD,port:META.portions},A,R,TXT,WISHES;
 const kostId=()=>JSON.stringify([kost.diet,[...kost.undvik].sort(),kost.fisk,kost.veg,kost.rott]);
 const standard=()=>kostId()===JSON.stringify(['allt',['laktos'],0,0,7]);
-function nyKost(){const b=bygg(RAW,ITEMS,KOST,kost,META.portions);A=b.a;R=b.r;TXT=b.txt;WISHES=['Kyckling','Kebab','Torsk','Lax','Nötkött','Fläsk','Korv','Vegetariskt'].filter(w=>!(w==='Vegetariskt'&&kost.diet!=='allt'&&kost.diet!=='pesc')&&Object.values(R).some(r=>r.w.includes(w)))}
+function nyKost(){const b=bygg(RAW,ITEMS,KOST,kost,META.portions);A=b.a;TXT=b.txt;const kvar=Object.entries(b.r).filter(([k])=>!nej(k));R=kvar.length>=WEEK.length?Object.fromEntries(kvar):b.r;WISHES=['Kyckling','Kebab','Torsk','Lax','Nötkött','Fläsk','Korv','Vegetariskt'].filter(w=>!(w==='Vegetariskt'&&kost.diet!=='allt'&&kost.diet!=='pesc')&&Object.values(R).some(r=>r.w.includes(w)))}
 nyKost();
 let st={view:'meny',day:-1,plan:DEF.slice(),store:'mix',mode:'plan',home:{},got:{},mem:{},offers:true,steps:{},style:'fynd',wish:[]};
 CHAINS.forEach(c=>st.mem[c.chain]=true);
@@ -417,9 +432,11 @@ const LONG={'Mån':'Måndag','Tis':'Tisdag','Ons':'Onsdag','Tor':'Torsdag','Fre'
 const dm=i=>+WEEK[i][1].slice(8)+'/'+ +WEEK[i][1].slice(5,7);
 const nOff=k=>st.offers?Object.keys(A[k].need).filter(i=>SID.some((s,j)=>pa(j)&&kind(i,j))).length:0;
 const SWAP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>';
+const HJARTA='<svg class="fy" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg>',NEJ='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="m6 6 12 12"/></svg>';
+const hj=k=>fav(k)?`<span class="hj" role="img" aria-label="Favorit">${HJARTA}</span>`:'';
 let open=-1,listY=0; /* vilken dags recept som är öppet, -1 = hela veckan */
 function week(){$('week').innerHTML=WEEK.map((x,i)=>{const k=st.plan[i],r=A[k],o=nOff(k),day=LONG[x[0]]||x[0];
- return `<li class="${i===tIdx?'today':i<tIdx?'past':''}"><button class="go" data-o="${i}"><span class="d" aria-hidden="true"><b>${x[0]}</b><small>${dm(i)}</small></span><span><span class="t">${esc(r.t)}</span><span class="i">${r.m} min${o?` · <em>${o} på erbjudande</em>`:''}</span></span></button><button class="sw1" data-x="${i}" aria-label="Byt rätt för ${day.toLowerCase()}">${SWAP}</button></li>`}).join('')}
+ return `<li class="${i===tIdx?'today':i<tIdx?'past':''}"><button class="go" data-o="${i}"><span class="d" aria-hidden="true"><b>${x[0]}</b><small>${dm(i)}</small></span><span><span class="t">${hj(k)}${esc(r.t)}</span><span class="i">${r.m} min${o?` · <em>${o} på erbjudande</em>`:''}</span></span></button><button class="sw1" data-x="${i}" aria-label="Byt rätt för ${day.toLowerCase()}">${SWAP}</button></li>`}).join('')}
 function rec(){
  const key=st.plan[st.day],x=A[key],sd=st.steps[st.day]||{};
  const nOffer=nOff(key);
@@ -431,7 +448,7 @@ function rec(){
  <p class="tip">${esc(x.tip)}</p>
  ${kost.port>=META.portions*1.6?'<p class="kostrad"><b>Större mängd:</b> stek i omgångar, ta en större form och räkna med lite längre tid i ugnen.</p>':''}
  ${x.bytt.length?`<p class="kostrad"><b>Anpassat efter er kost:</b> ${esc([...new Map(x.bytt.map(([n,g])=>[g,`${ITEMS[n].n.toLowerCase()} i stället för ${ITEMS[g]?ITEMS[g].n.toLowerCase():'ordinarie vara'}`])).values()].join(', '))}.</p>`:''}${x.kolla.length?`<p class="kostrad"><b>Läs på förpackningen:</b> ${esc(x.kolla.map(([v,t])=>`${ITEMS[v].n.toLowerCase()} (${t.map(y=>AMNE[y]).join(', ')})`).join(', '))}. Innehållet skiljer sig mellan märken.</p>`:''}
- <div class="actions"><button class="swap" id="swapbtn">${SWAP}Byt till en annan rätt</button><button data-go="-1"${prev?'':' disabled'}>‹ ${prev}</button><button data-go="1"${next?'':' disabled'}>${next} ›</button></div>`;
+ <div class="actions"><button data-tyck="1" aria-pressed="${fav(key)}">${HJARTA}Favorit</button><button data-tyck="-1" aria-pressed="${nej(key)}">${NEJ}Inte igen</button><button class="swap" id="swapbtn">${SWAP}Byt till en annan rätt</button><button data-go="-1"${prev?'':' disabled'}>‹ ${prev}</button><button data-go="1"${next?'':' disabled'}>${next} ›</button></div>`;
 }
 /* ett recept är en egen sida: tillbaka-knappen leder till veckan */
 function mode(){const on=open>=0;kostVisa();$('rec').hidden=!on;$('week').hidden=$('adj').hidden=on;$('title').hidden=$('weeklbl').hidden=on&&st.view==='meny'}
@@ -442,6 +459,7 @@ $('week').addEventListener('click',e=>{const o=e.target.closest('[data-o]'),x=e.
 $('rec').addEventListener('click',e=>{
  if(e.target.closest('#back'))return history.back();
  if(e.target.closest('#swapbtn'))return openSwap();
+ const ty=e.target.closest('[data-tyck]');if(ty)return tyck(st.plan[st.day],+ty.dataset.tyck);
  if(e.target.closest('[data-kost]'))return openKost();
  const s=e.target.closest('[data-s]');if(s){const sd=st.steps[st.day]=st.steps[st.day]||{};sd[s.dataset.s]=!sd[s.dataset.s];s.setAttribute('aria-pressed',sd[s.dataset.s]);save();return}
  const g=e.target.closest('[data-go]');if(g)openDay(Math.max(0,Math.min(WEEK.length-1,st.day+ +g.dataset.go)));
@@ -454,13 +472,20 @@ const LANG=75; /* minuter: längre kok hamnar på helgen, högst ett i veckan */
 const sort_=k=>A[k].p==='veg'?A[k].h:A[k].p;
 /* lite slump per vecka, så att menyn inte blir likadan när priserna står still */
 const slump=k=>{let h=7;for(const c of k+META.key)h=(h*31+c.charCodeAt(0))>>>0;h^=h>>>13;h=Math.imul(h,0x5bd1e995)>>>0;return (h>>>8)%1000/1000};
-function makePlan(style,wish){
- if(style==='fynd'&&!wish.length&&!FROM&&standard())return DEF.slice();
- const j=curJ(),fixed=st.plan.slice(0,FROM).filter(k=>A[k]),n=WEEK.length-fixed.length,out=[],alla=()=>[...fixed,...out];
- const antal=f=>alla().filter(f).length,ar=p=>k=>A[k].p===p;
+/* favoriter som får komma med den här veckan: varje favorit ungefär två veckor av fem, så att menyn inte blir likadan */
+const favNu=()=>Object.keys(R).filter(k=>fav(k)&&slump('fav'+k)<.4).sort((a,b)=>slump('fav'+a)-slump('fav'+b));
+const defOk=()=>standard()&&DEF.every(k=>R[k])&&!favNu().length;
+/* hur bra en rätt är för inriktningen, lägst är bäst */
+function varde(style,j,alla){
  const saved=k=>Object.entries(R[k].need).reduce((a,[i,f])=>{const c=j<0?best(i):j;return a+f*(T(i,c)[1]-pp(i,c))},0);
  const def=standard()?DEF:[];
- const val={fynd:k=>(def.includes(k)?0:1e4)-saved(k)-slump(k)*25,billigt:k=>cost([...alla(),k],j)+slump(k)*10,enkelt:k=>(R[k].m+slump(k)*12)*100+R[k].st.length*10+Object.keys(R[k].need).length,lyx:k=>(R[k].l?0:1e4)-saved(k)-slump(k)*25}[style];
+ return {fynd:k=>(def.includes(k)?0:1e4)-saved(k)-slump(k)*25,billigt:k=>cost([...alla(),k],j)+slump(k)*10,enkelt:k=>(R[k].m+slump(k)*12)*100+R[k].st.length*10+Object.keys(R[k].need).length,lyx:k=>(R[k].l?0:1e4)-saved(k)-slump(k)*25}[style];
+}
+function makePlan(style,wish,from=FROM){
+ if(style==='fynd'&&!wish.length&&!from&&defOk())return DEF.slice();
+ const j=curJ(),fixed=st.plan.slice(0,from).filter(k=>A[k]),n=WEEK.length-fixed.length,out=[],alla=()=>[...fixed,...out];
+ const antal=f=>alla().filter(f).length,ar=p=>k=>A[k].p===p;
+ const val=varde(style,j,alla);
  const min={fisk:kost.fisk,veg:kost.veg};
  const tak=k=>antal(ar(R[k].p))<Math.max(2,min[R[k].p]||0);              /* högst två av samma kött eller fisk */
  const huvud=m=>k=>antal(x=>A[x].h===R[k].h)<m;                          /* inte samma huvudråvara för ofta */
@@ -469,6 +494,7 @@ function makePlan(style,wish){
  const plats=k=>{const kvar=n-out.length,fisk=Math.max(0,min.fisk-antal(ar('fisk'))),veg=Math.max(0,min.veg-antal(ar('veg')));return fisk+veg<kvar||(fisk>0&&R[k].p==='fisk')||(veg>0&&R[k].p==='veg')}; /* spara dagar till fisk och vegetariskt */
  const add=(...ok)=>{if(out.length>=n)return null;let b=null,bv=Infinity;for(const k of Object.keys(R)){if(fixed.includes(k)||out.includes(k)||!ok.every(f=>f(k)))continue;const v=val(k);if(v<bv){b=k;bv=v}}if(b)out.push(b);return b};
  for(const w of wish)if(!out.some(k=>R[k].w.includes(w)))add(k=>R[k].w.includes(w),rott,plats,lang);
+ for(const k of favNu())if(antal(fav)<2)add(x=>x===k,tak,rott,plats,lang);
  while(add(tak,huvud(1),rott,plats,lang));
  while(add(tak,huvud(2),rott,plats,lang));
  while(add(huvud(2),rott,plats,lang));
@@ -486,8 +512,10 @@ function makePlan(style,wish){
  return res;
 }
 /* ny vecka, ny kost eller trasig meny: räkna om */
+const NYVECKA=!load(META.key,null);
 if(!Array.isArray(st.plan)||st.plan.length!==WEEK.length||st.plan.some(k=>!A[k]))Object.assign(st,{plan:DEF.slice(),style:'fynd',wish:[],kost:null});
-if((st.kost||JSON.stringify(['allt',['laktos'],0,0,7]))!==kostId()){st.wish=st.wish.filter(w=>WISHES.includes(w));st.plan=makePlan(STYLES[st.style]?st.style:'fynd',st.wish)}
+if((st.kost||JSON.stringify(['allt',['laktos'],0,0,7]))!==kostId()){st.wish=st.wish.filter(w=>WISHES.includes(w));st.plan=makePlan(STYLES[st.style]?st.style:'fynd',st.wish,NYVECKA?0:FROM)}
+else if(NYVECKA&&!defOk())st.plan=makePlan('fynd',[],0);
 st.kost=kostId();
 const UNDVIK={gluten:'Gluten',laktos:'Laktos',mjolk:'Mjölkprotein',agg:'Ägg',fisk:'Fisk',notter:'Nötter och jordnötter',soja:'Soja',flask:'Fläsk',not:'Nötkött'};
 const ggr=n=>n===1?'1 gång':n+' gånger';
@@ -515,7 +543,7 @@ $('sheet').addEventListener('click',e=>{
 
 /* kost, allergier och hur ofta: sparas på telefonen och gäller alla veckor */
 let kd=null;
-const passar=k=>Object.keys(bygg(RAW,ITEMS,KOST,{...k,port:0}).r).length;
+const passar=k=>Object.keys(bygg(RAW,ITEMS,KOST,{...k,port:0}).r).filter(x=>!nej(x)).length;
 const rensad=k=>{const inga=DIETER[k.diet][1],fisk=!inga.includes('fisk')&&!k.undvik.includes('fisk'),allt=k.diet==='allt';
  return {port:k.port,diet:k.diet,undvik:k.undvik.filter(u=>!inga.includes(u)),fisk:fisk?k.fisk:0,veg:allt||k.diet==='pesc'?Math.min(k.veg,7-(fisk?k.fisk:0)):0,rott:allt?k.rott:7}};
 const utanPort=k=>JSON.stringify({...k,port:0});
@@ -529,7 +557,7 @@ function drawKost(){
  <h3>Vi äter</h3><div class="crave" role="group" aria-label="Vi äter">${Object.entries(DIETER).map(([d,x])=>`<button data-diet="${d}" aria-pressed="${kd.diet===d}">${x[0]}</button>`).join('')}</div>
  <h3>Vi undviker</h3><div class="crave" role="group" aria-label="Vi undviker">${visa.map(u=>`<button data-und="${u}" aria-pressed="${kd.undvik.includes(u)}">${UNDVIK[u]}</button>`).join('')}</div>
  ${veg?`<h3>Hur ofta i veckan</h3>${fisk?`<label class="sw"><span>Fisk</span>${val('kfisk',k.fisk,minst(4))}</label>`:''}<label class="sw"><span>Vegetariskt</span>${val('kveg',k.veg,minst(7-k.fisk))}</label>${kd.diet==='allt'?`<label class="sw"><span>Rött kött<small>Nöt, fläsk, lamm, vilt och korv</small></span>${val('krott',k.rott,[[7,'Spelar ingen roll'],...[4,3,2,1].map(i=>[i,'Högst '+ggr(i)]),[0,'Aldrig']])}</label>`:''}`:''}
- <p class="passar${n<7?' fel':''}" id="kpassar" role="status">${n<7?`Bara ${n} rätter passar, och veckan behöver sju. Ta bort något av valen.`:`${n} av ${Object.keys(RAW).length} rätter passar er.`}</p>
+ <p class="passar${n<7?' fel':''}" id="kpassar" role="status">${n<7?`Bara ${n} rätter passar, och veckan behöver sju. Ta bort något av valen.`:`${n} av ${Object.keys(RAW).length} rätter passar er.${Object.keys(RAW).some(nej)?' Rätter ni valt bort räknas inte.':''}`}</p>
  <p class="small">Vi byter ut varor där det går, till exempel havregrädde i stället för grädde. Inga recept har skaldjur eller alkohol. <b>Vid allergi: läs alltid på förpackningen.</b> Innehållet skiljer sig mellan märken.</p>
  <button class="primary" id="kostok"${n<7?' disabled':''}>${utanPort(k)===utanPort(rensad(kost))?'Spara':'Spara och gör ny meny'}</button><button class="close" id="sheetclose">Stäng</button>`;
 }
@@ -557,23 +585,66 @@ let lastFocus=null;
 let sok_='',filt='';
 function swapList(){
  const cur=st.plan[st.day],j=curJ(),base=cost(st.plan,j),q=fold(sok_).trim().split(/\s+/).filter(Boolean);
- const rank=k=>k===cur?0:st.plan.includes(k)?3:R[k].offer?1:2;
+ const rank=k=>k===cur?0:st.plan.includes(k)?4:fav(k)?1:R[k].offer?2:3;
  const hay=k=>fold([A[k].t,A[k].tag,...A[k].w,...A[k].ing].join(' '));
- const opts=[...new Set([cur,...Object.keys(R)])].filter(k=>(!filt||(filt==='Snabbt'?A[k].m<=30:A[k].w.includes(filt)))&&(!q.length||q.every(w=>hay(k).includes(w)))).sort((a,b)=>rank(a)-rank(b));
+ const opts=[...new Set([cur,...Object.keys(R)])].filter(k=>(!filt||(filt==='Snabbt'?A[k].m<=30:filt==='Favoriter'?fav(k):A[k].w.includes(filt)))&&(!q.length||q.every(w=>hay(k).includes(w)))).sort((a,b)=>rank(a)-rank(b));
  return opts.map(k=>{const p=st.plan.slice();p[st.day]=k;const d=cost(p,j)-base;const used=st.plan.indexOf(k);const other=used>=0&&k!==cur;
-  return `<button class="opt" data-r="${k}" aria-current="${k===cur}"><span><b>${esc(A[k].t)}</b><span class="d">${A[k].m} min · ${esc(A[k].tag)}${other?' · finns redan på '+WEEK[used][0].toLowerCase():''}</span>${A[k].offer&&st.offers&&standard()?'<br><span class="chip o">Bygger på erbjudanden</span>':''}</span><span class="delta${k!==cur&&d<0?' down':''}">${k===cur?'Vald':(d>=0?'+':'−')+krr(Math.abs(d))}</span></button>`}).join('')||'<p class="empty">Ingen rätt passar. Prova ett annat ord.</p>';
+  return `<button class="opt" data-r="${k}" aria-current="${k===cur}"><span><b>${hj(k)}${esc(A[k].t)}</b><span class="d">${A[k].m} min · ${esc(A[k].tag)}${other?' · finns redan på '+WEEK[used][0].toLowerCase():''}</span>${A[k].offer&&st.offers&&standard()?'<br><span class="chip o">Bygger på erbjudanden</span>':''}</span><span class="delta${k!==cur&&d<0?' down':''}">${k===cur?'Vald':(d>=0?'+':'−')+krr(Math.abs(d))}</span></button>`}).join('')||'<p class="empty">Ingen rätt passar. Prova ett annat ord.</p>';
 }
 function openSwap(){
  sok_='';filt='';
  openSheet(`<div class="grab"></div><h2 id="sh-t">Byt rätt för ${WEEK[st.day][0].toLowerCase()}dag</h2><p class="small">Siffran visar hur veckans kostnad ändras.</p>
+ ${nej(st.plan[st.day])?'':`<button class="nej" data-nej>${NEJ}<span>Visa aldrig ${esc(A[st.plan[st.day]].t)} igen</span></button>`}
  <label class="sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="rq" type="search" enterkeyhint="search" autocomplete="off" placeholder="Sök bland ${Object.keys(R).length} rätter" aria-label="Sök rätt eller råvara"></label>
- <div class="crave" id="rfilt" role="group" aria-label="Visa bara">${['Snabbt',...WISHES].map(w=>`<button data-f="${w}" aria-pressed="false">${w}</button>`).join('')}</div><div id="rlist">${swapList()}</div>
+ <div class="crave" id="rfilt" role="group" aria-label="Visa bara">${[...(Object.keys(R).some(fav)?['Favoriter']:[]),'Snabbt',...WISHES].map(w=>`<button data-f="${w}" aria-pressed="false">${w}</button>`).join('')}</div><div id="rlist">${swapList()}</div>
  <button class="close" id="sheetclose">Stäng</button>`);
 }
 $('sheet').addEventListener('input',e=>{if(e.target.id==='rq'){sok_=e.target.value;$('rlist').innerHTML=swapList()}});
 $('sheet').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(!f)return;filt=filt===f.dataset.f?'':f.dataset.f;$('rfilt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filt));$('rlist').innerHTML=swapList()});
+/* favorit eller inte igen. En bortvald rätt byts ut direkt om dagen inte har passerat */
+const sparaTy=()=>{try{localStorage.setItem(TYNYCKEL,JSON.stringify(TY))}catch(e){}nyKost();tyVisa()};
+const tyVisa=()=>{const n=f=>Object.keys(RAW).filter(f).length,a=n(fav),b=n(nej);$('tytxt').textContent=a||b?[a?a+(a===1?' favorit':' favoriter'):'',b?b+(b===1?' bortvald':' bortvalda'):''].filter(Boolean).join(' · '):'Tryck på Favorit eller Inte igen i ett recept'};
+function ersatt(d){
+ const g=A[st.plan[d]],lika=(a,b)=>a.h===b.h||a.w.some(w=>w!=='Vegetariskt'&&b.w.includes(w)),andra=st.plan.filter((k,i)=>i!==d),val=varde(STYLES[st.style]?st.style:'fynd',curJ(),()=>andra),antal=f=>andra.filter(f).length;
+ const straff=k=>{const r=R[k],med=p=>antal(x=>A[x].p===p)+(r.p===p?1:0),rod=x=>ROTT.includes(A[x].p);
+  const hart=(med('fisk')<kost.fisk)+(med('veg')<kost.veg)+(rod(k)&&antal(rod)>=kost.rott)+st.wish.filter(w=>![...andra,k].some(x=>A[x].w.includes(w))).length;
+  const mjukt=(med(r.p)>2)+(antal(x=>lika(A[x],r))>0)+lika(g,r)+(r.m>LANG&&(d<5||antal(x=>A[x].m>LANG)>0))+[d-1,d+1].filter(i=>st.plan[i]&&sort_(st.plan[i])===sort_(k)).length;
+  return hart*1e7+mjukt*1e5+val(k)};
+ return Object.keys(R).filter(k=>!st.plan.includes(k)).map(k=>[straff(k),k]).sort((a,b)=>a[0]-b[0])[0]?.[1];
+}
+function tyck(k,v){
+ const fore={ty:{...TY},plan:st.plan.slice(),steps:{...st.steps},wish:st.wish},namn=A[k].t,av=TY[k]===v;
+ if(!av&&v<0&&Object.keys(R).filter(x=>x!==k).length<WEEK.length)return toast('Det behövs minst sju rätter att välja på, så den här kan inte väljas bort.');
+ if(av)delete TY[k];else TY[k]=v;
+ sparaTy();
+ let nytt='';
+ if(!av&&v<0){st.wish=st.wish.filter(w=>WISHES.includes(w));const d=st.plan.indexOf(k);if(d>=FROM){const e=ersatt(d);if(e){st.plan[d]=e;st.steps[d]={};nytt=`${LONG[WEEK[d][0]]||WEEK[d][0]}: ${A[e].t} i stället.`}}}
+ save();drawMeny();refresh();adjText();
+ if(open>=0){if(nytt){scrollTo({top:0});$('rec').querySelector('h2').focus({preventScroll:true})}else $('rec').querySelector(`[data-tyck="${v}"]`).focus({preventScroll:true})}
+ const angra=()=>{TY=fore.ty;st.plan=fore.plan;st.steps=fore.steps;st.wish=fore.wish;sparaTy();save();drawMeny();refresh();adjText()};
+ if(av)toast(v>0?'Inte längre favorit.':'Rätten kan komma på menyn igen.');
+ else if(v>0)toast('Sparad som favorit. Den kommer oftare på menyn.');
+ else toast(`${namn} visas inte igen. ${nytt}`,angra);
+}
+let toastTid;
+function toast(t,angra){
+ clearTimeout(toastTid);const e=$('toast');e.innerHTML=`<span>${esc(t)}</span>${angra?'<button>Ångra</button>':''}`;e.hidden=false;
+ const b=e.querySelector('button');if(b)b.onclick=()=>{clearTimeout(toastTid);e.hidden=true;angra()};
+ toastTid=setTimeout(()=>e.hidden=true,angra?10000:4000);
+}
+function drawTy(){
+ const del=(f,rub,tom,knapp)=>{const l=Object.keys(RAW).filter(f).sort((a,b)=>A[a].t.localeCompare(A[b].t,'sv'));return `<h3>${rub}</h3>${l.map(k=>`<div class="tyrad"><span>${esc(A[k].t)}</span><button data-tybort="${k}" aria-label="${knapp}: ${esc(A[k].t)}">${knapp}</button></div>`).join('')||`<p class="small">${tom}</p>`}`};
+ return `<div class="grab"></div><h2 id="sh-t">Favoriter och bortvalda rätter</h2><p class="small">Gäller alla veckor. Valen sparas bara på din telefon.</p>${del(fav,'Favoriter','Inga än. Tryck på Favorit längst ner i ett recept, så kommer rätten oftare på menyn.','Ta bort')}${del(nej,'Inte igen','Inga än. Tryck på Inte igen längst ner i ett recept, så föreslås rätten aldrig mer.','Visa igen')}<button class="close" id="sheetclose">Stäng</button>`;
+}
+$('tyknapp').addEventListener('click',()=>openSheet(drawTy()));
+$('sheet').addEventListener('click',e=>{
+ if(e.target.closest('[data-nej]')){const k=st.plan[st.day];closeSwap();return tyck(k,-1)}
+ const b=e.target.closest('[data-tybort]');if(!b)return;
+ delete TY[b.dataset.tybort];sparaTy();drawMeny();adjText();const y=$('sheetin').scrollTop;$('sheetin').innerHTML=drawTy();$('sheetin').scrollTop=y;$('sheetclose').focus({preventScroll:true});
+});
+tyVisa();
 function openSheet(html){
- lastFocus=document.activeElement;$('sheetin').innerHTML=html;$('sheetin').scrollTop=0;
+ $('toast').hidden=true;lastFocus=document.activeElement;$('sheetin').innerHTML=html;$('sheetin').scrollTop=0;
  if($('sheet').hidden)history.pushState({sheet:1},'',location.href); /* tillbaka-knappen stänger panelen */
  $('sheet').hidden=false;
 }
@@ -723,7 +794,7 @@ $('offers').checked=st.offers;
 $('v-inst').addEventListener('change',e=>{const t=e.target;if(t.id==='offers')st.offers=t.checked;if(t.dataset.chain)st.mem[t.dataset.chain]=t.checked;
  if(t.dataset.butik){const id=t.dataset.butik;if(t.checked)delete AV[id];else{if(STORES.filter((s,j)=>pa(j)).length<2){t.checked=true;return}AV[id]=1}localStorage.setItem('middagsfynd-av',JSON.stringify(AV));okButik();$('area').textContent=STORES.filter((s,j)=>pa(j)).map(full).join(', ')}
  PX={};BX={};save();refresh();drawMeny()});
-$('resetmenu').addEventListener('click',()=>{Object.assign(st,{plan:standard()?DEF.slice():makePlan('fynd',[]),steps:{},style:'fynd',wish:[]});save();adjText();drawMeny();refresh();show('meny')});
+$('resetmenu').addEventListener('click',()=>{Object.assign(st,{plan:defOk()?DEF.slice():makePlan('fynd',[]),steps:{},style:'fynd',wish:[]});save();adjText();drawMeny();refresh();show('meny')});
 $('resetlist').addEventListener('click',()=>{st.home={};st.got={};st.mode='plan';save();refresh();show('handla')});
 
 function refresh(){handla();if(st.view==='sok')find();$('topcost').textContent=krr(cost(st.plan,curJ(),k=>!st.home[k]))}
