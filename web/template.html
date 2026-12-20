@@ -114,6 +114,8 @@ button:disabled{opacity:.35;cursor:default}
 .opt.sty{grid-template-columns:auto minmax(0,1fr) auto}
 .steg{display:flex;align-items:center;gap:18px;margin-top:10px}.steg button{width:52px;height:52px;border:0;border-radius:50%;background:var(--gt);color:var(--gink);font-size:26px;font-weight:700;line-height:1}.steg b{font-size:18px;min-width:108px;text-align:center}
 .chip.pb{border:0;position:relative}.chip.pb u{text-decoration:none;color:var(--gink)}.chip.pb::after{content:'';position:absolute;inset:-9px 0}
+.dela{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}.dela svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pkort{background:var(--ot);color:var(--oink);border-radius:16px;padding:14px 16px 6px;margin-top:12px}.pkort div{display:flex;gap:12px}.pkort svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.pkort b{display:block;line-height:1.3}.pkort small{display:block;font-size:13px;line-height:1.35}.pkort p{display:flex;gap:20px;margin:2px 0 0 34px}.pkort button{border:0;background:none;font-weight:800;min-height:48px;padding:0}
 .adj.ny{background:var(--ot);color:var(--oink)}
 .kostrad{font-size:14px;color:var(--mut);margin:14px 0 0;line-height:1.45}.kostrad b{color:var(--ink);font-weight:600}
 .val{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-weight:600;min-height:48px;padding:0 8px;flex:none;width:184px}
@@ -123,6 +125,7 @@ button:disabled{opacity:.35;cursor:default}
 <section id="v-meny">
  <div class="wrap"><button class="adj" id="adj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg><span><b>Anpassa veckan</b><small id="adjtxt"></small></span></button>
   <button class="adj ny" id="kostny" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c8 2 14-4 14-14C9 5 3 11 5 19zM5 19c2-5 5-8 9-10"/></svg><span><b>Vad äter ni, och hur många är ni?</b><small>Välj portioner, vegetariskt, glutenfritt, fisk två gånger i veckan och mer</small></span></button>
+  <div class="pkort" id="pkort" hidden><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7zM10 20.500h4"/></svg><span><b>Vill du ha en påminnelse på måndagar?</b><small>Vi säger till när nya veckans meny är klar, en gång i veckan.</small></span></div><p><button data-p="1">Ja, tack</button><button data-p="">Nej, tack</button></p></div>
   <ol class="week" id="week"></ol>
   <article class="rec" id="rec" hidden></article></div>
 </section>
@@ -175,6 +178,7 @@ button:disabled{opacity:.35;cursor:default}
   </div>
   <div class="stores" id="seg" role="group" aria-label="Välj butik"></div>
   <p class="hint" id="hint"></p>
+  <button class="btn dela" id="dela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M6 11H5v9.500h14V11h-1"/></svg><span></span></button>
   <div id="groups"></div>
   <button class="primary" id="go"></button>
  </div>
@@ -238,6 +242,9 @@ button:disabled{opacity:.35;cursor:default}
   <h2>Butiker</h2>
   <p class="hint" style="margin-top:4px">Stäng av butiker du inte handlar i. Då räknas de inte i menyn, inköpslistan eller sökningen.</p>
   <div id="butiker"></div>
+  <div id="pamin" hidden><h2>Påminnelse</h2>
+  <label class="sw"><span>Säg till när nya veckan är klar<small>En avisering på måndag morgon</small></span><input class="tg" type="checkbox" id="pamintg"></label>
+  <div class="info" id="paminfel" hidden>Aviseringar är avstängda för Middagsfynd i telefonen.<button class="btn" id="pamininst" style="background:var(--bg)">Öppna telefonens inställningar</button></div></div>
   <h2>Område</h2>
   <button class="locbar" data-loc><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><span class="loctxt"></span><u>Ändra</u></button>
   <div class="info"><b id="area"></b><div class="det">Platsen används bara i appen och skickas aldrig vidare.</div></div>
@@ -451,7 +458,7 @@ function rec(){
  <div class="actions"><button data-tyck="1" aria-pressed="${fav(key)}">${HJARTA}Favorit</button><button data-tyck="-1" aria-pressed="${nej(key)}">${NEJ}Inte igen</button><button class="swap" id="swapbtn">${SWAP}Byt till en annan rätt</button><button data-go="-1"${prev?'':' disabled'}>‹ ${prev}</button><button data-go="1"${next?'':' disabled'}>${next} ›</button></div>`;
 }
 /* ett recept är en egen sida: tillbaka-knappen leder till veckan */
-function mode(){const on=open>=0;kostVisa();$('rec').hidden=!on;$('week').hidden=$('adj').hidden=on;$('title').hidden=$('weeklbl').hidden=on&&st.view==='meny'}
+function mode(){const on=open>=0;kostVisa();paminVisa();$('rec').hidden=!on;$('week').hidden=$('adj').hidden=on;$('title').hidden=$('weeklbl').hidden=on&&st.view==='meny'}
 function drawMeny(){week();rec()}
 function openDay(d,push){if(open<0)listY=scrollY;open=st.day=d;save();history[push?'pushState':'replaceState']({rec:d},'','#meny');rec();mode();scrollTo({top:0});$('rec').querySelector('h2').focus({preventScroll:true})}
 function closeDay(){const d=open;open=-1;week();mode();scrollTo({top:listY});$('week').querySelector(`[data-o="${d}"]`)?.focus({preventScroll:true})}
@@ -689,6 +696,7 @@ function handla(){
   $('groups').innerHTML=(buyKeys.length?'':`<p class="empty">Du har allt hemma. Inget att köpa!</p>`)+grouped(todo,k=>row(k,'',false,''))+(dn.length?`<div class="grp"><div class="gh"><h3>I vagnen (${dn.length})</h3><button id="undo">Avmarkera</button></div><ul class="list">${dn.map(k=>row(k,'got',true,'✓')).join('')}</ul></div>`:'');
   $('go').hidden=true;
  }
+ $('dela').hidden=got>=buyKeys.length;
  $('navcnt').textContent=st.mode==='shop'&&buyKeys.length-got>0?`Handla (${buyKeys.length-got})`:'Handla';
 }
 $('seg').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;VILL='';st.store=b.dataset.st;save();refresh()});
@@ -698,6 +706,48 @@ $('groups').addEventListener('click',e=>{
  if(e.target.closest('#undo')){st.got={};save();handla();return}
  const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
  const m=st.mode==='plan'?st.home:st.got;if(m[k])delete m[k];else m[k]=1;save();refresh();
+});
+
+/* telefonen: finns bara i Android-appen från version 1.0.3 */
+const APP=window.MiddagsfyndApp,be=o=>APP.postMessage(JSON.stringify(o));
+/* dela listan: det som är kvar att köpa, i samma ordning som i appen */
+function listText(){
+ const n=needs(st.plan),kvar=Object.keys(n).filter(k=>!st.home[k]&&!st.got[k]),cats=[...new Set([...CATS,...kvar.map(k=>ITEMS[k].c)])],j=curJ();
+ if(!kvar.length)return '';
+ return `Inköpslista, ${META.label.charAt(0).toLowerCase()+META.label.slice(1)}\n`+(j>=0?`Butik: ${full(STORES[j])}\n`:'')+cats.map(c=>{const l=kvar.filter(k=>ITEMS[k].c===c);return l.length?`\n${c.toUpperCase()}\n`+l.map(k=>{const i=col(k);return `• ${ITEMS[k].n}${n[k]>1?' × '+n[k]:''} (${T(k,i)[0]}${j<0||!has(k,j)?', '+full(src(k,i)):''})`}).join('\n')+'\n':''}).join('')+`\nUngefär ${krr(kvar.reduce((a,k)=>a+n[k]*pp(k,col(k)),0))}. Från appen Middagsfynd.`;
+}
+const KAN=!!(APP||navigator.share);
+$('dela').querySelector('span').textContent=KAN?'Skicka listan till någon':'Kopiera listan';
+async function kopiera(t){
+ try{await navigator.clipboard.writeText(t);return true}catch(e){}
+ const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+$('dela').addEventListener('click',async()=>{
+ const t=listText();
+ if(APP)return be({gor:'dela',text:t});
+ if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}
+ toast(await kopiera(t)?'Listan är kopierad. Klistra in den i ett meddelande.':'Det gick inte att kopiera listan.');
+});
+/* påminnelsen: telefonen håller reda på om den är på. Frågan ställs tidigast andra dagen man använder appen */
+const PKEY='middagsfynd-pamin';let pam=null;
+function paminVisa(){
+ const p=load(PKEY,{}),pa=!!(pam&&pam.pa&&pam.far);
+ $('pamin').hidden=!pam;$('pamintg').checked=pa;$('paminfel').hidden=!(pam&&pam.pa&&!pam.far);
+ $('pkort').hidden=!pam||pam.pa||p.nej||!p.dag||p.dag===today||open>=0||!$('kostny').hidden;
+}
+const paminSpara=o=>{try{localStorage.setItem(PKEY,JSON.stringify({...load(PKEY,{}),...o}))}catch(e){}};
+if(APP){
+ if(!load(PKEY,{}).dag)paminSpara({dag:today});
+ APP.onmessage=e=>{try{pam=JSON.parse(e.data)}catch(x){return}
+  paminVisa();if(pam.svar&&pam.pa)toast(pam.far?'Klart! Vi säger till på måndagar.':'Telefonen tillåter inte aviseringar från Middagsfynd. Ändra det under Inställningar.')};
+ $('pkort').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p)be({gor:'paminn',pa:true});paminSpara({nej:1});paminVisa()});
+ $('pamintg').addEventListener('change',e=>{paminSpara({nej:1});be({gor:'paminn',pa:e.target.checked})});
+ $('pamininst').addEventListener('click',()=>be({gor:'installningar'}));
+}
+/* appen kan ligga öppen i bakgrunden i flera dagar: ladda om när en ny vecka är publicerad */
+let kollad=Date.now();
+document.addEventListener('visibilitychange',async()=>{
+ if(document.hidden||Date.now()-kollad<36e5)return;
+ try{const r=await fetch(SAJT+'vecka.json',{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).vecka;kollad=Date.now();if(v>WEEK[0][1]&&location.origin===new URL(META.site).origin)location.reload()}catch(e){}
 });
 
 /* välj plats */
@@ -802,7 +852,7 @@ function title(){$('title').textContent=st.view==='meny'?'Veckans middagar':st.v
 
 /* nav */
 const VIEWS=['meny','handla','sok','inst'];
-function show(v){open=-1;st.view=v;mode();save();for(const s of VIEWS)$('v-'+s).hidden=s!==v;if(v==='sok'){find();loadDB()}document.querySelectorAll('.bn button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));title();history.replaceState(null,'','#'+v);scrollTo({top:0})}
+function show(v){open=-1;st.view=v;mode();save();for(const s of VIEWS)$('v-'+s).hidden=s!==v;if(v==='sok'){find();loadDB()}if(APP)be({gor:'status'});document.querySelectorAll('.bn button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));title();history.replaceState(null,'','#'+v);scrollTo({top:0})}
 document.querySelector('.bn').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;if(open>=0&&b.dataset.v==='meny')history.back();else show(b.dataset.v)});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==st.view)show(h)});
 const BN=(META.brand&&META.brand.name)||'Middagsfynd';$('brandname').textContent=BN;$('brandfoot').textContent=BN;$('tagline').textContent=(META.brand&&META.brand.tagline)||'';document.title=BN;

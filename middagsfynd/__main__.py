@@ -158,6 +158,8 @@ def main(argv=None):
         json.dump({"monday": monday.isoformat(), "plan": plan,
                    "prices": {s: {k: p.asdict() for k, p in v.items()} for s, v in prices.items()}},
                   f, ensure_ascii=False, indent=1)
+    with open(os.path.join(out, "vecka.json"), "w", encoding="utf-8") as f:  # appen läser den för att se om en ny vecka finns
+        json.dump({"vecka": monday.isoformat()}, f)
 
     if cats:
         members = {s.chain: s.member_program for s in stores}

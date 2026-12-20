@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Middagsfynd</string>
+    <string name="share_title">Dela inköpslistan</string>
+    <string name="note_channel">Ny vecka</string>
+    <string name="note_channel_info">Säger till på måndagen när nya veckans meny är klar</string>
+    <string name="note_title">Nya veckans meny är klar</string>
+    <string name="note_text">Sju nya middagar efter veckans priser. Kika in och se vad det blir.</string>
 </resources>

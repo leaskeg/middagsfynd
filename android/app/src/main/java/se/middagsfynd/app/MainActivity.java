@@ -27,6 +27,9 @@ import android.window.OnBackInvokedDispatcher;
 
 import androidx.webkit.WebViewAssetLoader;
 
+import java.util.HashSet;
+import java.util.Set;
+
 /**
  * Middagsfynd – visar webbappen i en WebView.
  *
@@ -41,6 +44,7 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private UpdatePrompt updates;
+    private PageBridge bridge;
     private WebViewAssetLoader assets;
     private boolean usingFallback = false;
     private boolean clearHistoryOnce = false;
@@ -107,7 +111,7 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView view, String url) {
                 // Annars leder tillbaka-knappen till felsidan. Bara en gång: onPageFinished anropas även
                 // vid history.pushState, som webbappen använder för att tillbaka ska stänga listor.
-                if (clearHistoryOnce && url.startsWith(LOCAL_URL)) {
+                if (clearHistoryOnce && url.startsWith(usingFallback ? LOCAL_URL : BuildConfig.SITE_URL)) {
                     clearHistoryOnce = false;
                     view.clearHistory();
                 }
@@ -131,6 +135,12 @@ public class MainActivity extends Activity {
             }
         });
 
+        Set<String> origins = new HashSet<>();
+        origins.add("https://appassets.androidplatform.net");
+        if (!BuildConfig.SITE_URL.isEmpty()) origins.add("https://" + Uri.parse(BuildConfig.SITE_URL).getHost());
+        bridge = new PageBridge(this);
+        bridge.attach(web, origins);
+
         // Android 13+ (och alltid från Android 16): tillbaka-knappen går bakåt i appen först.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
@@ -145,14 +155,31 @@ public class MainActivity extends Activity {
         if (savedInstanceState != null) {
             web.restoreState(savedInstanceState);
         } else {
-            String site = BuildConfig.SITE_URL;
-            if (site == null || site.isEmpty()) {
-                usingFallback = true;
-                web.loadUrl(LOCAL_URL);
-            } else {
-                web.loadUrl(site);
-            }
+            loadMenu();
         }
+    }
+
+    private void loadMenu() {
+        String site = BuildConfig.SITE_URL;
+        usingFallback = site == null || site.isEmpty();
+        web.loadUrl(usingFallback ? LOCAL_URL : site);
+    }
+
+    /** Tryck på aviseringen när appen redan är igång: hämta den nya veckan. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (intent.getBooleanExtra(WeekReminder.EXTRA_OPEN, false)) {
+            clearHistoryOnce = true;
+            loadMenu();
+        }
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        WeekReminder.opened(this);
+        bridge.tell(false); // aviseringar kan ha slagits på eller av i telefonens inställningar
     }
 
     @Override
@@ -163,6 +190,7 @@ public class MainActivity extends Activity {
             geoCallback.invoke(geoOrigin, ok, false);
             geoCallback = null;
         }
+        if (requestCode == PageBridge.ASK_NOTIFY) bridge.tell(true);
     }
 
     private void showFallback(WebView view) {
