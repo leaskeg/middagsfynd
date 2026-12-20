@@ -10,12 +10,13 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from middagsfynd import catalog  # noqa: E402
-from middagsfynd.__main__ import cached_catalogs, fetched_today, main, next_monday  # noqa: E402
+from middagsfynd.__main__ import cached_catalogs, fetched_today, main, next_monday, write_ica  # noqa: E402
 from middagsfynd.stores.katalog import match, share_names  # noqa: E402
 from middagsfynd.planner import plan_week  # noqa: E402
 from middagsfynd.models import Price  # noqa: E402
 from middagsfynd.render import cravings, info_lines  # noqa: E402
-from middagsfynd.stores.ica import IcaAdapter, match_offer, parse_offers  # noqa: E402
+from middagsfynd.stores.erbjudanden import load_rules, menu_prices  # noqa: E402
+from middagsfynd.stores.ica import IcaAdapter, ica_row, parse_offers  # noqa: E402
 from middagsfynd.stores.willys import price_product  # noqa: E402
 from middagsfynd.models import StoreRef  # noqa: E402
 from datetime import date, datetime, timezone  # noqa: E402
@@ -90,13 +91,38 @@ def test_ica_parse():
     assert "Leksaker" not in offers  # "köp 4 betala för 3" stöds inte än
 
 
-def test_ica_match_respects_exclude_and_kg():
-    offers = parse_offers(ica_html(ICA_OFFERS))
-    m = match_offer(offers, [{"words": ["fläskfärs"], "count": 1, "kg": None}], ["kycklingfärs"])
-    assert m["price"] == 49.9
-    b = match_offer(offers, [{"words": ["brysselkål"], "count": 1, "kg": 0.5}], [])
-    assert b["price"] == 7.5
-    assert match_offer(offers, [{"words": ["färs"], "count": 1, "kg": None}], ["kycklingfärs", "fläskfärs"]) is None
+RULES = load_rules(os.path.join(ROOT, "data"))
+
+
+def matched(name, detail="", kg=0, price=20, regular=30, start="2026-12-21", **more):
+    return menu_prices([[name, detail, kg, regular, price, None, "2026-12-27", None, more.get("starts")]], RULES, start, "2026-12-27")
+
+
+def test_offers_are_only_matched_to_the_right_product():
+    for name, detail, item in (("Ekologiska morötter i påse", "ICA, 1 kg", "morot"), ("Fryst torskfilé i bitar", "Royal Greenland, 375 g", "torsk"),
+                               ("Laktosfri Vispgrädde 36%", "Arla, 5 dl", "gradde"), ("Skåneägg", "Stjärnägg, 15 st", "agg"), ("Strömmingsfilé", "400 g", "sill"),
+                               ("Tofu naturell", "ICA, 400 g", "tofu"), ("Chorizo", "ICA, 300 g", "chorizo"), ("Citroner", "160-200 g", "citron")):
+        assert list(matched(name, detail)) == [item], name
+    for name, detail in (("Överraskningsägg", "Kinder, 12 st"), ("Citronmuffins", "Hägges, 200 g"), ("Prinskorv vegansk", "Peas of Heaven, 250 g"),
+                         ("Paprika", "Pringles, 165 g"), ("Potatiskroketter", "ICA, 600 g"), ("Surströmmingsfilé", "300 g"), ("Veg Mild Chorizo", "300 g"),
+                         ("Kebabpaj", "Felix, 210 g"), ("Kolsyrat vatten citron", "330 ml"), ("Majskakor", "130 g")):
+        assert matched(name, detail) == {}, name
+
+
+def test_offers_count_the_packs_the_recipe_needs():
+    assert matched("Prinskorv", "Scan, 300 g", price=25, regular=30)["prins"][:3] == ["3 × Prinskorv, Scan, 300 g", 90, 75]
+    assert matched("Prinskorv", "Matriket, 900 g")["prins"][1:3] == [30, 20]
+    assert matched("Gul lök", "", kg=1, price=7, regular=11)["lok"][1:3] == [11, 7]
+    assert matched("Fläskkarré", "Ca 1 kg", kg=1, price=70, regular=90)["karre"][1:3] == [90, 70]  # hela biten
+    assert matched("Kassler", "", kg=1, price=70, regular=90)["kassler"][1:3] == [45, 35]
+    assert matched("Prinskorv", "Scan") == {}  # okänd storlek: hellre ingen träff
+    assert matched("Jasminris", "Regal Thai, 5 kg") == {}
+
+
+def test_offers_outside_the_week_or_too_good_to_be_true_are_left_out():
+    assert matched("Gurka", "ICA, st", start="2026-12-28") == {}
+    assert matched("Gurka", "ICA, st", starts="2027-01-04") == {}
+    assert matched("Ansjovis", "Abba, 125 g", price=1) == {}
 
 
 def test_ica_adapter_overlays_offers_on_base_prices():
@@ -194,15 +220,39 @@ def test_same_product_is_found_under_the_other_chains_name():
     assert match([c], rule).label.startswith("Ekologisk Tofu")
 
 
-def test_ica_rules_skip_lookalikes():
-    with open(os.path.join(ROOT, "data", "ica_offer_matching.json"), encoding="utf-8") as f:
-        rules = json.load(f)
-    offer = lambda name: [{"name": name, "brand": "", "pack": "", "per_kg": False, "unit_price": 20, "regular": 30, "stammis": False,  # noqa: E731
-                           "until": None, "qty": 1, "info": ""}]
-    for item, wrong, right in (("tofu", "Vegansk korv, tofu", "Tofu naturell"), ("sill", "Surströmmingsfilé", "Strömmingsfilé"),
-                               ("chorizo", "Veg Mild Chorizo", "Chorizo")):
-        assert match_offer(offer(wrong), rules["items"][item], rules["exclude"]) is None
-        assert match_offer(offer(right), rules["items"][item], rules["exclude"])
+LIDL = {"productId": 7, "title": "Ost- & broccolipaj", "regions": [1, 2, 3, 4, 5, 6, 7], "brand": {"name": "CHEF SELECT"},
+        "storeStartDate": 1797807600, "storeEndDate": 1798412399,  # 21/12-27/12
+        "keyfacts": {"wonCategoryPrimary": "Världar i nöd/Mat och nära mat/Djupfryst mat", "description": "<ul><li>Olika sorter</li></ul>"},
+        "regionsPrices": {"1": {"currentPrice": {"price": 55, "discount": {"discountText": "3 för:", "deletedPrice": 70.68},
+                                                 "basePrice": {"text": "83,33 kr/kg"}, "packaging": {"text": "220 g"}, "endDate": "2026-12-27T22:59:59Z"}}}}
+
+
+def test_lidl_offers():
+    day = date(2026, 12, 20)
+    p = catalog.parse_lidl(LIDL, day)
+    assert (p["ord"], p["off"], p["mem"], p["until"], p["cond"]) == (23.56, 18.33, None, "2026-12-27", "3 för 55 kr, från 21/12")
+    assert p["line2"] == "Chef Select, 220 g" and p["cmpu"] == "kg"
+    assert catalog.parse_lidl(LIDL, date(2026, 12, 21))["cond"] == "3 för 55 kr"
+    assert catalog.parse_lidl(LIDL, date(2026, 12, 28)) is None  # har gått ut
+    plus = {**LIDL, "regionsPrices": {"1": {"currentLidlPlusPrice": {"price": {"price": 7.9, "oldPrice": 12.9, "basePrice": {"text": "/kg"},
+                                                                              "endDate": "2026-12-27T22:59:59Z"}}}}}
+    p = catalog.parse_lidl(plus, date(2026, 12, 21))
+    assert (p["kg"], p["ord"], p["off"], p["mem"]) == (True, 12.9, None, 7.9)
+    beer = {**LIDL, "keyfacts": {"wonCategoryPrimary": "Världar i nöd/Mat och nära mat/Vin, öl & sprit/Öl"}}
+    assert catalog.parse_lidl(beer, day) is None
+    html = f'<div data-grid-data="{__import__("html").escape(json.dumps(LIDL))}"></div>'
+    assert catalog.lidl_rows(html) == [LIDL]
+
+
+def test_small_ica_stores_are_marked_and_old_ones_dropped(tmp_path, monkeypatch):
+    monkeypatch.setattr(catalog.requests.Session, "get", lambda *a, **k: (_ for _ in ()).throw(catalog.requests.ConnectionError("nere")))
+    row = lambda until: ["Gurka", "ICA, st", 0, 15, 10, None, until, None]  # noqa: E731
+    for sid, fmt, until in (("1", "maxi", "2999-01-01"), ("2", "nara", "2999-01-01"), ("3", "nara", "2020-01-01")):
+        (tmp_path / f"{sid}.json").write_text(json.dumps({"n": sid, "lat": 1, "lon": 2, "t": "", "f": fmt, "v": [row(until)]}), encoding="utf-8")
+    index = catalog.fetch_ica(str(tmp_path), ["maxi"], lambda *a: None)
+    assert [(r[0], r[5]) for r in index] == [("1", 0), ("2", 1)]
+    write_ica(str(tmp_path), str(tmp_path / "ut"), index, RULES, ("2026-12-21", "2026-12-27"))
+    assert json.loads((tmp_path / "ut" / "2.json").read_text(encoding="utf-8"))["m"]["gurka"][1:3] == [15, 10]
 
 
 def test_old_catalog_drops_expired_offers(tmp_path):
@@ -214,7 +264,7 @@ def test_old_catalog_drops_expired_offers(tmp_path):
 
 
 def test_ica_search_rows():
-    rows = {r[0]: r for r in map(catalog.ica_row, parse_offers(ica_html(ICA_OFFERS)))}
+    rows = {r[0]: r for r in map(ica_row, parse_offers(ica_html(ICA_OFFERS)))}
     assert rows["Bregott"][3:] == [48.9, None, 35.0, "2026-12-27", "2 för 70 kr"]
     assert rows["Brysselkål"][2] == 1 and rows["Fläskfärs"][4] == 49.9
 

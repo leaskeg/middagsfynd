@@ -5,7 +5,15 @@ on:
     # Varje måndag 04:15 UTC (05:15 svensk vintertid, 06:15 sommartid) när veckans erbjudanden har startat.
     # Vill du hellre köra söndag kväll: "15 18 * * 0"
     - cron: "15 4 * * 1"
-  workflow_dispatch: {}
+    # En andra körning samma morgon läser även ICA Supermarket och Nära (drygt 1 000 butiker, cirka två timmar).
+    # Den körs för sig så att veckans meny inte behöver vänta på dem.
+    - cron: "20 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      small_ica:
+        description: Läs även ICA Supermarket och Nära (cirka två timmar)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -33,7 +41,7 @@ jobs:
           key: sortiment-${{ github.run_id }}
           restore-keys: sortiment-
       - name: Bygg appen
-        run: python -m middagsfynd --out site
+        run: python -m middagsfynd --out site ${{ (github.event.schedule == '20 5 * * 1' || inputs.small_ica) && '--small-ica' || '' }}
       - name: Spara uppdaterade baspriser
         run: |
           git config user.name "middagsfynd-bot"

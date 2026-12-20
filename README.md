@@ -51,7 +51,8 @@ Willys och ICA släpper nya erbjudanden på måndagar. Kör hellre måndag morgo
 | Willys | Live från willys.se | Live | Willys Plus, live |
 | Hemköp | Live, ur sortimentet till Sök | Live | Klubb Hemköp, live |
 | City Gross | Live, ur sortimentet till Sök | Live | City Gross Prio, live |
-| ICA | `data/baspriser.json` | Live från ica.se/erbjudanden | ICA Stammis, live |
+| Lidl | Bara för varor på erbjudande | Live från lidl.se | Lidl Plus, live |
+| ICA | `data/baspriser.json` (Maxi i Södertälje) | Live från ica.se/erbjudanden, alla butiker | ICA Stammis, live |
 
 ICA:s e-handel har en "är du människa"-kontroll och går inte att läsa automatiskt (och ska inte
 kringgås). Därför kommer ICA:s ordinarie priser från `data/baspriser.json`. Erbjudandena läses
@@ -59,7 +60,7 @@ varje vecka från ICA:s öppna erbjudandesidor. Willys ordinarie priser sparas a
 baspriserna efter varje körning, så de hålls färska.
 
 **Fliken Sök** läser hela matsortimentet från Willys, Hemköp och City Gross (`middagsfynd/catalog.py`) och skriver
-`site/sok.json`. För ICA läses veckans erbjudanden per butik (Maxi och Kvantum) till `site/ica/`. Pauserna i sajternas robots.txt följs, så det tar ungefär 20 minuter. Willys vill bara ha besök
+`site/sok.json`. För ICA läses veckans erbjudanden per butik till `site/ica/`: Maxi och Kvantum i den första körningen, Supermarket och Nära i den andra (`--small-ica`). Appen hämtar själv de närmaste ICA-butikerna och räknar in dem i menyn. Lidl har samma erbjudanden i hela landet. Pauserna i sajternas robots.txt följs, så det tar ungefär 20 minuter. Willys vill bara ha besök
 04:00–08:45 UTC; körs bygget en annan tid återanvänds senaste priserna. `--no-search` hoppar över steget.
 Butikernas lägen finns i `data/butiker.json`. Användarens plats stannar i telefonen.
 
@@ -78,7 +79,7 @@ data/items.json             varor (en "förpackning" per vara)
 data/recipes.json           receptbanken, med hur mycket av varje vara som går åt
 data/kost.json              vad varorna innehåller, byten för olika koster och vad man bör läsa på förpackningen
 data/willys_products.json   vilka Willys-produkter som räknas som varje vara
-data/ica_offer_matching.json  hur ICA-erbjudanden matchas mot varor
+data/erbjudanden.json       hur ICA:s och Lidls erbjudanden känns igen som varor, och hur mycket som behövs
 middagsfynd/stores/            en adapter per butikskedja
 middagsfynd/sources/           extra rabattkällor (tom, redo att fyllas)
 middagsfynd/location.py        ort / koordinater / hitta butiker i närheten
@@ -93,7 +94,7 @@ web/template.html, logo.svg appen och varumärket
 (sluggen är adressen på butikens erbjudandesida på ica.se). Lägg också in dess baspriser i
 `data/baspriser.json`, annars används inga ICA-priser för den butiken.
 
-**Ny kedja (Coop, Lidl, Hemköp …):** skapa `middagsfynd/stores/coop.py`:
+**Ny kedja (t.ex. Coop):** skapa `middagsfynd/stores/coop.py`:
 ```python
 from .base import StoreAdapter, register
 
@@ -122,7 +123,7 @@ automatiskt den nya butiken, dess medlemsreglage och priser.
 
 **Fler recept:** lägg till i `data/recipes.json`. `need` anger hur stor del av en förpackning
 receptet använder (0.5 = halva paketet). Nya varor läggs in i `items.json`, `willys_products.json`,
-`ica_offer_matching.json`, `baspriser.json` och `snapshot.json`, och får sitt innehåll i `kost.json`.
+`erbjudanden.json`, `baspriser.json` och `snapshot.json`, och får sitt innehåll i `kost.json`.
 Mängder, tider och temperaturer ska vara kontrollerade mot flera publicerade recept, gärna från olika
 sajter. Texten skriver vi alltid själva, med en egen liten twist i `tip`. Kopiera aldrig någon annans text.
 

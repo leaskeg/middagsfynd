@@ -2,7 +2,7 @@
 
 Willys, Hemköp och City Gross hör alla till Axfood och använder samma varukoder, så
 samma vara slås ihop till en rad med pris per kedja. Priserna är kedjornas webbpriser
-och kan skilja sig från en enskild butik.
+och kan skilja sig från en enskild butik. Lidl visar bara veckans erbjudanden på sin sajt.
 
 Hänsyn till sajterna: en sida i taget, pauserna i robots.txt följs och Willys läses bara
 under tiderna de ber om (Visit-time 04:00–08:45 UTC). Misslyckas en kedja utelämnas den,
@@ -10,9 +10,11 @@ och appen visar vilka kedjor som är med.
 """
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
+import string
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
@@ -42,7 +44,13 @@ CHAINS = {
     "willys": {"name": "Willys", "base": "https://www.willys.se", "pause": 10, "hours": ((4, 0), (8, 45))},
     "hemkop": {"name": "Hemköp", "base": "https://www.hemkop.se", "pause": 10, "hours": None},
     "citygross": {"name": "City Gross", "base": "https://www.citygross.se", "pause": 2, "hours": None},
+    "lidl": {"name": "Lidl", "base": "https://www.lidl.se", "pause": 2, "hours": None, "min": 60},
 }
+LIDL_CATEGORIES = ["broed-bakverk/h10096086", "djupfryst-mat-djupfryst-mat/h10071049", "drycker/h10071022",
+                   "faerdigraetter/h10071020", "fisk-skaldjur/h10071050", "flingor-sylt-honung-bredbara-palaegg/h10096153",
+                   "foder-foer-saellskapsdjur/h10071025", "frukt-groensaker/h10071012", "godis-snacks/h10096205",
+                   "haelsa-skoenhet/h10096275", "hushall/h10096287", "kaffe-te-och-kakao/h10071683", "koett-fagel/h10095752",
+                   "mejeri-ost-aegg/h10095761", "oljor-saser-och-kryddor/h10096110", "skafferi/h10096095"]
 
 
 def open_now(chain: str, now: datetime | None = None) -> bool:
@@ -125,11 +133,68 @@ def parse_citygross(r: dict) -> dict | None:
     return p
 
 
+def _lidl_day(ts) -> date | None:
+    return datetime.fromtimestamp(ts, STHLM).date() if ts else None
+
+
+def parse_lidl(r: dict, today: date | None = None) -> dict | None:
+    """En vara ur Lidls erbjudandesidor. Priserna är desamma i hela landet.
+
+    'från' i villkoret betyder att erbjudandet börjar senare i veckan. Saknas ordinarie pris är ord None."""
+    today = today or date.today()
+    per = next(iter((r.get("regionsPrices") or {}).values()), {})
+    if not r.get("productId") or len(r.get("regions") or []) < 7:
+        return None
+    keyfacts = r.get("keyfacts") or {}
+    p = {"code": f"lidl-{r['productId']}", "name": (r.get("title") or "").strip(), "line2": "", "cat": "", "kg": False, "ord": None,
+         "off": None, "mem": None, "until": None, "cond": None, "cmp": None, "cmpu": ""}
+    path = (keyfacts.get("wonCategoryPrimary") or "").split("/")
+    p["cat"] = " ".join(path[2:]).lower()
+    if any(w in p["cat"] for w in ("vin, öl", "tobak")):
+        return None
+    for field, offer in (("off", per.get("currentPrice")), ("mem", (per.get("currentLidlPlusPrice") or {}).get("price"))):
+        if not offer or not offer.get("price"):
+            continue
+        end = _lidl_day(r.get("storeEndDate")) or date.fromisoformat(_day(offer.get("endDate")) or "2000-01-01")
+        start = _lidl_day(r.get("storeStartDate"))
+        if end < today:
+            continue
+        discount = offer.get("discount") or {}
+        qty = int(m.group(1)) if (m := re.match(r"(\d+) för", discount.get("discountText") or "")) else 1
+        price, old = offer["price"] / qty, (offer.get("oldPrice") or discount.get("deletedPrice") or 0) / qty
+        unit, pack = (offer.get("basePrice") or {}).get("text") or "", (offer.get("packaging") or {}).get("text") or ""
+        p["kg"] = unit.startswith("/kg")
+        if p["kg"]:
+            pack = unit[3:].strip(" ()").replace("Ca", "ca")
+        elif m := re.match(r"([\d ]+,\d\d) kr/(kg|l|st)$", unit.replace("\xa0", " ")):
+            p["cmp"], p["cmpu"] = round(_num(m.group(1)) * (old / price if old > price else 1), 2), m.group(2)
+        brand = ((r.get("brand") or {}).get("name") or "").strip()
+        p["line2"] = ", ".join(x for x in (string.capwords(brand) if brand.isupper() else brand, pack) if x)
+        p["ord"] = round(old, 2) if old > price else p["ord"]
+        text = html.unescape(re.sub(r"<[^>]+>", "\n", html.unescape(keyfacts.get("description") or ""))).replace("\xa0", " ")
+        extra = re.search(r"Gäller vid köp[^\n]*", text)
+        cond = [f"{qty} för {offer['price']:g} kr".replace(".", ",")] if qty > 1 else []
+        cond += [extra.group(0).strip()] if extra else []
+        cond += [f"från {start.day}/{start.month}"] if start and start > today else []
+        if (end - today).days > 90 and field == "off" and not cond and old <= price:  # inget slutdatum: vanligt pris
+            p["ord"] = round(price, 2)
+            return p
+        p.update({field: round(price, 2), "until": end.isoformat(), "cond": ", ".join(cond) or None,
+                  "from": start.isoformat() if start else None})
+    return p if p["off"] is not None or p["mem"] is not None else None
+
+
+def lidl_rows(page: str) -> list[dict]:
+    return [json.loads(html.unescape(m)) for m in re.findall(r'data-grid-data="([^"]+)"', page)]
+
+
 def _fetch(chain: str, log) -> list[dict]:
     c, out, n = CHAINS[chain], {}, 0
     s = requests.Session()
     s.headers.update(HEADERS)
-    for cat in (CG_CATEGORIES if chain == "citygross" else AXFOOD_CATEGORIES):
+    if chain == "lidl":
+        s.headers["Accept"] = "text/html"
+    for cat in {"citygross": CG_CATEGORIES, "lidl": LIDL_CATEGORIES}.get(chain, AXFOOD_CATEGORIES):
         page, pages = 0, 1
         while page < pages:
             if not open_now(chain):
@@ -137,7 +202,14 @@ def _fetch(chain: str, log) -> list[dict]:
             if n:
                 time.sleep(c["pause"])
             n += 1
-            if chain == "citygross":
+            if chain == "lidl":
+                r = s.get(f"{c['base']}/h/{cat}", timeout=40)
+                if r.status_code == 404:
+                    break
+                r.raise_for_status()
+                r.encoding = "utf-8"
+                pages, rows, parse = 1, lidl_rows(r.text), parse_lidl
+            elif chain == "citygross":
                 url = f"{c['base']}/api/v1/Loop54/category/{cat}/products"
                 r = s.get(url, params={"skip": page * PAGE, "take": PAGE}, timeout=40)
                 r.raise_for_status()
@@ -156,7 +228,7 @@ def _fetch(chain: str, log) -> list[dict]:
                     out.setdefault(p["code"], p)
             page += 1
     log(f"  Sök: {c['name']} {len(out)} varor ({n} sidor)")
-    if len(out) < 500:
+    if len(out) < c.get("min", 500):
         raise RuntimeError(f"orimligt få varor ({len(out)})")
     return list(out.values())
 
@@ -192,6 +264,31 @@ def fetch_stores(chain: str) -> list[list]:
             for s in rows if (s.get("geoPoint") or {}).get("latitude")]
 
 
+def fetch_lidl_stores(known: dict, log=print) -> dict:
+    """{adress på lidl.se: [namn, lat, lon, ort]}. Bara nya butikers sidor läses."""
+    s = requests.Session()
+    s.headers.update({**HEADERS, "Accept": "text/html"})
+    r = s.get(CHAINS["lidl"]["base"] + "/s/sv-SE/butiker/sitemap.xml", timeout=40)
+    r.raise_for_status()
+    out = {}
+    for path in re.findall(r"<loc>https://www\.lidl\.se(/s/sv-SE/butiker/[^/<]+/[^/<]+/)</loc>", r.text):
+        if path in known:
+            out[path] = known[path]
+            continue
+        time.sleep(CHAINS["lidl"]["pause"])
+        page = s.get(CHAINS["lidl"]["base"] + path, timeout=40)
+        if not page.ok:
+            continue
+        page.encoding = "utf-8"  # sidan säger inte själv vilken teckenkodning den har
+        geo = re.search(r'"latitude":([\d.]+),"longitude":([\d.]+)', page.text)
+        town, street = (re.search(rf'"{k}":"([^"]+)"', page.text) for k in ("addressLocality", "streetAddress"))
+        if geo and town and street:
+            t, g = (html.unescape(x.group(1)).strip() for x in (town, street))
+            t = t.title() if t.isupper() else t
+            out[path] = [f"Lidl {t} {re.sub(r' *\d.*$', '', g)}".strip(), round(float(geo.group(1)), 4), round(float(geo.group(2)), 4), t]
+    return out
+
+
 def update_stores(path: str, chains: list[str], log=print) -> dict:
     """Uppdaterar data/butiker.json. En kedja som inte svarar behåller sin senaste lista."""
     data = {}
@@ -202,6 +299,11 @@ def update_stores(path: str, chains: list[str], log=print) -> dict:
         if not open_now(chain):
             continue
         try:
+            if chain == "lidl":
+                pages = fetch_lidl_stores((data.get("lidl") or {}).get("pages") or {}, log)
+                if len(pages) >= 100:
+                    data[chain] = {"source": CHAINS[chain]["base"], "stores": sorted(pages.values()), "pages": pages}
+                continue
             rows = fetch_stores(chain)
             if len(rows) >= 10:
                 data[chain] = {"source": CHAINS[chain]["base"], "stores": sorted(rows)}
@@ -213,21 +315,14 @@ def update_stores(path: str, chains: list[str], log=print) -> dict:
 
 
 ICA_PAUSE = 5
-
-
-def ica_row(o: dict) -> list:
-    """[namn, detalj, per kg, ordinarie, erbjudande, stammispris, t.o.m., villkor]"""
-    price, cond = o["unit_price"], o["info"] if o["qty"] > 1 else None
-    regular = o["regular"] if o["regular"] and o["regular"] > price else None
-    return [o["name"], ", ".join(x for x in (o["brand"], o["pack"]) if x), int(o["per_kg"]), regular,
-            None if o["stammis"] else price, price if o["stammis"] else None, o["until"], cond]
+ICA_SMALL = ("supermarket", "nara")
 
 
 def fetch_ica(folder: str, formats: list[str], log=print) -> list[list]:
-    """Veckans erbjudanden för varje ICA-butik, en fil per butik. Returnerar [[id, namn, lat, lon, ort], …].
+    """Veckans erbjudanden för varje ICA-butik, en fil per butik. Returnerar [[id, namn, lat, lon, ort, liten butik], …].
 
     Svarar ICA inte behålls förra filen; appen döljer själv erbjudanden som gått ut."""
-    from .stores.ica import parse_offers  # här för att undvika cirkelimport
+    from .stores.ica import ica_row, parse_offers  # här för att undvika cirkelimport
     os.makedirs(folder, exist_ok=True)
     s = requests.Session()
     s.headers.update(HEADERS)
@@ -238,10 +333,10 @@ def fetch_ica(folder: str, formats: list[str], log=print) -> list[list]:
         r.raise_for_status()
         for fmt, slug, sid in re.findall(r"https://www\.ica\.se/butiker/([^/<]+)/[^/<]+/([^/<]+-(\d{7}))/", r.text):
             if fmt in formats:
-                stores[sid] = slug
+                stores[sid] = (formats.index(fmt), fmt, slug)
     except requests.RequestException as e:
         log(f"  Sök: ICA:s butikslista kunde inte läsas ({e}).")
-    for sid, slug in stores.items():
+    for sid, (_, fmt, slug) in sorted(stores.items(), key=lambda x: x[1]):  # de stora butikerna först
         own = os.path.join(folder, f"{sid}.json")
         if os.path.exists(own) and date.fromtimestamp(os.path.getmtime(own)) == date.today():
             continue  # redan läst i dag
@@ -257,18 +352,19 @@ def fetch_ica(folder: str, formats: list[str], log=print) -> list[list]:
             if name and pos and offers:
                 with open(os.path.join(folder, f"{sid}.json"), "w", encoding="utf-8") as f:
                     json.dump({"n": name.group(1), "lat": round(float(pos.group(2)), 4), "lon": round(float(pos.group(3)), 4),
-                               "t": pos.group(1), "v": offers}, f, ensure_ascii=False, separators=(",", ":"))
+                               "t": pos.group(1), "f": fmt, "v": offers}, f, ensure_ascii=False, separators=(",", ":"))
             fails = 0
         except requests.RequestException as e:
             fails += 1
             if fails >= 5:  # nekad eller nere: sluta fråga
                 log(f"  Sök: ICA svarar inte ({e}), slutar försöka.")
                 break
-    out = []
+    out, today = [], date.today().isoformat()
     for fn in sorted(os.listdir(folder)):
         with open(os.path.join(folder, fn), encoding="utf-8") as f:
             d = json.load(f)
-        out.append([fn[:-5], d["n"], d["lat"], d["lon"], d["t"]])
+        if any(not v[6] or v[6] >= today for v in d["v"]):
+            out.append([fn[:-5], d["n"], d["lat"], d["lon"], d["t"], int(d.get("f") in ICA_SMALL)])
     log(f"  Sök: ICA {len(out)} butiker med erbjudanden")
     return out
 

@@ -39,6 +39,7 @@ SÖK LÄGSTA PRIS
 JÄMFÖR BUTIKERNA
 • Se ungefär vad veckans mat kostar i varje butik
 • Välj en butik, eller "Bästa mix" som visar den billigaste butiken för varje vara
+• Stäng av butiker du inte handlar i
 • Slå av och på erbjudanden och medlemspriser
 
 UTAN KRÅNGEL
@@ -47,13 +48,13 @@ UTAN KRÅNGEL
 • Ljust och mörkt läge
 
 BRA ATT VETA
-Sökningen gäller Willys, Hemköp och City Gross i hela landet, plus veckans erbjudanden från ICA Maxi och ICA Kvantum. I Södertälje finns även ICA Maxi (Moraberg och Vasa) med i veckomenyn.
+Sökningen gäller Willys, Hemköp och City Gross i hela landet, plus veckans erbjudanden från Lidl och från ICA Maxi, Kvantum, Supermarket och Nära. Erbjudandena från Lidl och ICA-butikerna nära dig räknas även in i veckomenyn.
 
 Du kan skriva en ort eller använda telefonens ungefärliga plats för att hitta butiker nära dig. Platsen används bara i telefonen och skickas aldrig vidare.
 
 Priserna är kedjornas webbpriser. De är ungefärliga och kan vara inaktuella eller skilja sig från priset i din butik. Det är alltid butikens pris i kassan som gäller. Har du en allergi eller intolerans ska du alltid läsa innehållsförteckningen på förpackningen.
 
-Middagsfynd är en oberoende app och har inget samarbete med Willys, Hemköp, City Gross, Axfood, ICA eller någon annan butik.
+Middagsfynd är en oberoende app och har inget samarbete med Willys, Hemköp, City Gross, Axfood, ICA, Lidl eller någon annan butik.
 
 ## Versionsinformation (max 500 tecken)
 

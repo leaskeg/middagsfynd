@@ -8,13 +8,13 @@ så ordinarie priser kommer från data/baspriser.json. Uppdatera den filen då o
 from __future__ import annotations
 
 import json
-import os
 import re
 
 import requests
 
 from ..models import Price
 from .base import StoreAdapter, register
+from .erbjudanden import load_rules, menu_prices, to_price
 
 HEADERS = {"User-Agent": "Middagsfynd-bot/1.0 (+https://github.com/leaskeg/middagsfynd)"}
 OFFER_START = re.compile(r'\{\s*"id"\s*:\s*"\d+"\s*,\s*"details"\s*:\s*\{')
@@ -90,24 +90,12 @@ def parse_offers(html: str) -> list[dict]:
     return out
 
 
-def match_offer(offers, rules, exclude) -> dict | None:
-    best = None
-    for r in rules:
-        words, count, kg = r["words"], r["count"], r.get("kg")
-        for o in offers:
-            text = f"{o['name']} {o['brand']}".lower()
-            if not all(w in text for w in words) or any(x in text for x in [*exclude, *r.get("not", [])]):
-                continue
-            if o["per_kg"] and not kg:
-                continue
-            f = count * (kg if o["per_kg"] else 1)
-            label = f"{o['name']} {o['pack']}, {o['brand']}".replace(" ,", ",").strip(", ")
-            cand = {"label": f"{count} × {label}" if count > 1 else label, "price": round(o["unit_price"] * f, 2),
-                    "ord": round(o["regular"] * f, 2) if o["regular"] else None, "stammis": o["stammis"],
-                    "until": o["until"], "cond": o["info"] if o["qty"] > 1 else None}
-            if best is None or cand["price"] < best["price"]:
-                best = cand
-    return best
+def ica_row(o: dict) -> list:
+    """[namn, detalj, per kg, ordinarie, erbjudande, stammispris, t.o.m., villkor]"""
+    price, cond = o["unit_price"], o["info"] if o["qty"] > 1 else None
+    regular = o["regular"] if o["regular"] and o["regular"] > price else None
+    return [o["name"], ", ".join(x for x in (o["brand"], o["pack"]) if x), int(o["per_kg"]), regular,
+            None if o["stammis"] else price, price if o["stammis"] else None, o["until"], cond]
 
 
 @register("ica")
@@ -130,23 +118,11 @@ class IcaAdapter(StoreAdapter):
             return out
         offers = parse_offers(html)
         self.log(f"  ICA {self.store.label}: {len(offers)} erbjudanden")
-        rules = json.load(open(os.path.join(self.data_dir, "ica_offer_matching.json"), encoding="utf-8"))
-        for k in item_keys:
-            m = match_offer(offers, rules["items"].get(k, []), rules["exclude"])
-            if not m:
+        for k, t in menu_prices([ica_row(o) for o in offers], load_rules(self.data_dir), *self.week).items():
+            if k not in item_keys:
                 continue
-            if k not in out:  # inget baspris: räkna med varan bara om erbjudandet visar ordinarie pris
-                if not m["ord"]:
-                    continue
-                out[k] = Price(label=m["label"], ord=m["ord"], source="erbjudande")
-            p = out[k]
-            ord_ = m["ord"] or p.ord
-            if m["price"] >= min(ord_, p.ord):
+            new, old = to_price(t), out.get(k)
+            if old and new.best() >= min(new.ord, old.ord):
                 continue
-            new = Price(label=m["label"], ord=ord_, until=m["until"], cond=m["cond"], source="erbjudande")
-            if m["stammis"]:
-                new.mem = m["price"]
-            else:
-                new.off = m["price"]
             out[k] = new
         return out

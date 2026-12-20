@@ -16,6 +16,7 @@ from .planner import plan_week
 from .render import app_data, render
 from .sources import get_source
 from .stores import get_adapter
+from .stores.erbjudanden import load_rules, menu_prices
 from .stores.katalog import share_names
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -67,6 +68,16 @@ def published(site: str, monday: date, log) -> dict:
     return d.get("prices", {}) if d.get("monday") == monday.isoformat() else {}
 
 
+def write_ica(src: str, dest: str, index: list, rules: dict, week: tuple) -> None:
+    """En fil per ICA-butik: v = alla erbjudanden (fliken Sök), m = priser för varorna i recepten (menyn)."""
+    os.makedirs(dest, exist_ok=True)
+    dump = lambda name, x: json.dump(x, open(os.path.join(dest, name), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))  # noqa: E731
+    for row in index:
+        d = load(os.path.join(src, f"{row[0]}.json"))
+        dump(f"{row[0]}.json", {**d, "m": menu_prices(d["v"], rules, *week)})
+    dump("index.json", index)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="middagsfynd", description="Bygger veckans Middagsfynd.")
     ap.add_argument("--config", default=os.path.join(ROOT, "config.json"))
@@ -77,6 +88,7 @@ def main(argv=None):
     ap.add_argument("--android", action="store_true", help="Kopiera även appen till android/app/src/main/assets/www/")
     ap.add_argument("--no-search", action="store_true", help="Hoppa över sortimentet till fliken Sök")
     ap.add_argument("--cache", default=os.path.join(ROOT, ".cache"), help="Mapp för senast hämtade sortiment")
+    ap.add_argument("--small-ica", action="store_true", help="Läs även ICA Supermarket och Nära (tar ungefär två timmar)")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
     log = (lambda *x: None) if a.quiet else print
@@ -98,13 +110,15 @@ def main(argv=None):
         log("Hämtar sortiment till Sök (tar en stund, sajternas pauser följs)…")
         catalog.update_stores(places_path, chains, log)
         with ThreadPoolExecutor(max_workers=1) as ex:  # ICA läses samtidigt som de andra kedjorna
-            ica = ex.submit(catalog.fetch_ica, ica_dir, cfg.get("ica_formats", []), log) if cfg.get("ica_formats") else None
+            formats = cfg.get("ica_formats", []) + (cfg.get("ica_small_formats", []) if a.small_ica else [])
+            ica = ex.submit(catalog.fetch_ica, ica_dir, formats, log) if formats else None
             cats = cached_catalogs(a.cache, chains, date.today(), catalog.fetch_all([c for c in chains if not fetched_today(a.cache, c)], log), log)
             ica_index = ica.result() if ica else []
             share_names(cats)
     places = {c: v["stores"] for c, v in load(places_path).items()}
     prices: dict[str, dict[str, Price]] = {}
     snapshot = load(os.path.join(data, "snapshot.json")) if a.offline else None
+    week = (max(monday, date.today()).isoformat() if not a.monday else monday.isoformat(), (monday + timedelta(days=6)).isoformat())
     for s in stores:
         adapter = get_adapter(s, data, log)
         if a.offline:
@@ -112,7 +126,7 @@ def main(argv=None):
             continue
         base = {k: Price(label=v["label"], ord=v["ord"], source="baspris") for k, v in base_all.get(s.id, {}).items()}
         log(f"Hämtar {s.name} {s.label}…")
-        adapter.catalog = cats.get(s.chain)
+        adapter.catalog, adapter.week = cats.get(s.chain), week
         if not adapter.catalog and s.chain in catalog.CHAINS and not catalog.open_now(s.chain):
             old = published(site, monday, log).get(s.id)
             if old:
@@ -123,6 +137,11 @@ def main(argv=None):
 
     for src_cfg in cfg.get("offer_sources", []):
         prices = get_source(src_cfg, log).apply(prices, stores, loc.from_config(cfg))
+
+    for per in prices.values():  # erbjudanden som slutar innan veckan börjar räknas inte
+        for p in per.values():
+            if p.until and p.until < week[0]:
+                p.off = p.mem = p.until = p.cond = None
 
     here = loc.from_config(cfg)
 
@@ -146,7 +165,7 @@ def main(argv=None):
             json.dump(catalog.build_search(cats, date.today().isoformat(), members, ica_index), f, ensure_ascii=False, separators=(",", ":"))
 
         if ica_index:
-            shutil.copytree(ica_dir, os.path.join(out, "ica"), dirs_exist_ok=True)
+            write_ica(ica_dir, os.path.join(out, "ica"), ica_index, load_rules(data), week)
 
     # Spara färska ordinarie priser som nya baspriser (bra fallback nästa vecka)
     if not a.offline:

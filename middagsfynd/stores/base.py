@@ -7,6 +7,7 @@ klassen med @register("namn") och lägg till butiken i config.json med
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from datetime import date
 
 from ..models import Location, Price, StoreRef
 
@@ -32,6 +33,7 @@ class StoreAdapter(ABC):
         self.data_dir = data_dir
         self.log = log
         self.catalog: list[dict] | None = None  # kedjans sortiment från catalog.py, om det hämtats
+        self.week: tuple[str, str | None] = (date.today().isoformat(), None)  # dagarna menyn gäller
 
     @abstractmethod
     def prices(self, item_keys: list[str], base: dict[str, Price]) -> dict[str, Price]:

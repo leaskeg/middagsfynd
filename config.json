@@ -43,6 +43,11 @@
       "name": "City Gross"
     },
     {
+      "id": "lidl",
+      "adapter": "lidl",
+      "name": "Lidl"
+    },
+    {
       "id": "ica-maxi-moraberg",
       "adapter": "ica",
       "name": "Maxi",
@@ -71,10 +76,15 @@
   "search_chains": [
     "willys",
     "hemkop",
-    "citygross"
+    "citygross",
+    "lidl"
   ],
   "ica_formats": [
     "maxi",
     "kvantum"
+  ],
+  "ica_small_formats": [
+    "supermarket",
+    "nara"
   ]
 }

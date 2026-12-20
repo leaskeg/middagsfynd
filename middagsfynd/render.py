@@ -60,6 +60,8 @@ def info_lines(stores: list[StoreRef], prices: dict, fetched: date, monday: date
             names = ", ".join(f"{s.name} {s.label}".strip() for s in missing)
             offers = f"Veckans erbjudanden är inte med för {names}."
         lines.append(f"ICA:s ordinarie priser är senast kända priser. {offers}")
+    lines.append("Från ICA-butikerna nära dig" + (" och Lidl" if any(s.chain == "lidl" for s in stores) else "") +
+                 " räknas bara veckans erbjudanden. Resten av varorna räknas från den billigaste butiken som har dem.")
     if any(s.chain == "willys" and src[s.id] == {"baspris"} for s in stores):
         lines.append("Willys priser är senast kända priser, utan veckans erbjudanden.")
     lines += [s.note for s in stores if s.note]
@@ -69,6 +71,7 @@ def info_lines(stores: list[StoreRef], prices: dict, fetched: date, monday: date
 def app_data(cfg, stores, items, recipes, prices, plan, flags, monday, fetched, places=None, kost=None) -> str:
     stores_js = [{"id": s.id, "name": s.name, "label": s.label, "chain": s.chain,
                   "program": s.member_program, "badge": s.member_badge,
+                  **({"ica": s.params["slug"][-7:]} if s.chain == "ica" and s.params.get("slug") else {}),
                   **({"geo": s.params["geo"]} if s.params.get("geo") else {})} for s in stores]
     items_js = {}
     for k, it in items.items():

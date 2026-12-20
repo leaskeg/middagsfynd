@@ -225,6 +225,9 @@ button:disabled{opacity:.35;cursor:default}
   <h2>Priser</h2>
   <label class="sw"><span>Använd veckans erbjudanden<small>Av: allt räknas till ordinarie pris</small></span><input class="tg" type="checkbox" id="offers" checked></label>
   <div id="memtoggles"></div>
+  <h2>Butiker</h2>
+  <p class="hint" style="margin-top:4px">Stäng av butiker du inte handlar i. Då räknas de inte i menyn, inköpslistan eller sökningen.</p>
+  <div id="butiker"></div>
   <h2>Område</h2>
   <button class="locbar" data-loc><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg><span class="loctxt"></span><u>Ändra</u></button>
   <div class="info"><b id="area"></b><div class="det">Platsen används bara i appen och skickas aldrig vidare.</div></div>
@@ -340,8 +343,30 @@ const kmt=d=>d<10?d.toFixed(1).replace('.',',')+' km':Math.round(d)+' km';
 const inReach=s=>(s.geo?km(s.geo[0],s.geo[1]):NEAR[s.chain]?NEAR[s.chain].d:Infinity)<=LOC.r;
 const nearby=ALLSTORES.filter(inReach),FAR=!nearby.length;
 const STORES=FAR?ALLSTORES.filter(s=>!s.geo):nearby;
-const N=STORES.length,SID=STORES.map(s=>s.id);
-const CHAINS=[...new Map(STORES.filter(s=>s.program).map(s=>[s.chain,s])).values()];
+let N=STORES.length;const SID=STORES.map(s=>s.id);
+/* butiker man stängt av under Inställningar: {id:1} */
+const AV=load('middagsfynd-av',{});
+const pa=j=>!AV[SID[j]];
+/* ICA-butikerna nära användaren: priserna hämtas från sajten och sparas för dagen */
+const SAJT=location.origin===new URL(META.site).origin||!location.protocol.startsWith('http')||location.hostname!=='appassets.androidplatform.net'?'':META.site;
+const ICAK='middagsfynd-ica';
+function addIca(l){let ny=false;for(const s of l){
+ let o=STORES.find(x=>x.id===s.id);
+ if(!o){o={id:s.id,name:s.n,label:'',chain:'ica',program:'ICA Stammis',badge:'Stammispris',geo:s.g};ALLSTORES.push(o);if(STORES!==ALLSTORES)STORES.push(o);SID.push(o.id);ny=true}
+ for(const k in s.m)if(ITEMS[k])ITEMS[k].p[o.id]=s.m[k]}
+ N=STORES.length;return ny}
+const icaPlats=()=>[WEEK[0][1],new Date().toDateString(),LOC.lat,LOC.lon,LOC.r].join('|');
+async function hamtaIca(){
+ const r=await fetch(SAJT+'ica/index.json');if(!r.ok)return;
+ const redan=new Set(ALLSTORES.map(s=>s.ica).filter(Boolean)),egna=STORES.filter(s=>s.ica).length;
+ const l=(await r.json()).map(s=>({i:s[0],n:s[1],g:[s[2],s[3]],d:km(s[2],s[3]),liten:s[5]})).filter(s=>s.d<=LOC.r&&!redan.has(s.i)).sort((a,b)=>a.d-b.d);
+ const val=[...l.filter(s=>!s.liten).slice(0,Math.max(0,2-egna)),...l.filter(s=>s.liten).slice(0,3)];
+ const ut=(await Promise.all(val.map(async s=>{try{const q=await fetch(SAJT+'ica/'+s.i+'.json');if(!q.ok)return;const m=(await q.json()).m;return m&&Object.keys(m).length?{id:'ica-'+s.i,n:s.n,g:s.g,m}:null}catch(e){}}))).filter(Boolean);
+ try{localStorage.setItem(ICAK,JSON.stringify({k:icaPlats(),l:ut}))}catch(e){}
+ return ut}
+const ICASPAR=load(ICAK,{});if(ICASPAR.k===icaPlats())addIca(ICASPAR.l);
+const CHAINS=[];
+const kedjor=()=>{CHAINS.splice(0,9,...new Map(STORES.filter(s=>s.program).map(s=>[s.chain,s])).values())};kedjor();
 const CATS=['Kött & chark','Mejeri & ägg','Frukt & grönt','Skafferi'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -360,7 +385,8 @@ CHAINS.forEach(c=>st.mem[c.chain]=true);
 try{const saved=JSON.parse(localStorage.getItem(META.key)||'{}');Object.assign(st,saved,{mem:Object.assign(st.mem,saved.mem||{})})}catch(e){}
 try{const g=JSON.parse(localStorage.getItem('middagsfynd-settings')||'{}');if(typeof g.offers==='boolean')st.offers=g.offers;Object.assign(st.mem,g.mem||{});if(g.store)st.store=g.store}catch(e){}
 if(!Array.isArray(st.wish))st.wish=[];
-if(st.store!=='mix'&&!SID.includes(st.store))st.store='mix';
+let VILL=''; /* vald ICA-butik som ännu inte hunnit hämtas */
+const okButik=()=>{if(VILL&&SID.includes(VILL)&&!AV[VILL]&&st.store==='mix')st.store=VILL;if(st.store==='mix'||SID.includes(st.store)&&!AV[st.store])return;VILL=AV[st.store]?'':st.store;st.store='mix'};okButik();
 const save=()=>{try{localStorage.setItem(META.key,JSON.stringify(st));localStorage.setItem('middagsfynd-settings',JSON.stringify({offers:st.offers,mem:st.mem,store:st.store}))}catch(e){}};
 const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
 const tIdx=WEEK.findIndex(x=>x[1]===today);
@@ -368,14 +394,15 @@ if(st.day<0||st.day>=WEEK.length)st.day=tIdx>=0?tIdx:0;
 
 /* priser: tuple = [etikett, ordinarie, erbjudande, medlemspris, t.o.m., villkor] */
 /* en butik kan sakna en vara: då räknas den från den billigaste butiken i närheten som har den */
-const has=(key,j)=>!!ITEMS[key].p[SID[j]];
+const has=(key,j)=>pa(j)&&!!ITEMS[key].p[SID[j]];
+const slut=t=>t[4]&&t[4]<today; /* erbjudandet har gått ut under veckan */
 const src=(key,j)=>{if(has(key,j))return STORES[j];const b=best(key);return b>=0?STORES[b]:ALLSTORES.find(s=>ITEMS[key].p[s.id])};
 const T=(key,j)=>ITEMS[key].p[src(key,j).id];
 let PX={},BX={}; /* töms när prisinställningarna ändras */
 const pp=(key,j)=>{const i=key+j;return PX[i]??(PX[i]=pris(key,j))};
-const pris=(key,j)=>{const t=T(key,j),s=src(key,j);if(!st.offers)return t[1];let v=t[1];if(typeof t[2]==='number')v=Math.min(v,t[2]);if(st.mem[s.chain]!==false&&typeof t[3]==='number')v=Math.min(v,t[3]);return v};
+const pris=(key,j)=>{const t=T(key,j),s=src(key,j);if(!st.offers||slut(t))return t[1];let v=t[1];if(typeof t[2]==='number')v=Math.min(v,t[2]);if(st.mem[s.chain]!==false&&typeof t[3]==='number')v=Math.min(v,t[3]);return v};
 const until=t=>t[4]?' t.o.m. '+(+t[4].slice(8))+'/'+(+t[4].slice(5,7)):'';
-const kind=(key,j)=>{const t=T(key,j),p=pp(key,j),s=src(key,j);if(!st.offers||p>=t[1])return '';const lbl=(st.mem[s.chain]!==false&&t[3]===p)?(s.badge||'Medlemspris'):'Erbjudande';return lbl+(t[5]?' · '+t[5]:'')+until(t)};
+const kind=(key,j)=>{const t=T(key,j),p=pp(key,j),s=src(key,j);if(!st.offers||slut(t)||p>=t[1])return '';const lbl=(st.mem[s.chain]!==false&&t[3]===p)?(s.badge||'Medlemspris'):'Erbjudande';return lbl+(t[5]?' · '+t[5]:'')+until(t)};
 const needs=plan=>{const n={};plan.forEach(r=>{for(const [k,f] of Object.entries(A[r].need))n[k]=(n[k]||0)+f});const o={};for(const [k,f] of Object.entries(n))o[k]=Math.max(1,Math.ceil(f-1e-6));return o};
 const best=key=>BX[key]??(BX[key]=billigast(key));
 const billigast=key=>{let b=-1;for(let j=0;j<N;j++)if(has(key,j)&&(b<0||pp(key,j)<pp(key,b)))b=j;return b};
@@ -388,7 +415,7 @@ const cost=(plan,j,only)=>{const n=needs(plan);let t=0;for(const [k,q] of Object
 const AMNE={kott:'kött',flask:'fläsk',not:'nötkött',fisk:'fisk',mjolk:'mjölk',laktos:'laktos',agg:'ägg',gluten:'gluten',notter:'nötter',soja:'soja',skaldjur:'räkor',lope:'djurlöpe'};
 const LONG={'Mån':'Måndag','Tis':'Tisdag','Ons':'Onsdag','Tor':'Torsdag','Fre':'Fredag','Lör':'Lördag','Sön':'Söndag'};
 const dm=i=>+WEEK[i][1].slice(8)+'/'+ +WEEK[i][1].slice(5,7);
-const nOff=k=>st.offers?Object.keys(A[k].need).filter(i=>SID.some((s,j)=>kind(i,j))).length:0;
+const nOff=k=>st.offers?Object.keys(A[k].need).filter(i=>SID.some((s,j)=>pa(j)&&kind(i,j))).length:0;
 const SWAP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>';
 let open=-1,listY=0; /* vilken dags recept som är öppet, -1 = hela veckan */
 function week(){$('week').innerHTML=WEEK.map((x,i)=>{const k=st.plan[i],r=A[k],o=nOff(k),day=LONG[x[0]]||x[0];
@@ -562,15 +589,19 @@ function handla(){
  const buyKeys=keys.filter(k=>!st.home[k]);
  const TOT=STORES.map((s,i)=>cost(st.plan,i,k=>!st.home[k])),M=cost(st.plan,-1,k=>!st.home[k]);
  const opts=[['mix','Bästa mix','',M],...STORES.map((s,i)=>[s.id,s.name,s.label,TOT[i]])];
- const bi=TOT.indexOf(Math.min(...TOT));
- $('seg').innerHTML=opts.map((o,i)=>`<button data-st="${o[0]}" aria-pressed="${st.store===o[0]}"><b>${esc(o[1])}${o[0]==='mix'?'':' '+esc(o[2])}</b><span>${krr(o[3])}</span>${i-1===bi?'<span class="best">Billigast</span>':''}</button>`).join('');
- $('hint').textContent=st.store==='mix'?'Visar billigaste butiken för varje vara.':'';$('hint').hidden=st.store!=='mix';
+ /* vi känner inte till alla priser i varje butik: bara butiker med nästan allt kan vara billigast */
+ const ANT=STORES.map((s,i)=>buyKeys.filter(k=>has(k,i)).length),hel=i=>ANT[i]>=buyKeys.length*.8;
+ const jamf=TOT.filter((t,i)=>hel(i)&&pa(i)),bi=jamf.length>1?TOT.findIndex((t,i)=>hel(i)&&pa(i)&&t===Math.min(...jamf)):-1;
+ const ord_=opts.map((o,i)=>[o,i-1]).filter(([o,i])=>i<0||pa(i)&&(ANT[i]||!buyKeys.length)).sort((a,b)=>a[1]<0?-1:b[1]<0?1:hel(b[1])-hel(a[1])||a[1]-b[1]);
+ $('seg').innerHTML=ord_.map(([o,i])=>`<button data-st="${o[0]}" aria-pressed="${st.store===o[0]}"><b>${esc(o[1])}${o[0]==='mix'?'':' '+esc(o[2])}</b><span>${i<0||hel(i)?krr(o[3]):`${ANT[i]} av ${buyKeys.length} varor`}</span>${i===bi&&i>=0?'<span class="best">Billigast</span>':''}</button>`).join('');
+ const delvis=j>=0&&!hel(j);
+ $('hint').textContent=j<0?'Visar billigaste butiken för varje vara. Välj bort butiker under Inställningar.':delvis?`Vi känner till ${ANT[j]} priser på ${full(STORES[j])}, mest veckans erbjudanden. Resten räknas från den billigaste butiken nära dig.`:'';$('hint').hidden=j>=0&&!delvis;
  $('m-plan').setAttribute('aria-pressed',st.mode==='plan');$('m-shop').setAttribute('aria-pressed',st.mode==='shop');
  const got=buyKeys.filter(k=>st.got[k]).length;
  $('shopcnt').textContent=`(${buyKeys.length})`;
  const total=j<0?M:TOT[j];
  const row=(k,cls,on,mark)=>{const q=n[k],i=col(k),t=T(k,i),kd=cls==='home'?'':kind(k,i),p=q*pp(k,i);
-  return `<li><button class="row ${cls}" data-k="${k}" aria-pressed="${on}"><span class="chk" aria-hidden="true">${mark}</span><span><span class="nm">${esc(ITEMS[k].n)}${q>1?' × '+q:''}</span><span class="det">${esc(t[0])}${st.store==='mix'?' · '+esc(full(src(k,i))):''}</span>${j>=0&&!has(k,j)?`<span class="chip">Finns på ${esc(full(src(k,j)))}</span>`:''}${cls==='home'?'<span class="chip">Har hemma</span>':''}${kd?`<span class="chip o">${esc(kd)}</span>`:''}</span><span class="p">${kr(p)}${kd?`<s>${kr(q*t[1])}</s>`:''}</span></button></li>`};
+  return `<li><button class="row ${cls}" data-k="${k}" aria-pressed="${on}"><span class="chk" aria-hidden="true">${mark}</span><span><span class="nm">${esc(ITEMS[k].n)}${q>1?' × '+q:''}</span><span class="det">${esc(t[0])}${st.store==='mix'?' · '+esc(full(src(k,i))):''}</span>${j>=0&&!has(k,j)?`<span class="chip">Pris från ${esc(full(src(k,j)))}</span>`:''}${cls==='home'?'<span class="chip">Har hemma</span>':''}${kd?`<span class="chip o">${esc(kd)}</span>`:''}</span><span class="p">${kr(p)}${kd?`<s>${kr(q*t[1])}</s>`:''}</span></button></li>`};
  const grouped=(list,fn)=>[...CATS,...new Set(list.map(k=>ITEMS[k].c).filter(c=>!CATS.includes(c)))].map(c=>{const r=list.filter(k=>ITEMS[k].c===c);return r.length?`<div class="grp"><h3>${esc(c)}</h3><ul class="list">${r.map(fn).join('')}</ul></div>`:''}).join('');
  if(st.mode==='plan'){
   $('sumlbl').textContent='Att köpa den här veckan';$('sum').textContent=krr(total);
@@ -589,7 +620,7 @@ function handla(){
  }
  $('navcnt').textContent=st.mode==='shop'&&buyKeys.length-got>0?`Handla (${buyKeys.length-got})`:'Handla';
 }
-$('seg').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;st.store=b.dataset.st;save();refresh()});
+$('seg').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;VILL='';st.store=b.dataset.st;save();refresh()});
 document.querySelector('.tabs2').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;st.mode=b.dataset.mode;save();handla();title();scrollTo({top:0})});
 $('go').addEventListener('click',()=>{st.mode='shop';save();handla();title();scrollTo({top:0})});
 $('groups').addEventListener('click',e=>{
@@ -631,14 +662,15 @@ document.querySelectorAll('.loctxt').forEach(x=>x.textContent=`Nära ${LOC.name}
 let DB=null,dbErr='',sort='p',more=0;
 async function loadDB(){
  if(DB)return;
- const url=location.origin===new URL(META.site).origin||!location.protocol.startsWith('http')?'sok.json':location.hostname==='appassets.androidplatform.net'?META.site+'sok.json':'sok.json';
+ const url=SAJT+'sok.json';
  try{const r=await fetch(url);if(!r.ok)throw 0;DB=await r.json();await loadIca(url.replace('sok.json','ica/'));DB.v.forEach(x=>{x.w=fold(x[0]).split(/[^a-z0-9]+/);x.cw=fold(x[2]<0?x[0]:DB.cats[x[2]]).split(/[^a-z0-9]+/);x.d=fold(x[1])});dbErr=''}
  catch(e){dbErr='Sökningen behöver internet. Kolla uppkopplingen och försök igen.'}
  find();
 }
 /* ICA: bara de närmaste butikernas erbjudanden hämtas */
 async function loadIca(base){
- const l=(DB.ica||[]).map(s=>({id:s[0],n:s[1],d:km(s[2],s[3])})).filter(s=>s.d<=LOC.r).sort((a,b)=>a.d-b.d).slice(0,4);
+ const alla=(DB.ica||[]).map(s=>({id:s[0],n:s[1],d:km(s[2],s[3]),liten:s[5]})).filter(s=>s.d<=LOC.r).sort((a,b)=>a.d-b.d);
+ const l=[...alla.filter(s=>!s.liten).slice(0,4),...alla.filter(s=>s.liten).slice(0,6)]; /* stora butiker har fler erbjudanden, små ligger närmare */
  DB.icaNear=l.length;if(!l.length)return;
  const ci=DB.chains.push({id:'ica',name:'ICA',program:'ICA Stammis'})-1,m={};
  await Promise.all(l.map(async s=>{try{const r=await fetch(base+s.id+'.json');if(!r.ok)return;
@@ -649,12 +681,13 @@ const ENDS=/^(er|ar|or|en|et|n|r|t|s|na|arna|erna|orna)?$/;
 const head=(w,q)=>w.endsWith(q)||(w.startsWith(q)&&ENDS.test(w.slice(q.length)));
 /* "bryggkaffe" är kaffe, men "kaffefilter" är det inte: sista ledet i ordet avgör */
 function rank(x,qs){let s=2;for(const q of qs){const n=x.w.some(w=>head(w,q)),c=x.cw.some(w=>w.startsWith(q)&&ENDS.test(w.slice(q.length)));const r=n&&c?2:n||c?1:x.d.includes(q)?(qs.length>1?2:1):x.w.some(w=>w.startsWith(q))?0:-1;if(r<0)return -1;s=Math.min(s,r)}return s}
+const avstangd=(c,s)=>s?ALLSTORES.some(a=>AV[a.id]&&(a.id==='ica-'+s.id||a.ica===s.id)):ALLSTORES.some(a=>a.chain===c.id&&AV[a.id]);
 function offer(x){
  let best=null;const all=[];
- for(const o of x[4]){const c=DB.chains[o[0]],near=o[8]||NEAR[c.id];if(!near||(near.d>LOC.r&&!FAR))continue;
+ for(const o of x[4]){const c=DB.chains[o[0]],near=o[8]||NEAR[c.id];if(!near||(near.d>LOC.r&&!FAR)||avstangd(c,o[8]))continue;
   const on=st.offers&&!(o[4]&&o[4]<today);let p=o[1]??Infinity,k='';if(on&&o[2]!=null&&o[2]<p){p=o[2];k='Erbjudande'}if(on&&st.mem[c.id]!==false&&o[3]!=null&&o[3]<p){p=o[3];k='Medlemspris'}
   if(p===Infinity)continue;
-  const y={p,ord:o[1],k,c,near,until:o[4],cond:o[5],cmp:o[6]?o[6]*p/o[1]:null,u:o[7]};all.push(y);
+  const y={p,ord:o[1],k,c,near,until:o[4],cond:o[5],cmp:o[6]?(o[1]?o[6]*p/o[1]:o[6]):null,u:o[7]};all.push(y);
   if(!best||y.p<best.p||(y.p===best.p&&near.d<best.near.d))best=y}
  return best&&{x,b:best,rest:all.filter(y=>y!==best).sort((a,b)=>a.p-b.p)};
 }
@@ -663,7 +696,7 @@ function card(o,top){const {x,b,rest}=o,u=x[3]?'/kg':'';
 function find(){
  const raw=$('q').value.trim(),qs=fold(raw).split(/[^a-z0-9]+/).filter(Boolean);try{sessionStorage.setItem('q',raw)}catch(e){}
  $('ssort').hidden=!qs.length||!DB;$('ssort').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===sort));
- const d=DB&&DB.date,foot=DB?`<p class="hint">Webbpriser från ${DB.chains.map(c=>esc(c.name)).join(', ')}, hämtade ${+d.slice(8)}/${+d.slice(5,7)}. Priset i din butik kan skilja sig.${DB.chains.some(c=>c.id==='willys')?'':' Willys är inte med just nu.'}${DB.icaNear?' Från ICA visas bara veckans erbjudanden.':''}</p>`:'';
+ const d=DB&&DB.date,foot=DB?`<p class="hint">Webbpriser från ${DB.chains.map(c=>esc(c.name)).join(', ')}, hämtade ${+d.slice(8)}/${+d.slice(5,7)}. Priset i din butik kan skilja sig.${DB.chains.some(c=>c.id==='willys')?'':' Willys är inte med just nu.'}${[DB.icaNear&&'ICA',NEAR.lidl&&NEAR.lidl.d<=LOC.r&&DB.chains.some(c=>c.id==='lidl')&&'Lidl'].filter(Boolean).join(' och ').replace(/^(.+)$/,' Från $1 visas bara veckans erbjudanden.')}</p>`:'';
  if(dbErr)return $('sres').innerHTML=`<p class="empty">${dbErr}</p>`;
  if(!qs.length)return $('sres').innerHTML=`<div class="sugg">${['Kaffe','Mjölk','Smör','Ägg','Ost','Bröd','Kyckling','Pasta','Bananer','Toalettpapper'].map(w=>`<button data-q="${w}">${w}</button>`).join('')}</div>${foot}`;
  if(!DB)return $('sres').innerHTML='<p class="empty">Hämtar priser…</p>';
@@ -681,9 +714,15 @@ $('ssort').addEventListener('click',e=>{const b=e.target.closest('[data-sort]');
 try{$('q').value=sessionStorage.getItem('q')||''}catch(e){}
 
 /* inställningar */
-$('memtoggles').innerHTML=CHAINS.map(c=>`<label class="sw"><span>${esc(c.program)}<small>Räkna med medlemspriser</small></span><input class="tg" type="checkbox" data-chain="${esc(c.chain)}"${st.mem[c.chain]?' checked':''}></label>`).join('');
+const ritaButiker=()=>{
+$('butiker').innerHTML=STORES.map((s,j)=>{const d=s.geo?km(s.geo[0],s.geo[1]):NEAR[s.chain]?NEAR[s.chain].d:null,antal=Object.values(ITEMS).filter(x=>x.p[s.id]).length;return `<label class="sw"><span>${esc(sname(j))}<small>${[s.geo||!NEAR[s.chain]?'':esc(NEAR[s.chain].n),d==null?'':kmt(d),antal>100?'':'mest erbjudanden'].filter(Boolean).join(' · ')}</small></span><input class="tg" type="checkbox" data-butik="${esc(s.id)}"${pa(j)?' checked':''}></label>`}).join('');
+$('area').textContent=(FAR?`Ingen butik inom ${LOC.r} km, visar ändå: `:'')+STORES.filter((s,j)=>pa(j)).map(full).join(', ');
+$('memtoggles').innerHTML=CHAINS.map(c=>`<label class="sw"><span>${esc(c.program)}<small>Räkna med medlemspriser</small></span><input class="tg" type="checkbox" data-chain="${esc(c.chain)}"${st.mem[c.chain]!==false?' checked':''}></label>`).join('')};
+ritaButiker();
 $('offers').checked=st.offers;
-$('v-inst').addEventListener('change',e=>{const t=e.target;if(t.id==='offers')st.offers=t.checked;if(t.dataset.chain)st.mem[t.dataset.chain]=t.checked;PX={};BX={};save();refresh();drawMeny()});
+$('v-inst').addEventListener('change',e=>{const t=e.target;if(t.id==='offers')st.offers=t.checked;if(t.dataset.chain)st.mem[t.dataset.chain]=t.checked;
+ if(t.dataset.butik){const id=t.dataset.butik;if(t.checked)delete AV[id];else{if(STORES.filter((s,j)=>pa(j)).length<2){t.checked=true;return}AV[id]=1}localStorage.setItem('middagsfynd-av',JSON.stringify(AV));okButik();$('area').textContent=STORES.filter((s,j)=>pa(j)).map(full).join(', ')}
+ PX={};BX={};save();refresh();drawMeny()});
 $('resetmenu').addEventListener('click',()=>{Object.assign(st,{plan:standard()?DEF.slice():makePlan('fynd',[]),steps:{},style:'fynd',wish:[]});save();adjText();drawMeny();refresh();show('meny')});
 $('resetlist').addEventListener('click',()=>{st.home={};st.got={};st.mode='plan';save();refresh();show('handla')});
 
@@ -697,12 +736,12 @@ document.querySelector('.bn').addEventListener('click',e=>{const b=e.target.clos
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==st.view)show(h)});
 const BN=(META.brand&&META.brand.name)||'Middagsfynd';$('brandname').textContent=BN;$('brandfoot').textContent=BN;$('tagline').textContent=(META.brand&&META.brand.tagline)||'';document.title=BN;
 $('weeklbl').textContent=META.label;
-$('area').textContent=(FAR?`Ingen butik inom ${LOC.r} km, visar ändå: `:'')+STORES.map((s,j)=>sname(j)).join(', ');
 $('infolist').innerHTML=META.info.map(x=>`<li>${esc(x)}</li>`).join('');
 const back0=history.state?.rec; /* sidan laddades om med ett recept öppet */
 drawMeny();refresh();adjText();
 const h0=location.hash.slice(1);show(VIEWS.includes(h0)?h0:st.view);
 if(back0>=0&&back0<WEEK.length&&st.view==='meny')openDay(back0);
+if(ICASPAR.k!==icaPlats())hamtaIca().then(l=>{if(!l||!l.length)return;addIca(l);kedjor();PX={};BX={};okButik();ritaButiker();drawMeny();refresh();adjText()}).catch(()=>{}); /* utan internet: menyn fungerar ändå */
 addEventListener('claude:export',e=>{const n=needs(st.plan);e.detail.setRows('#groups',Object.keys(n).map(k=>Object.assign({Vara:ITEMS[k].n,Antal:n[k],Avdelning:ITEMS[k].c,'Har hemma':st.home[k]?'Ja':'Nej','I vagnen':st.got[k]?'Ja':'Nej'},...STORES.map((s,j)=>({[sname(j)]:kr(n[k]*pp(k,j))})))))});
 }
 </script>
