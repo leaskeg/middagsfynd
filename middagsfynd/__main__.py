@@ -35,7 +35,10 @@ def load(path):
 def fetched_today(folder: str, chain: str) -> bool:
     """Byggs appen om samma dag läser vi inte kedjans sajt en gång till."""
     path = os.path.join(folder, f"{chain}.json")
-    return os.path.exists(path) and load(path)["date"] == date.today().isoformat()
+    if not os.path.exists(path):
+        return False
+    old = load(path)  # med andra avdelningar än nu läses kedjan om
+    return old["date"] == date.today().isoformat() and old.get("kat") == catalog.categories(chain)
 
 
 def cached_catalogs(folder: str, chains: list[str], today: date, fresh: dict, log) -> dict:
@@ -47,7 +50,7 @@ def cached_catalogs(folder: str, chains: list[str], today: date, fresh: dict, lo
         if c in fresh:
             out[c] = fresh[c]
             with open(path, "w", encoding="utf-8") as f:
-                json.dump({"date": today.isoformat(), "v": fresh[c]}, f, ensure_ascii=False)
+                json.dump({"date": today.isoformat(), "kat": catalog.categories(c), "v": fresh[c]}, f, ensure_ascii=False)
         elif os.path.exists(path):
             old = load(path)
             if (today - date.fromisoformat(old["date"])).days <= 8:

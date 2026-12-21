@@ -28,6 +28,15 @@ PAGE = 100
 AXFOOD_CATEGORIES = ["kott-fagel-och-chark", "frukt-och-gront", "mejeri-ost-och-agg", "skafferi", "fryst",
                      "brod-och-kakor", "fisk-och-skaldjur", "dryck", "vegetariskt", "fardigmat",
                      "godis-snacks-och-glass", "barn", "hem-och-hushall"]
+# Willys döpte om tre avdelningar i december 2026 (Hemköp har kvar de gamla namnen). Hela listan finns på
+# willys.se/leftMenu/categorytree. Tobak, apotek och kiosk läses aldrig.
+WILLYS_CATEGORIES = ["kott-chark-och-fagel", "frukt-och-gront", "mejeri-ost-och-agg", "skafferi", "fryst",
+                     "brod-och-kakor", "fisk-och-skaldjur", "dryck", "vegetariskt", "fardigmat",
+                     "glass-godis-och-snacks", "barn", "hem-och-stad"]
+
+
+def categories(chain: str) -> list:
+    return {"citygross": CG_CATEGORIES, "lidl": LIDL_CATEGORIES, "willys": WILLYS_CATEGORIES}.get(chain, AXFOOD_CATEGORIES)
 CG_CATEGORIES = [1493, 1448, 1503, 1507, 1511, 1502, 1515, 23453, 1508, 1510, 1509, 1504, 1505, 1506, 3473, 1501]
 SKIP = ("ol-cider-och-vin", "öl", "cider", "alkoholfritt vin", "spel & leksaker", "elektronik", "bygg & säkerhet")
 # Öl, vin, tobak och nikotin visas aldrig i appen (även lättvarianter, t.ex. vinglögg 2,2 %).
@@ -194,7 +203,7 @@ def _fetch(chain: str, log) -> list[dict]:
     s.headers.update(HEADERS)
     if chain == "lidl":
         s.headers["Accept"] = "text/html"
-    for cat in {"citygross": CG_CATEGORIES, "lidl": LIDL_CATEGORIES}.get(chain, AXFOOD_CATEGORIES):
+    for cat in categories(chain):
         page, pages = 0, 1
         while page < pages:
             if not open_now(chain):
@@ -218,7 +227,8 @@ def _fetch(chain: str, log) -> list[dict]:
             else:
                 r = s.get(f"{c['base']}/c/{cat}", params={"page": page, "size": PAGE}, timeout=40)
                 if r.status_code == 404 and page == 0:
-                    break  # kedjan har inte kategorin
+                    log(f"  Sök: {c['name']} har ingen avdelning '{cat}' (bytt namn?). Hoppar över den.")
+                    break
                 r.raise_for_status()
                 d = r.json()
                 pages, rows, parse = (d.get("pagination") or {}).get("numberOfPages") or 1, d.get("results") or [], parse_axfood

@@ -293,3 +293,17 @@ def test_same_day_rebuild_does_not_fetch_again(tmp_path):
     (tmp_path / "citygross.json").write_text(json.dumps({"date": "2026-01-01", "v": []}), encoding="utf-8")
     assert fetched_today(str(tmp_path), "hemkop")
     assert not fetched_today(str(tmp_path), "citygross") and not fetched_today(str(tmp_path), "willys")
+
+
+def test_willys_has_its_own_section_names_and_renamed_sections_refetch(tmp_path):
+    """Willys bytte namn på kött-avdelningen. En gammal lista får inte återanvändas samma dag."""
+    import json as _json
+    from datetime import date as _date
+    from middagsfynd import catalog
+    from middagsfynd.__main__ import fetched_today, cached_catalogs
+    assert "kott-chark-och-fagel" in catalog.categories("willys")
+    assert "kott-fagel-och-chark" in catalog.categories("hemkop")
+    (tmp_path / "willys.json").write_text(_json.dumps({"date": _date.today().isoformat(), "v": []}), encoding="utf-8")
+    assert not fetched_today(str(tmp_path), "willys")
+    cached_catalogs(str(tmp_path), ["willys"], _date.today(), {"willys": []}, print)
+    assert fetched_today(str(tmp_path), "willys")
