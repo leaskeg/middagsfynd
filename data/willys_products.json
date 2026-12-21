@@ -502,6 +502,13 @@
    "line2_contains": "300g",
    "count": 1,
    "kg": null
+  },
+  {
+   "query": "rödlök",
+   "name_starts": "Lök Röd Klass 1",
+   "line2_contains": "ca 160g",
+   "count": 1,
+   "kg": 0.3
   }
  ],
  "spenat": [
@@ -1133,6 +1140,20 @@
    "line2_contains": "200G LAKTOSFRI 80% VALIO",
    "count": 1,
    "kg": null
+  },
+  {
+   "query": "smör raps laktosfri",
+   "name_starts": "Gårdsgoda Smör & Raps Laktosfri",
+   "line2_contains": "VALIO, 400g",
+   "count": 1,
+   "kg": null
+  },
+  {
+   "query": "smör raps laktosfri",
+   "name_starts": "Laktosfri Smör & Raps Normalsaltat",
+   "line2_contains": "BREGOTT, 500g",
+   "count": 1,
+   "kg": null
   }
  ],
  "vasterb": [
@@ -1183,6 +1204,13 @@
    "line2_contains": "CA320G",
    "count": 1,
    "kg": 0.3
+  },
+  {
+   "query": "purjolök",
+   "name_starts": "Purjolök Klass 1",
+   "line2_contains": "ca 360g",
+   "count": 1,
+   "kg": 0.3
   }
  ],
  "vitkal": [
@@ -1204,6 +1232,13 @@
    "query": "Vitkål",
    "name_starts": "Vitkål",
    "line2_contains": "CA2,2KG",
+   "count": 1,
+   "kg": 1.0
+  },
+  {
+   "query": "vitkål",
+   "name_starts": "Vitkål Klass 1",
+   "line2_contains": "ca 2kg",
    "count": 1,
    "kg": 1.0
   }
