@@ -1,13 +1,15 @@
 name: Bygg veckans Middagsfynd
 
 on:
+  # Måndag morgon. Första försöket 04:05 UTC (05:05 svensk vintertid, 06:05 sommartid), strax efter att
+  # Willys börjar ta emot besök 04:00 UTC. GitHub hoppar ibland över eller försenar schemalagda körningar,
+  # så det finns fler försök. Jobbet "kolla" läser vecka.json på sajten och gör bara det som saknas:
+  #   1. veckans meny och priser (ungefär 25 minuter)
+  #   2. sedan ICA Supermarket och Nära (drygt 1 000 butiker, cirka två timmar)
+  # Är allt redan gjort avslutas försöket direkt.
   schedule:
-    # Varje måndag 04:15 UTC (05:15 svensk vintertid, 06:15 sommartid) när veckans erbjudanden har startat.
-    # Vill du hellre köra söndag kväll: "15 18 * * 0"
-    - cron: "15 4 * * 1"
-    # En andra körning samma morgon läser även ICA Supermarket och Nära (drygt 1 000 butiker, cirka två timmar).
-    # Den körs för sig så att veckans meny inte behöver vänta på dem.
-    - cron: "20 5 * * 1"
+    - cron: "5,35 4-7 * * 1"
+    - cron: "5 8,9,11,13 * * 1"
   workflow_dispatch:
     inputs:
       small_ica:
@@ -25,7 +27,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  kolla:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.k.outputs.mode }}
+    steps:
+      - id: k
+        env:
+          EVENT: ${{ github.event_name }}
+          SMALL: ${{ inputs.small_ica }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then
+            [ "$SMALL" = "true" ] && echo "mode=sma" >> "$GITHUB_OUTPUT" || echo "mode=main" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          today=$(date -u +%F); monday=$(date -u -d "$today -$(( $(date -u +%u) - 1 )) days" +%F); hm=$((10#$(date -u +%H%M)))
+          v=$(curl -sf "https://leaskeg.github.io/middagsfynd/vecka.json?t=$(date +%s)" || echo '{}')
+          vecka=$(echo "$v" | jq -r '.vecka // ""'); byggd=$(echo "$v" | jq -r '.byggd // ""')
+          willys=$(echo "$v" | jq -r '.willys // false'); sma=$(echo "$v" | jq -r '.sma_ica // false')
+          if [ "$vecka" = "$monday" ] && [ -z "$byggd" ]; then mode=skip   # fil från före 21/12 2026: veckan är redan byggd
+          elif [ "$vecka" != "$monday" ] || [ "$byggd" != "$today" ]; then mode=main
+          elif [ "$willys" != "true" ] && [ "$hm" -lt 815 ]; then mode=main   # Willys saknades, hinner före 08:45
+          elif [ "$sma" != "true" ]; then mode=sma
+          else mode=skip; fi
+          echo "vecka.json: $v -> $mode"; echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: kolla
+    if: needs.kolla.outputs.mode != 'skip'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,7 +69,7 @@ jobs:
           key: sortiment-${{ github.run_id }}
           restore-keys: sortiment-
       - name: Bygg appen
-        run: python -m middagsfynd --out site ${{ (github.event.schedule == '20 5 * * 1' || inputs.small_ica) && '--small-ica' || '' }}
+        run: python -m middagsfynd --out site ${{ needs.kolla.outputs.mode == 'sma' && '--small-ica' || '' }}
       - name: Spara uppdaterade baspriser
         run: |
           git config user.name "middagsfynd-bot"

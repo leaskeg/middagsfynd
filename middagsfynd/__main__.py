@@ -163,7 +163,9 @@ def main(argv=None):
                    "prices": {s: {k: p.asdict() for k, p in v.items()} for s, v in prices.items()}},
                   f, ensure_ascii=False, indent=1)
     with open(os.path.join(out, "vecka.json"), "w", encoding="utf-8") as f:  # appen läser den för att se om en ny vecka finns
-        json.dump({"vecka": monday.isoformat()}, f)
+        # och schemat i weekly.yml för att se vad som redan är gjort i dag
+        json.dump({"vecka": monday.isoformat(), "byggd": date.today().isoformat(),
+                   "willys": fetched_today(a.cache, "willys"), "sma_ica": bool(a.small_ica and ica_index)}, f)
 
     if cats:
         members = {s.chain: s.member_program for s in stores}
