@@ -659,6 +659,82 @@
   "pesto_h": {
    "label": "Pesto Con Tofu Vegansk GARANT, 200g",
    "ord": 27.9
+  },
+  "falu": {
+   "label": "Falukorv ELDORADO, 600g",
+   "ord": 22.9
+  },
+  "kfars": {
+   "label": "Kycklingfärs Naturell Sverige GARANT, 500g",
+   "ord": 45.9
+  },
+  "lar": {
+   "label": "Kyckling Lårfilé Sverige ELDORADO, 900g",
+   "ord": 89.9
+  },
+  "notgryta": {
+   "label": "Grytbitar Nöt Sverige GARANT, ca 600g",
+   "ord": 105.0
+  },
+  "flaskgryta": {
+   "label": "Grytbitar Fläsk Sverige GARANT, ca 600g",
+   "ord": 47.94
+  },
+  "kassler": {
+   "label": "Kassler Bit FÅDDMAN, ca 750g",
+   "ord": 42.45
+  },
+  "kotlett": {
+   "label": "Fläskkotlett med Ben Skivad Sverige GARANT, ca 1.7kg",
+   "ord": 53.94
+  },
+  "karre": {
+   "label": "Fläskkarré med Ben Skivad Sverige GARANT, ca 1.5kg",
+   "ord": 46.45
+  },
+  "sidflask": {
+   "label": "Stekfläsk Skivat GARANT, 375g",
+   "ord": 35.9
+  },
+  "isterband": {
+   "label": "Isterband Kalas ELLO LAMMHULT, 300g",
+   "ord": 22.9
+  },
+  "blodpud": {
+   "label": "Blodpudding GEAS, 500g",
+   "ord": 9.9
+  },
+  "skinka": {
+   "label": "Rökt Skinka Strimlad GARANT, 180g",
+   "ord": 19.9
+  },
+  "chorizo": {
+   "label": "Chorizo GARANT, 300g",
+   "ord": 25.5
+  },
+  "lovbiff": {
+   "label": "Lövbiff Skivad Sverige GARANT, ca 450g",
+   "ord": 114.75
+  },
+  "cashew": {
+   "label": "Cashewnötter Rostade Saltade GARANT, 110g",
+   "ord": 19.9
+  },
+  "grillkorv": {
+   "label": "Bratwurst GARANT, 300g",
+   "ord": 25.5
+  },
+  "lammfars": {
+   "label": "Lammfärs Rullpack Sverige SCAN, 400g",
+   "ord": 84.9
+  },
+  "revben": {
+   "label": "Revben Frystinade Sverige DALSJÖFORS, ca 1.1kg",
+   "ord": 73.9
+  },
+  "pumpafro": {
+   "label": "Pumpakärnor Naturell Skalade GARANT, 200g",
+   "ord": 19.9
   }
  },
  "ica-maxi-moraberg": {
