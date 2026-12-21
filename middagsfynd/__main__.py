@@ -37,8 +37,9 @@ def fetched_today(folder: str, chain: str) -> bool:
     path = os.path.join(folder, f"{chain}.json")
     if not os.path.exists(path):
         return False
-    old = load(path)  # med andra avdelningar än nu läses kedjan om
-    return old["date"] == date.today().isoformat() and old.get("kat") == catalog.categories(chain)
+    old = load(path)  # med andra avdelningar än nu läses kedjan om. Äldre filer saknar "kat" och gjordes med Axfoods gamla lista
+    kat = old.get("kat", catalog.AXFOOD_CATEGORIES if chain in ("willys", "hemkop") else catalog.categories(chain))
+    return old["date"] == date.today().isoformat() and kat == catalog.categories(chain)
 
 
 def cached_catalogs(folder: str, chains: list[str], today: date, fresh: dict, log) -> dict:
