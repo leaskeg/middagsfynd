@@ -7,8 +7,9 @@ on:
   #   1. veckans meny och priser (ungefär 25 minuter)
   #   2. sedan ICA Supermarket och Nära (drygt 1 000 butiker, cirka två timmar)
   # Är allt redan gjort avslutas försöket direkt.
-  # GitHubs schema har aldrig startat något i det här repot, så cron-job.org startar också körningen
+  # GitHubs schema kommer sällan och sent (första gången nästan sex timmar för sent), så cron-job.org startar körningarna
   # (workflow_dispatch med auto=true, måndagar 04:05-07:35 UTC var halvtimme) med en nyckel som bara får starta körningar här.
+  # Nyckeln gäller till 2027-12-21. Schemat nedan är kvar som reserv.
   schedule:
     - cron: "5,35 4-7 * * 1"
     - cron: "5 8,9,11,13 * * 1"

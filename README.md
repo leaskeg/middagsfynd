@@ -35,7 +35,7 @@ Fler val:
 ## Köra automatiskt varje vecka
 
 **GitHub (gratis):** lägg projektet i ett GitHub-repo, slå på *Settings → Pages → Source: GitHub Actions*.
-`.github/workflows/weekly.yml` kör då varje måndag morgon, bygger appen och publicerar den. Första försöket är 04:05 UTC (05:05 vintertid), när Willys börjar ta emot besök. Fler försök följer var halvtimme, eftersom GitHub ibland hoppar över schemalagda körningar; jobbet `kolla` läser `vecka.json` på sajten och gör bara det som saknas (först veckans meny, sedan ICA Supermarket och Nära).
+`.github/workflows/weekly.yml` kör då varje måndag morgon, bygger appen och publicerar den. Första försöket är 04:05 UTC (05:05 vintertid), när Willys börjar ta emot besök. Fler försök följer var halvtimme. GitHubs schema kommer sällan i tid, så körningarna startas från cron-job.org (workflow_dispatch med `auto=true`, en nyckel som bara får starta körningar i det här repot, gäller till 2027-12-21); schemat finns kvar som reserv. jobbet `kolla` läser `vecka.json` på sajten och gör bara det som saknas (först veckans meny, sedan ICA Supermarket och Nära).
 Du kan också köra den för hand under *Actions → Bygg veckans Middagsfynd → Run workflow*.
 
 **Egen server:** lägg till i crontab (måndag 05:15):
