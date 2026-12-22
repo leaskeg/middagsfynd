@@ -14,7 +14,7 @@ Sju middagar, en inköpslista och en ungefärlig prislapp för hela veckan. Midd
 
 VECKANS MENY
 • Se hela veckan på en gång och öppna receptet du vill laga
-• 218 middagsrätter med recept steg för steg
+• 522 middagsrätter med recept steg för steg
 • Bocka av stegen medan du lagar
 • Välj inriktning varje vecka: veckans fynd, billigt, enkelt att laga eller lite lyxigare
 • Extra sugen på kebab, torsk eller kyckling? Säg till, så hamnar det på menyn
@@ -61,8 +61,6 @@ Middagsfynd är en oberoende app och har inget samarbete med Willys, Hemköp, Ci
 
 ## Versionsinformation (max 500 tecken)
 
-• Påminnelse på måndagar när nya veckans meny är klar (slå på den i Inställningar)
-• Skicka inköpslistan till någon med ett tryck
-• Spara favoriter, och välj "Inte igen" för rätter ni inte vill ha
-• Erbjudanden från Lidl, ICA Supermarket och ICA Nära
-• Stäng av butiker du inte handlar i
+• 304 nya middagsrätter, nu 522 att välja bland: från kycklingcurry och lasagnesoppa till pho, strömmingslåda och vegetariska köttbullar
+• Alla nya rätter finns med i kostvalen: vegetariskt, veganskt, utan gluten, laktos med mera
+• Den inbyggda menyn som visas utan nät är uppdaterad

@@ -58,7 +58,7 @@ def built():
 
 
 def test_enough_recipes():
-    assert len(RECIPES) >= 184 + 34
+    assert len(RECIPES) >= 218 + 304
     assert len({r["title"].lower() for r in RECIPES.values()}) == len(RECIPES)
 
 
