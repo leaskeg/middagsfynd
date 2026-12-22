@@ -735,6 +735,22 @@
   "pumpafro": {
    "label": "Pumpakärnor Naturell Skalade GARANT, 200g",
    "ord": 19.9
+  },
+  "rodlok": {
+   "label": "Lök Röd Klass 1 ca 160g",
+   "ord": 5.07
+  },
+  "smor": {
+   "label": "Gårdsgoda Smör & Raps Laktosfri VALIO, 400g",
+   "ord": 39.9
+  },
+  "purjo": {
+   "label": "Purjolök Klass 1 ca 360g",
+   "ord": 8.97
+  },
+  "vitkal": {
+   "label": "Vitkål Klass 1 ca 2kg",
+   "ord": 14.9
   }
  },
  "ica-maxi-moraberg": {
@@ -1191,8 +1207,8 @@
    "ord": 14.95
   },
   "rodlok": {
-   "label": "Lök Röd Klass 1 GARANT, 300g",
-   "ord": 15.95
+   "label": "Lök Röd Klass 1 ca 160g",
+   "ord": 5.36
   },
   "spenat": {
    "label": "Babyspenat Klass 1 GARANT, 65g",
@@ -1239,8 +1255,8 @@
    "ord": 19.5
   },
   "svartb": {
-   "label": "Svarta Bönor Naturella GARANT, 380/230g",
-   "ord": 11.83
+   "label": "Svarta Bönor Ekologiska Naturella GARANT EKO, 380/230g",
+   "ord": 14.14
   },
   "buljong": {
    "label": "Grönsaks Buljong Tärningar GARANT EKO, 6p/3l",
@@ -1945,8 +1961,8 @@
    "ord": 16.95
   },
   "rodlok": {
-   "label": "Lök Röd 300G KLASS 1",
-   "ord": 15.95
+   "label": "Lök Röd CA 160G KLASS 1",
+   "ord": 5.38
   },
   "spenat": {
    "label": "Babyspenat Ekologisk 65G KLASS 1",
