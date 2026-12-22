@@ -62,4 +62,6 @@ dependencies {
     implementation("androidx.webkit:webkit:1.14.0")
     // "Det finns en uppdatering" från Google Play
     implementation("com.google.android.play:app-update:2.1.0")
+    // app-update drar in fragment 1.0.0, som Play Console flaggar som föråldrad
+    implementation("androidx.fragment:fragment:1.9.2")
 }
