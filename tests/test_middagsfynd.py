@@ -36,7 +36,7 @@ WILLYS_SALLADSLOK = {"name": "Salladslök Knippe", "productLine2": "100g", "pric
                                               "conditionLabel": "2 för", "validUntil": 1797807599000}]}
 
 
-def ica_offer(id_, name, brand, pack, info, pm, regular, traits=(), valid="2026-12-27T00:00:00"):
+def ica_offer(id_, name, brand, pack, info, pm, regular, traits=(), valid="2999-01-01T00:00:00"):  # långt fram, så att testerbjudandena aldrig går ut
     return {"id": id_, "details": {"brand": brand, "packageInformation": pack, "name": name, "mechanicInfo": info},
             "validTo": valid, "parsedMechanics": pm, "stores": [{"regularPrice": regular}], "traits": list(traits)}
 
@@ -265,7 +265,7 @@ def test_old_catalog_drops_expired_offers(tmp_path):
 
 def test_ica_search_rows():
     rows = {r[0]: r for r in map(ica_row, parse_offers(ica_html(ICA_OFFERS)))}
-    assert rows["Bregott"][3:] == [48.9, None, 35.0, "2026-12-27", "2 för 70 kr"]
+    assert rows["Bregott"][3:] == [48.9, None, 35.0, "2999-01-01", "2 för 70 kr"]
     assert rows["Brysselkål"][2] == 1 and rows["Fläskfärs"][4] == 49.9
 
 
