@@ -10,7 +10,7 @@ from datetime import date, timedelta
 import requests
 from concurrent.futures import ThreadPoolExecutor
 
-from . import catalog, location as loc
+from . import catalog, flyers, location as loc
 from .models import Price
 from .planner import plan_week
 from .render import app_data, render
@@ -82,6 +82,37 @@ def write_ica(src: str, dest: str, index: list, rules: dict, week: tuple) -> Non
     dump("index.json", index)
 
 
+def cached_flyers(folder: str, places: dict, today: date, fetch_new: bool, log) -> list:
+    """Butikerna med reklamblad. Att läsa dem tar en timme, så det görs i samma körning som de små ICA-butikerna och
+    högst en gång om dagen. Annars används de senast lästa, om de är högst en vecka gamla."""
+    path = os.path.join(folder, "index.json")
+    old = load(path) if os.path.exists(path) else {"date": "2000-01-01", "v": []}
+    recent = old["v"] if (today - date.fromisoformat(old["date"])).days <= 7 else []
+    if not fetch_new or old["date"] == today.isoformat():
+        return recent
+    points = [(r[1], r[2]) for c in places.values() for r in c["stores"]]
+    try:
+        index = flyers.fetch(folder, points, log)
+    except (requests.RequestException, RuntimeError, ValueError, KeyError) as e:
+        log(f"  Reklamblad: kunde inte läsas ({e}).")
+        index = []
+    if len(index) < 100:  # hela landet har många fler butiker: något gick fel
+        return recent
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"date": today.isoformat(), "v": index}, f, ensure_ascii=False)
+    return index
+
+
+def write_flyers(src: str, dest: str, index: list, rules: dict, week: tuple) -> None:
+    """En fil per reklamblad, i samma form som ICA-butikernas: v = erbjudandena, m = priser för receptens varor."""
+    os.makedirs(dest, exist_ok=True)
+    dump = lambda name, x: json.dump(x, open(os.path.join(dest, name), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))  # noqa: E731
+    for pid in {row[7] for row in index}:
+        d = load(os.path.join(src, f"{pid}.json"))
+        dump(f"{pid}.json", {**d, "m": menu_prices(d["v"], rules, *week)})
+    dump("index.json", index)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="middagsfynd", description="Bygger veckans Middagsfynd.")
     ap.add_argument("--config", default=os.path.join(ROOT, "config.json"))
@@ -92,7 +123,7 @@ def main(argv=None):
     ap.add_argument("--android", action="store_true", help="Kopiera även appen till android/app/src/main/assets/www/")
     ap.add_argument("--no-search", action="store_true", help="Hoppa över sortimentet till fliken Sök")
     ap.add_argument("--cache", default=os.path.join(ROOT, ".cache"), help="Mapp för senast hämtade sortiment")
-    ap.add_argument("--small-ica", action="store_true", help="Läs även ICA Supermarket och Nära (tar ungefär två timmar)")
+    ap.add_argument("--small-ica", action="store_true", help="Läs även ICA Supermarket, Nära och reklambladen (tar ungefär tre timmar)")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
     log = (lambda *x: None) if a.quiet else print
@@ -109,15 +140,19 @@ def main(argv=None):
     places_path = os.path.join(data, "butiker.json")
     cats: dict[str, list] = {}
     ica_index, ica_dir = [], os.path.join(a.cache, "ica")
+    flyer_index, flyer_dir = [], os.path.join(a.cache, "flyer")
     if not a.offline and not a.no_search:
         chains = cfg.get("search_chains", [])
         log("Hämtar sortiment till Sök (tar en stund, sajternas pauser följs)…")
         catalog.update_stores(places_path, chains, log)
-        with ThreadPoolExecutor(max_workers=1) as ex:  # ICA läses samtidigt som de andra kedjorna
+        with ThreadPoolExecutor(max_workers=2) as ex:  # ICA och reklambladen läses samtidigt som de andra kedjorna
             formats = cfg.get("ica_formats", []) + (cfg.get("ica_small_formats", []) if a.small_ica else [])
             ica = ex.submit(catalog.fetch_ica, ica_dir, formats, log) if formats else None
+            os.makedirs(flyer_dir, exist_ok=True)
+            blad = ex.submit(cached_flyers, flyer_dir, load(places_path), date.today(), a.small_ica, log) if cfg.get("flyers") else None
             cats = cached_catalogs(a.cache, chains, date.today(), catalog.fetch_all([c for c in chains if not fetched_today(a.cache, c)], log), log)
             ica_index = ica.result() if ica else []
+            flyer_index = blad.result() if blad else []
             share_names(cats)
     places = {c: v["stores"] for c, v in load(places_path).items()}
     prices: dict[str, dict[str, Price]] = {}
@@ -170,10 +205,13 @@ def main(argv=None):
     if cats:
         members = {s.chain: s.member_program for s in stores}
         with open(os.path.join(out, "sok.json"), "w", encoding="utf-8") as f:
-            json.dump(catalog.build_search(cats, date.today().isoformat(), members, ica_index), f, ensure_ascii=False, separators=(",", ":"))
+            json.dump({**catalog.build_search(cats, date.today().isoformat(), members, ica_index), "flyer": flyer_index},
+                      f, ensure_ascii=False, separators=(",", ":"))
 
         if ica_index:
             write_ica(ica_dir, os.path.join(out, "ica"), ica_index, load_rules(data), week)
+    if flyer_index:
+        write_flyers(flyer_dir, os.path.join(out, "flyer"), flyer_index, load_rules(data), week)
 
     # Spara färska ordinarie priser som nya baspriser (bra fallback nästa vecka)
     if not a.offline:

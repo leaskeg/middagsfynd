@@ -54,6 +54,7 @@ Willys och ICA släpper nya erbjudanden på måndagar. Kör hellre måndag morgo
 | Hemköp | Live, ur sortimentet till Sök | Live | Klubb Hemköp, live |
 | City Gross | Live, ur sortimentet till Sök | Live | City Gross Prio, live |
 | Lidl | Bara för varor på erbjudande | Live från lidl.se | Lidl Plus, live |
+| Coop, Tempo, Matöppet, Nära Dej, ÖoB m.fl. | Bara för varor på erbjudande | eReklamblads öppna server för AI-assistenter (`middagsfynd/flyers.py`), per butik. eReklamblad har enligt ägaren godkänt hämtningen | Ur bladet |
 | ICA | `data/baspriser.json` (Maxi i Södertälje) | Live från ica.se/erbjudanden, alla butiker | ICA Stammis, live |
 
 ICA:s e-handel har en ”Är du människa?”-kontroll, men går att läsa automatiskt. Klicka på CAPTCHA-kontrollen eller använd användarens webbläsare.

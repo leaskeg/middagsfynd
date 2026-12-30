@@ -79,6 +79,7 @@
     "citygross",
     "lidl"
   ],
+  "flyers": true,
   "ica_formats": [
     "maxi",
     "kvantum"

@@ -307,3 +307,21 @@ def test_willys_has_its_own_section_names_and_renamed_sections_refetch(tmp_path)
     assert not fetched_today(str(tmp_path), "willys")
     cached_catalogs(str(tmp_path), ["willys"], _date.today(), {"willys": []}, print)
     assert fetched_today(str(tmp_path), "willys")
+
+
+def test_reklamblad_tva_for_medlemspris_och_kilopris():
+    from middagsfynd.flyers import chain_of, parse, shop_name
+    bas = {"source": "publication", "name": "Taco Sauce", "description": "Santa Maria, 230 g.\n2 för 22:-",
+           "price": 22, "membershipPrice": None, "unitPrice": 47.8, "baseUnit": "kilogram", "savings": None,
+           "validFrom": "2026-12-27T23:00:00+0000", "validUntil": "2027-01-03T22:59:59+0000"}
+    assert parse(bas, "2026-12-30")[2:] == [0, None, 11.0, None, "2027-01-03", "2 för 22 kr", None]
+    kott = {**bas, "name": "Entrecôte", "description": "Uruguay. Ca 950 g.", "price": None, "membershipPrice": 279,
+            "unitPrice": 279}
+    assert parse(kott, "2026-12-30")[2:8] == [1, None, None, 279, "2027-01-03", None]
+    assert parse(bas, "2027-01-04") is None
+    kaffe = {**bas, "description": "450 g. Brygg. Jfr.pris 129,44/kg", "price": 699, "unitPrice": 129.44}
+    assert parse(kaffe, "2026-12-30")[4:8] == [58.25, None, "2027-01-03", "12 för 699 kr"]
+    popcorn = {**bas, "description": "3x90g, jmf-pris 72,22/kg", "price": 39, "unitPrice": 72.22}
+    assert parse(popcorn, "2026-12-30")[4] == 19.5
+    assert shop_name("Södertälje", "ÖoB") == "ÖoB Södertälje" and shop_name("TEMPO SALEM", "Tempo") == "TEMPO SALEM"
+    assert chain_of("Coop X:-TRA") == ("coop", "Coop") and chain_of("Matöppet") == ("matoppet", "Matöppet")

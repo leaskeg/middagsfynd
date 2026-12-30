@@ -60,7 +60,7 @@ def info_lines(stores: list[StoreRef], prices: dict, fetched: date, monday: date
             names = ", ".join(f"{s.name} {s.label}".strip() for s in missing)
             offers = f"Veckans erbjudanden är inte med för {names}."
         lines.append(f"ICA:s ordinarie priser är senast kända priser. {offers}")
-    lines.append("Från ICA-butikerna nära dig" + (" och Lidl" if any(s.chain == "lidl" for s in stores) else "") +
+    lines.append("Från ICA-butikerna och reklambladen (Coop, Tempo med flera) nära dig" + (" och Lidl" if any(s.chain == "lidl" for s in stores) else "") +
                  " räknas bara veckans erbjudanden. Resten av varorna räknas från den billigaste butiken som har dem.")
     if any(s.chain == "willys" and src[s.id] == {"baspris"} for s in stores):
         lines.append("Willys priser är senast kända priser, utan veckans erbjudanden.")
