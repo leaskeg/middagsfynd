@@ -9,8 +9,8 @@
    "ord": 59.9
   },
   "not": {
-   "label": "Nötfärs Irland 20% 800g",
-   "ord": 99.9
+   "label": "Nötfärs 12% Sverige GARANT, ca 1kg",
+   "ord": 152.0
   },
   "prins": {
    "label": "Prinskorv GARANT, 900g",
@@ -153,8 +153,8 @@
    "ord": 94.9
   },
   "flaskfil": {
-   "label": "Fläskfilé Fryst Danmark DANISH CROWN, ca 650g",
-   "ord": 61.69
+   "label": "Fläskfilé DANISH CROWN, ca 650g",
+   "ord": 75.4
   },
   "burgare": {
    "label": "Hamburgare Högrev 99% Frysta PRIME PATROL, 600g",
@@ -170,7 +170,7 @@
   },
   "champ": {
    "label": "Champinjoner Klass 1 GARANT, 250g",
-   "ord": 15.9
+   "ord": 16.9
   },
   "broccoli": {
    "label": "Broccoli Klass 1 GARANT, 250g",
@@ -302,7 +302,7 @@
   },
   "aubergine": {
    "label": "Aubergine Klass 1 ca300g",
-   "ord": 14.9
+   "ord": 15.9
   },
   "sotpot": {
    "label": "Sötpotatis Klass 1 ca 250g",
@@ -461,8 +461,8 @@
    "ord": 17.9
   },
   "honung": {
-   "label": "Honung Flytande ELDORADO, 350g",
-   "ord": 28.29
+   "label": "Honung Fast ELDORADO, 700g",
+   "ord": 34.9
   },
   "gron": {
    "label": "Green Curry Paste GARANT, 110g",
@@ -581,8 +581,8 @@
    "ord": 14.5
   },
   "mjolk_h": {
-   "label": "Havredryck Kalcium Vitaminer 0,70% ELDORADO, 1l",
-   "ord": 13.9
+   "label": "Havredryck Vegetabilisk 1,5% GARANT, 1l",
+   "ord": 14.9
   },
   "smor_h": {
    "label": "Margarin Original Växtbaserat LÄTTA, 400g",
@@ -693,8 +693,8 @@
    "ord": 46.45
   },
   "sidflask": {
-   "label": "Stekfläsk Skivat GARANT, 375g",
-   "ord": 35.9
+   "label": "Stekfläsk Rimmat Skivat PRIME PATROL, 375g",
+   "ord": 34.9
   },
   "isterband": {
    "label": "Isterband Kalas ELLO LAMMHULT, 300g",
@@ -1191,8 +1191,8 @@
    "ord": 25.2
   },
   "fraiche": {
-   "label": "Crème Fraiche Laktosfri 32% GARANT, 2dl",
-   "ord": 16.88
+   "label": "Crème Fraiche Lätt Laktosfri 13% GARANT, 2dl",
+   "ord": 15.5
   },
   "grana": {
    "label": "Grana Padano Riven Hårdost 12månader GARANT, 100g",
@@ -1379,8 +1379,8 @@
    "ord": 27.95
   },
   "purjo": {
-   "label": "Purjolök Eko Klass 1 ca 300g",
-   "ord": 13.79
+   "label": "Purjolök St Klass 1 200g",
+   "ord": 14.95
   },
   "vitkal": {
    "label": "Vitkål Sverige Klass 1 ca 2kg",
@@ -1404,7 +1404,7 @@
   },
   "aubergine": {
    "label": "Aubergine Klass 1 ca300g",
-   "ord": 14.95
+   "ord": 15.95
   },
   "sotpot": {
    "label": "Sötpotatis Klass 1 ca 360g",
@@ -1483,8 +1483,8 @@
    "ord": 13.2
   },
   "spaghetti": {
-   "label": "Spaghetti Pasta MONTE CASTELLO, 1kg",
-   "ord": 16.04
+   "label": "Spaghetti Pasta GAROFALO, 500g",
+   "ord": 19.95
   },
   "makaroner": {
    "label": "Snabbmakaroner MONTE CASTELLO, 1kg",
@@ -1567,8 +1567,8 @@
    "ord": 20.89
   },
   "honung": {
-   "label": "Honung Flytande ELDORADO, 350g",
-   "ord": 29.95
+   "label": "Honung Fast ELDORADO, 700g",
+   "ord": 39.7
   },
   "gron": {
    "label": "Green Curry Paste Currypasta COCK BRAND, 50g",
@@ -1838,11 +1838,11 @@
   },
   "paprika": {
    "label": "Spetspaprika Röd 200G KLASS 1",
-   "ord": 21.95
+   "ord": 22.95
   },
   "tomat": {
    "label": "Tomater Cocktail 250G KLASS 1",
-   "ord": 21.95
+   "ord": 22.95
   },
   "sallok": {
    "label": "Salladslök Knippe 100G",
@@ -2142,7 +2142,7 @@
   },
   "aubergine": {
    "label": "Aubergine CA300G KLASS 1",
-   "ord": 16.95
+   "ord": 17.95
   },
   "sotpot": {
    "label": "Sötpotatis CA250G KLASS 1",
@@ -2370,7 +2370,7 @@
   },
   "lammfars": {
    "label": "Lammfärs Rullpack 400G SVERIGE SCAN",
-   "ord": 86.95
+   "ord": 82.25
   },
   "banan": {
    "label": "Banan Eko CA 170G KLASS 1",
@@ -2393,8 +2393,8 @@
    "ord": 16.95
   },
   "revben": {
-   "label": "Revben Mörade CA1KG SVERIGE DAHLBERGS",
-   "ord": 79.95
+   "label": "Revben Knäckta CA 1,1KG SVERIGE DALSJÖFORS",
+   "ord": 64.95
   },
   "ketchup": {
    "label": "Ketchup 560G GARANT",
@@ -2501,8 +2501,8 @@
    "ord": 32.1
   },
   "tortilla_g": {
-   "label": "Corn Tortillas 250G GLUTENFRI EL TACO TRUCK",
-   "ord": 28.3
+   "label": "Tortilla Medium 216G GLUTENFRI/6-PACK OLD EL PASO",
+   "ord": 27.5
   },
   "quinoa": {
    "label": "Quinoa Tricolore 500G GARANT",
