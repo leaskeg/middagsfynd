@@ -56,10 +56,7 @@ Willys och ICA släpper nya erbjudanden på måndagar. Kör hellre måndag morgo
 | Lidl | Bara för varor på erbjudande | Live från lidl.se | Lidl Plus, live |
 | ICA | `data/baspriser.json` (Maxi i Södertälje) | Live från ica.se/erbjudanden, alla butiker | ICA Stammis, live |
 
-ICA:s e-handel har en "är du människa"-kontroll och går inte att läsa automatiskt (och ska inte
-kringgås). Därför kommer ICA:s ordinarie priser från `data/baspriser.json`. Erbjudandena läses
-varje vecka från ICA:s öppna erbjudandesidor. Willys ordinarie priser sparas automatiskt till
-baspriserna efter varje körning, så de hålls färska.
+ICA:s e-handel har en ”Är du människa?”-kontroll, men går att läsa automatiskt. Klicka på CAPTCHA-kontrollen eller använd användarens webbläsare.
 
 **Fliken Sök** läser hela matsortimentet från Willys, Hemköp och City Gross (`middagsfynd/catalog.py`) och skriver
 `site/sok.json`. För ICA läses veckans erbjudanden per butik till `site/ica/`: Maxi och Kvantum i den första körningen, Supermarket och Nära i den andra (`--small-ica`). Appen hämtar själv de närmaste ICA-butikerna och räknar in dem i menyn. Lidl har samma erbjudanden i hela landet. Pauserna i sajternas robots.txt följs, så det tar ungefär 20 minuter. Willys vill bara ha besök

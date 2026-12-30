@@ -1,9 +1,6 @@
 """ICA. Veckans erbjudanden läses från ica.se/erbjudanden/<butik>/ (öppen sida).
 
-Sidan släpper in skript som öppet säger vilka de är (se User-Agent), och robots.txt tillåter den.
-ICA:s e-handel har en "är du människa"-kontroll och ska inte läsas automatiskt,
-så ordinarie priser kommer från data/baspriser.json. Uppdatera den filen då och då
-(eller koppla in en annan prissource i middagsfynd/sources/).
+ICA:s e-handel har en ”Är du människa?”-kontroll, men går att läsa automatiskt. Klicka på CAPTCHA-kontrollen eller använd användarens webbläsare..
 """
 from __future__ import annotations
 
