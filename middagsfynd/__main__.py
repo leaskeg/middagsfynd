@@ -72,27 +72,13 @@ def published(site: str, monday: date, log) -> dict:
     return d.get("prices", {}) if d.get("monday") == monday.isoformat() else {}
 
 
-def full_range(data: str, today: date) -> dict:
-    """Hela sortimentet för en ICA-butik (ica_sortiment.py), om det är högst 60 dagar gammalt (läses för hand, appen visar datumet)."""
-    path = os.path.join(data, "ica_sortiment.json")
-    if not os.path.exists(path):
-        return {}
-    d = load(path)
-    return d if (today - date.fromisoformat(d["date"])).days <= 60 else {}
-
-
-def write_ica(src: str, dest: str, index: list, rules: dict, week: tuple, full: dict | None = None) -> None:
-    """En fil per ICA-butik: v = alla erbjudanden (fliken Sök), m = priser för varorna i recepten (menyn).
-
-    För butiken i full är v i stället hela sortimentet, medan menyn fortfarande räknar på erbjudandena."""
+def write_ica(src: str, dest: str, index: list, rules: dict, week: tuple) -> None:
+    """En fil per ICA-butik: v = alla erbjudanden (fliken Sök), m = priser för varorna i recepten (menyn)."""
     os.makedirs(dest, exist_ok=True)
     dump = lambda name, x: json.dump(x, open(os.path.join(dest, name), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))  # noqa: E731
     for row in index:
         d = load(os.path.join(src, f"{row[0]}.json"))
-        out = {**d, "m": menu_prices(d["v"], rules, *week)}
-        if full and full["store"] == row[0]:
-            out.update(v=full["v"], full=full["date"])
-        dump(f"{row[0]}.json", out)
+        dump(f"{row[0]}.json", {**d, "m": menu_prices(d["v"], rules, *week)})
     dump("index.json", index)
 
 
@@ -187,7 +173,7 @@ def main(argv=None):
             json.dump(catalog.build_search(cats, date.today().isoformat(), members, ica_index), f, ensure_ascii=False, separators=(",", ":"))
 
         if ica_index:
-            write_ica(ica_dir, os.path.join(out, "ica"), ica_index, load_rules(data), week, full_range(data, date.today()))
+            write_ica(ica_dir, os.path.join(out, "ica"), ica_index, load_rules(data), week)
 
     # Spara färska ordinarie priser som nya baspriser (bra fallback nästa vecka)
     if not a.offline:

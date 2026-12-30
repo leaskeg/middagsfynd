@@ -307,28 +307,3 @@ def test_willys_has_its_own_section_names_and_renamed_sections_refetch(tmp_path)
     assert not fetched_today(str(tmp_path), "willys")
     cached_catalogs(str(tmp_path), ["willys"], _date.today(), {"willys": []}, print)
     assert fetched_today(str(tmp_path), "willys")
-
-
-def test_ica_sortiment_ordinarie_erbjudande_och_stammis():
-    from middagsfynd.ica_sortiment import parse
-    vara = {"id": "1", "n": "Salsa 230g", "b": "Santa Maria", "s": "0.23kg", "o": "23.60", "a": True, "al": False,
-            "c": ["Skafferi"], "pr": [], "u": {"price": {"amount": "102.61"}, "unitName": "PER_1KG"}}
-    assert parse(vara, "2027-01-03") == ["Salsa 230g", "Santa Maria, 0.23kg", 0, 23.6, None, None, None, None, 102.61, "kg"]
-    assert parse({**vara, "pr": ["2 för 32 kr"]}, "2027-01-03")[4:8] == [16.0, None, "2027-01-03", "2 för 32 kr"]
-    stammis = parse({**vara, "pp": "15.00", "pr": ["Stammis 15 kr/st -- Max 2 erbj/hushåll"]}, "2027-01-03")
-    assert stammis[4:8] == [None, 15.0, "2027-01-03", "Max 2 erbj/hushåll"]
-    assert parse({**vara, "c": ["Tobak"]}, "2027-01-03") is None
-    assert parse({**vara, "a": False}, "2027-01-03") is None
-
-
-def test_hela_sortimentet_ersatter_butikens_erbjudanden_i_soket_men_inte_i_menyn(tmp_path):
-    from middagsfynd.__main__ import full_range, write_ica
-    src, dest = tmp_path / "src", tmp_path / "dest"
-    src.mkdir()
-    (src / "1003735.json").write_text(json.dumps({"n": "Maxi", "v": []}), encoding="utf-8")
-    (tmp_path / "ica_sortiment.json").write_text(json.dumps({"date": "2027-01-04", "store": "1003735", "v": [["Kaffe"]]}))
-    full = full_range(str(tmp_path), date(2027, 1, 11))
-    write_ica(str(src), str(dest), [["1003735"]], load_rules(os.path.join(ROOT, "data")), ("2027-01-04", "2027-01-10"), full)
-    ut = json.loads((dest / "1003735.json").read_text(encoding="utf-8"))
-    assert ut["v"] == [["Kaffe"]] and ut["full"] == "2027-01-04" and ut["m"] == {}
-    assert full_range(str(tmp_path), date(2027, 3, 6)) == {}

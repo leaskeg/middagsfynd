@@ -795,7 +795,7 @@ async function loadIca(base){
  DB.icaNear=l.length;if(!l.length)return;
  const ci=DB.chains.push({id:'ica',name:'ICA',program:'ICA Stammis'})-1,m={};
  await Promise.all(l.map(async s=>{try{const r=await fetch(base+s.id+'.json');if(!r.ok)return;
-  const j=await r.json();if(j.full)DB.icaFull={n:s.n,d:j.full};for(const o of j.v){const k=o[0]+'|'+o[1]+'|'+o[2];(m[k]=m[k]||[o[0],o[1],-1,o[2],[]])[4].push([ci,o[3],o[4],o[5],o[6],o[7],o[8]??null,o[9]||'',s])}}catch(e){}}));
+  for(const o of (await r.json()).v){const k=o[0]+'|'+o[1]+'|'+o[2];(m[k]=m[k]||[o[0],o[1],-1,o[2],[]])[4].push([ci,o[3],o[4],o[5],o[6],o[7],null,'',s])}}catch(e){}}));
  DB.v.push(...Object.values(m));
 }
 const ENDS=/^(er|ar|or|en|et|n|r|t|s|na|arna|erna|orna)?$/;
@@ -813,11 +813,11 @@ function offer(x){
  return best&&{x,b:best,rest:all.filter(y=>y!==best).sort((a,b)=>a.p-b.p)};
 }
 function card(o,top){const {x,b,rest}=o,u=x[3]?'/kg':'';
- return `<div class="sr${top?' top1':''}"><div><span class="nm">${esc(x[0])}</span><span class="det">${esc(x[1])}</span><span class="where">${esc(b.near.n)} · ${kmt(b.near.d)}</span>${b.k?`<span class="chip o">${b.k}${b.cond?' · '+esc(b.cond):''}${b.until?' t.o.m. '+(+b.until.slice(8))+'/'+(+b.until.slice(5,7)):''}</span>`:''}${rest.length?`<span class="det">${rest.map(y=>esc(y.c.id==='ica'?y.near.n:y.c.name)+' '+kr(y.p)+u).join(' · ')}</span>`:''}</div><div class="p">${kr(b.p)}${u}${b.k&&b.ord?`<s>${kr(b.ord)}</s>`:''}${b.cmp&&b.u&&!x[3]?`<small>${kr(b.cmp)}/${esc(b.u)}</small>`:''}</div></div>`}
+ return `<div class="sr${top?' top1':''}"><div><span class="nm">${esc(x[0])}</span><span class="det">${esc(x[1])}</span><span class="where">${esc(b.near.n)} · ${kmt(b.near.d)}</span>${b.k?`<span class="chip o">${b.k}${b.cond?' · '+esc(b.cond):''}${b.until?' t.o.m. '+(+b.until.slice(8))+'/'+(+b.until.slice(5,7)):''}</span>`:''}${rest.length?`<span class="det">${rest.map(y=>esc(y.c.id==='ica'?y.near.n:y.c.name)+' '+kr(y.p)+u).join(' · ')}</span>`:''}</div><div class="p">${kr(b.p)}${u}${b.k&&b.ord?`<s>${kr(b.ord)}</s>`:''}${b.cmp&&!x[3]?`<small>${kr(b.cmp)}/${esc(b.u)}</small>`:''}</div></div>`}
 function find(){
  const raw=$('q').value.trim(),qs=fold(raw).split(/[^a-z0-9]+/).filter(Boolean);try{sessionStorage.setItem('q',raw)}catch(e){}
  $('ssort').hidden=!qs.length||!DB;$('ssort').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===sort));
- const d=DB&&DB.date,foot=DB?`<p class="hint">Webbpriser från ${DB.chains.map(c=>esc(c.name)).join(', ')}, hämtade ${+d.slice(8)}/${+d.slice(5,7)}. Priset i din butik kan skilja sig.${DB.chains.some(c=>c.id==='willys')?'':' Willys är inte med just nu.'}${[DB.icaNear&&'ICA',NEAR.lidl&&NEAR.lidl.d<=LOC.r&&DB.chains.some(c=>c.id==='lidl')&&'Lidl'].filter(Boolean).join(' och ').replace(/^(.+)$/,' Från $1 visas bara veckans erbjudanden.')}${DB.icaFull?` Undantaget är ${esc(DB.icaFull.n)}: hela sortimentet ur e-handeln, läst ${+DB.icaFull.d.slice(8)}/${+DB.icaFull.d.slice(5,7)}.`:''}</p>`:'';
+ const d=DB&&DB.date,foot=DB?`<p class="hint">Webbpriser från ${DB.chains.map(c=>esc(c.name)).join(', ')}, hämtade ${+d.slice(8)}/${+d.slice(5,7)}. Priset i din butik kan skilja sig.${DB.chains.some(c=>c.id==='willys')?'':' Willys är inte med just nu.'}${[DB.icaNear&&'ICA',NEAR.lidl&&NEAR.lidl.d<=LOC.r&&DB.chains.some(c=>c.id==='lidl')&&'Lidl'].filter(Boolean).join(' och ').replace(/^(.+)$/,' Från $1 visas bara veckans erbjudanden.')}</p>`:'';
  if(dbErr)return $('sres').innerHTML=`<p class="empty">${dbErr}</p>`;
  if(!qs.length)return $('sres').innerHTML=`<div class="sugg">${['Kaffe','Mjölk','Smör','Ägg','Ost','Bröd','Kyckling','Pasta','Bananer','Toalettpapper'].map(w=>`<button data-q="${w}">${w}</button>`).join('')}</div>${foot}`;
  if(!DB)return $('sres').innerHTML='<p class="empty">Hämtar priser…</p>';
